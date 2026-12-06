@@ -1,0 +1,62 @@
+{
+  "carpet": {
+    "Classic (LBP+GLCM)": {
+      "auroc": 0.6717495987158908,
+      "dim": 26,
+      "memory_mb": 6.24847412109375,
+      "extract_time": 13.000991821289062,
+      "score_time": 0.9730172157287598
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": 0.9935794542536116,
+      "dim": 1536,
+      "memory_mb": 1286.25,
+      "extract_time": 13.10863971710205,
+      "score_time": 17.424541473388672
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": 0.9883627608346709,
+      "dim": 128,
+      "memory_mb": 107.1875,
+      "extract_time": 13.10863971710205,
+      "score_time": 4.6780173778533936
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "auroc": 0.978330658105939,
+      "dim": 64,
+      "memory_mb": 53.59375,
+      "extract_time": 13.10863971710205,
+      "score_time": 4.268094301223755
+    }
+  },
+  "bottle": {
+    "Classic (LBP+GLCM)": {
+      "auroc": 0.9611111111111111,
+      "dim": 26,
+      "memory_mb": 4.664039611816406,
+      "extract_time": 6.860235214233398,
+      "score_time": 0.5470764636993408
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": 1.0,
+      "dim": 1536,
+      "memory_mb": 960.09375,
+      "extract_time": 3.3372299671173096,
+      "score_time": 9.261926889419556
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": 1.0,
+      "dim": 128,
+      "memory_mb": 80.0078125,
+      "extract_time": 3.3372299671173096,
+      "score_time": 2.7268190383911133
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "auroc": 1.0,
+      "dim": 64,
+      "memory_mb": 40.00390625,
+      "extract_time": 3.3372299671173096,
+      "score_time": 2.471294641494751
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "config": {
+    "dataset_root": "./MVTecAD",
+    "categories": [
+      "carpet"
+    ],
+    "pca_dims": [
+      128
+    ],
+    "n_jobs": 8,
+    "seed": 42,
+    "n_splits": 5,
+    "compute_pixel_metrics": false,
+    "aupro_fpr_limit": 0.3,
+    "aupro_thresholds": 50,
+    "output_dir": "results_prep_clahe_unsharp",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox_objects": true,
+    "augment": true,
+    "augment_profile": "industrial",
+    "augment_strength": 0.5,
+    "preprocess_steps": [
+      "clahe",
+      "unsharp"
+    ],
+    "deep_scales": [
+      1.0
+    ],
+    "deep_layers": [
+      "layer2",
+      "layer3"
+    ],
+    "classic": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    }
+  },
+  "global": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "auroc": {
+        "mean": 0.7977528089887641,
+        "std": 0.0,
+        "min": 0.7977528089887641,
+        "max": 0.7977528089887641,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "aupro": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": {
+        "mean": 0.9959871589085072,
+        "std": 0.0,
+        "min": 0.9959871589085072,
+        "max": 0.9959871589085072,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "aupro": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": {
+        "mean": 0.9879614767255216,
+        "std": 0.0,
+        "min": 0.9879614767255216,
+        "max": 0.9879614767255216,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "aupro": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      }
+    }
+  },
+  "texture": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "auroc": {
+        "mean": 0.7977528089887641,
+        "std": 0.0,
+        "min": 0.7977528089887641,
+        "max": 0.7977528089887641,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "aupro": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": {
+        "mean": 0.9959871589085072,
+        "std": 0.0,
+        "min": 0.9959871589085072,
+        "max": 0.9959871589085072,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "aupro": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": {
+        "mean": 0.9879614767255216,
+        "std": 0.0,
+        "min": 0.9879614767255216,
+        "max": 0.9879614767255216,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "aupro": {
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      }
+    }
+  },
+  "object": {},
+  "categories": {
+    "carpet": {
+      "num_train": 280,
+      "num_test": 117,
+      "num_normal_test": 28,
+      "num_anomaly_test": 89,
+      "defect_types": [
+        "color",
+        "cut",
+        "hole",
+        "metal_contamination",
+        "thread"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "auroc": 0.7977528089887641,
+          "dim": 112,
+          "memory_mb": 26.91650390625,
+          "extract_time": 60.12800931930542,
+          "score_time": 0.9958934783935547,
+          "f1": {
+            "f1": 0.8749999999995025,
+            "precision": 0.8155339805825242,
+            "recall": 0.9438202247191011,
+            "threshold": 5.163433074951172
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_auroc": {
+            "color": 0.6635338345864661,
+            "cut": 0.9453781512605042,
+            "hole": 0.8613445378151261,
+            "metal_contamination": 0.7142857142857142,
+            "thread": 0.8176691729323308
+          }
+        },
+        "WideResNet-50 (1536D)": {
+          "auroc": 0.9959871589085072,
+          "dim": 1536,
+          "memory_mb": 1286.25,
+          "extract_time": 17.128570079803467,
+          "score_time": 17.632216215133667,
+          "f1": {
+            "f1": 0.9834254143641409,
+            "precision": 0.967391304347826,
+            "recall": 1.0,
+            "threshold": 2.0477395057678223
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_auroc": {
+            "color": 0.9962406015037595,
+            "cut": 1.0,
+            "hole": 1.0,
+            "metal_contamination": 0.9936974789915967,
+            "thread": 0.9906015037593985
+          }
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "auroc": 0.9879614767255216,
+          "dim": 128,
+          "memory_mb": 107.1875,
+          "extract_time": 17.128570079803467,
+          "score_time": 4.686436891555786,
+          "f1": {
+            "f1": 0.9720670391056451,
+            "precision": 0.9666666666666667,
+            "recall": 0.9775280898876404,
+            "threshold": 1.6161937713623047
+          },
+          "pixel_auroc": null,
+          "aupro": null,
+          "per_defect_auroc": {
+            "color": 0.9924812030075189,
+            "cut": 1.0,
+            "hole": 0.9978991596638656,
+            "metal_contamination": 0.976890756302521,
+            "thread": 0.9736842105263157
+          }
+        }
+      }
+    }
+  }
+}

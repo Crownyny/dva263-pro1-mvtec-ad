@@ -1,0 +1,85 @@
+{
+  "category": "bottle",
+  "clean_auroc": 1.0,
+  "corruptions": {
+    "gaussian_blur": {
+      "0.30": 1.0,
+      "0.60": 0.9984126984126984
+    },
+    "motion_blur": {
+      "0.30": 1.0,
+      "0.60": 0.988095238095238
+    },
+    "gaussian_noise": {
+      "0.30": 1.0,
+      "0.60": 0.9992063492063492
+    },
+    "perspective": {
+      "0.30": 0.9936507936507937,
+      "0.60": 0.9833333333333334
+    },
+    "jpeg": {
+      "0.30": 1.0,
+      "0.60": 1.0
+    }
+  },
+  "letterbox": true,
+  "augment_profile": "industrial",
+  "config": {
+    "dataset_root": "./MVTecAD",
+    "categories": [
+      "carpet",
+      "grid",
+      "leather",
+      "tile",
+      "wood",
+      "bottle",
+      "cable",
+      "capsule",
+      "hazelnut",
+      "metal_nut",
+      "pill",
+      "screw",
+      "toothbrush",
+      "transistor",
+      "zipper"
+    ],
+    "pca_dims": [
+      128,
+      64
+    ],
+    "n_jobs": 8,
+    "seed": 42,
+    "n_splits": 5,
+    "compute_pixel_metrics": true,
+    "aupro_fpr_limit": 0.3,
+    "aupro_thresholds": 50,
+    "output_dir": "./results",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox_objects": true,
+    "augment": true,
+    "augment_profile": "industrial",
+    "augment_strength": 0.5,
+    "deep_scales": [
+      1.0
+    ],
+    "deep_layers": [
+      "layer2",
+      "layer3"
+    ],
+    "classic": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    }
+  }
+}

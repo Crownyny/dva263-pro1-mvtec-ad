@@ -1,0 +1,18 @@
+# Environment
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset (large, licensed — never commit)
+MVTecAD/
+MVTecAD.zip
+
+# Archived exploratory notebooks (kept on disk, out of git)
+notebooks/archive/
+
+# Regenerable result artifacts — keep only JSON summaries
+results*/**/*.png
+results*/**/*.npz
+results*/**/*.npy
+results*/**/*.pt
