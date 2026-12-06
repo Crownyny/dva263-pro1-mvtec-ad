@@ -84,6 +84,8 @@ PROTOCOLS  = {"per_category": ...}                    # D adds "leave_one_catego
 
 ## How D and E become add-ons (no core edits)
 
+> **Professor recommendations mapping:** **E = professor recommendation R6** (two-stage router). The clustering analysis (**professor recommendation R4**) and feature-selection analysis (**professor recommendation R5**) plug in as post-hoc analysis/reducer steps without touching the core. **D is not a professor recommendation** — it is an optional extension from our own framing (`docs/PROBLEM_FRAMING.md` §11).
+
 **D — cross-category / domain adaptation** (`run_cross_category.py`):
 ```python
 protocol = PROTOCOLS["leave_one_category_out"](held_out="bottle")
