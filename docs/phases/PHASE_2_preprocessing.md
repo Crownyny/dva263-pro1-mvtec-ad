@@ -95,6 +95,28 @@ A config that is worse on the **clean** benchmark is not necessarily useless: se
 
 **Policy:** decisions are made on **clean + corrupted** evidence; "discard for clean benchmark" ≠ "discard for deployment". A config that is bad on clean but good under degradation is a **real trade-off**, logged as such.
 
+## 3e. P1-B — dev confirmation (4 dev cats × 3 seeds, classic)
+
+Setup: `carpet, leather, bottle, metal_nut` × seeds 42/43/44, classic 112-D + StandardScaler + kNN, 224 px. Per-category mean ± std over 3 seeds; aggregate (n=12) from `summary.json`.
+
+| Category | standard+global AUROC / AUPRO | standard+per_type AUROC / AUPRO | industrial+global AUROC / AUPRO |
+|---|---|---|---|
+| carpet | 0.8300±0.004 / 0.7902 | 0.8300±0.004 / 0.7902 | 0.7896±0.025 / 0.7554 |
+| leather | 0.9638±0.005 / 0.9291 | 0.9638±0.005 / 0.9291 | 0.9370±0.003 / 0.9082 |
+| bottle | 0.9971±0.000 / 0.9269 | 0.9955±0.002 / 0.9289 | 0.9865±0.004 / 0.9134 |
+| **metal_nut** | 0.6585±0.033 / 0.5430 | **0.8143±0.022 / 0.5957** | **0.3985±0.056 / 0.3628** |
+| **aggregate** | 0.8623±0.134 / 0.7973 | **0.9009±0.081 / 0.8110** | 0.7779±0.233 / 0.7349 |
+
+Findings:
+- **`standard` + `per_type` wins** aggregate AUROC and AUPRO with the **lowest variance**. The gain is essentially all on **`metal_nut`** (object): AUROC 0.659→0.814, AUPRO 0.543→0.596. Textures are unchanged (per-type = global for textures); `bottle` loses ~0.0016 AUROC but gains AUPRO.
+- **`industrial` is catastrophic on `metal_nut`** (AUROC 0.399, operational F1 0.007) and worse on every category → it is a **robustness** profile, **not** a clean-benchmark default.
+- **`metal_nut` is the hardest category** for classic features; its **operational F1 (0.549) is far below oracle F1 (0.902)** → the validation-percentile threshold is too conservative; **calibrate the percentile** (e.g. 95/97/99) on dev.
+
+Decisions (provisional, pending held-out + corrupted test):
+- `standard+per_type` → **candidate default** for the clean benchmark.
+- `industrial+global` → **discard for clean benchmark**; keep as robustness baseline (RQ2).
+- **new factor:** validation threshold percentile (95/97/99) → P1-C.
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
