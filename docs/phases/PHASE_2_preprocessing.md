@@ -117,6 +117,28 @@ Decisions (provisional, pending held-out + corrupted test):
 - `industrial+global` → **discard for clean benchmark**; keep as robustness baseline (RQ2).
 - **new factor:** validation threshold percentile (95/97/99) → P1-C.
 
+## 3f. P3 — clean vs corrupted (preliminary: classic, seed 42, 3 cats)
+
+Corruptions applied to the test set (non-geometric, masks valid): `gaussian_blur`, `gaussian_noise`, `brightness` at severity 0.3/0.6. Metrics: AUROC / AUPRO. `standard+per_type` vs `industrial+global`.
+
+| Category | Config | clean | blur@0.6 | noise@0.6 | brightness@0.6 |
+|---|---|---|---|---|---|
+| bottle | standard+per_type | 0.993 / 0.929 | 0.703 / 0.458 | 0.910 / 0.625 | 0.983 / 0.925 |
+| bottle | industrial+global | 0.982 / 0.917 | **0.989 / 0.900** | 0.891 / 0.511 | 0.972 / 0.907 |
+| carpet | standard+per_type | 0.835 / 0.791 | 0.727 / 0.403 | 0.852 / 0.805 | 0.845 / 0.761 |
+| carpet | industrial+global | 0.757 / 0.753 | 0.715 / 0.362 | 0.722 / 0.746 | 0.793 / 0.706 |
+| metal_nut | standard+per_type | 0.784 / 0.594 | 0.568 / 0.243 | 0.404 / 0.031 | 0.698 / 0.533 |
+| metal_nut | industrial+global | 0.470 / 0.369 | **0.770 / 0.426** | 0.405 / 0.334 | 0.346 / 0.306 |
+
+Findings (preliminary):
+- **Robustness benefit of `industrial` is category-specific, not universal:** it recovers strongly under blur for objects (`bottle` 0.703→0.989; `metal_nut` 0.568→0.770 AUROC) but does **not** help textures (`carpet`). So "industrial is bad on clean but robust" is **partially real** and must be reported per category.
+- **Sensor noise (`gaussian_noise`) is the most damaging for localization**: AUPRO collapses (bottle 0.51–0.63; `metal_nut` **0.03** at 0.6) → classic features are noise-sensitive; real risk with cheap sensors.
+- **Brightness changes are mild** (most robust).
+- **Severe blur** hurts localization everywhere (carpet AUPRO 0.79→0.40; bottle 0.93→0.46).
+- The clean winner (`standard+per_type`) is **not uniformly robust**; the clean-vs-corrupted trade-off is real and must be shown explicitly.
+
+Caveats: 1 seed, 3 categories, 3 corruptions, classic only; severity mapping heuristic. Not conclusive.
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
