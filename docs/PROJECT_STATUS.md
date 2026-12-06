@@ -1,0 +1,153 @@
+# Project Status & Phase Tracker — MVTec AD One-Class Anomaly Detection
+
+> **Living document** for DVA263 PRO1. Update the status table as phases advance.
+> Working narrative/plan: `docs/PLAN.md` · Dataset: `MVTecAD/` (untracked) · Code: `src/` · Runners: `run_*.py` · Results: `results/`.
+> Approach in one line: one-class anomaly detection — train on normal images only, score patch-level distance to a memory bank of normal patches (PatchCore-style), with a classical-feature branch and a deep-feature branch.
+
+## Status legend
+
+| Badge | Meaning |
+|---|---|
+| ✅ Complete | Done and verified |
+| 🟢 Implemented | Code exists and runs; needs a full/clean final run |
+| 🟡 Partial | Started, or covers only part of the required scope |
+| 🔴 Not started | No implementation yet |
+
+## Master tracker (mapped to the course assessment criteria)
+
+| Phase | Lifecycle stage | Status | Rubric pts | Core code | Evidence on disk |
+|---|---|---|---|---|---|
+| 0 | Problem framing | 🟡 Partial | Problem formulation (15) | — | `docs/PRO1 Problem Formulation …docx`, `docs/PLAN.md` §0 |
+| 1 | Data acquisition & exploration | 🟡 Partial | Data exploration (10) | `src/dataset.py` | `MVTecAD/` (15 cats), notebook visuals |
+| 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py` | `results/prep_*`, `results/robustness_*` |
+| 3 | Feature construction / extraction | 🟢 Implemented | Feature Construction (10) | `src/classic_features.py`, `src/deep_features.py` | `results/standard`, `results/multiscale`, `results/all` |
+| 4 | Feature selection / dimensionality reduction | 🟡 Partial | Feature Construction (10) | `src/memory_bank.py`, `--pca-dims` | PCA 128/64 numbers in summaries |
+| 5 | ML modeling / application | 🟢 Implemented | Developing ML models (15) | `src/detectors.py`, `src/memory_bank.py`, `run_phase3.py` | `results/phase3/*_methods.json` |
+| 6 | Validation of learning | 🟡 Partial | Evaluation & Interpretation (15) | `src/metrics.py`, `src/experiment.py`, `src/evaluate.py` | `results/metrics_*.json` |
+| 7 | Visualization & result analysis | 🟢 Implemented | Evaluation / Discussion | `MVTecAD_*Notebook*.ipynb` | `results/**/*.png` (regenerable) |
+| 8 | Discussion, limitations, ethics, future work | 🟡 Partial | Discussion & Conclusions (15) | — | `docs/PLAN.md` §findings |
+| 9 | Report writing | 🔴 Not started | Research & refs (10) + Presentation (10) | — | `report/` (empty) |
+| 10 | Packaging & reproducibility | 🟡 Partial | Report presentation (10) | `requirements.txt`, `setup_env.sh`, `configs/` | — (no README yet) |
+
+---
+
+## Phase 0 — Problem framing 🟡
+
+- **Implemented:** problem scoped to one-class anomaly detection on MVTec AD; problem-formulation document exists.
+- **Gap:** formalise explicit **hypotheses** and **measurable success criteria** (e.g. "patch-based deep features reach image AUROC ≥ 0.99 on ≥ 12/15 categories") in the report.
+- **Next:** lift the framing from the `.docx` into the report Introduction.
+
+## Phase 1 — Data acquisition & exploration 🟡
+
+- **Implemented:** 15 categories present (5 texture / 10 object); loader `src/dataset.py:MVTecDataset`.
+- **Gap:** systematic EDA (class balance, defect-type distribution, resolution stats, texture-vs-object characterisation). Current exploration is mostly counts + notebook visuals.
+- **Next:** add an EDA section/plot set; feeds both "Data exploration" rubric and the report.
+
+## Phase 2 — Preprocessing / cleaning / noise handling 🟢
+
+- **Implemented:**
+  - `src/dataset.py:MVTecDataset` — configurable `resize_size`/`crop_size`, `Letterbox` for objects, deterministic **train-only** augmentation (rotation, flips, translation, brightness/contrast, Gaussian noise), `preprocess_steps` chain.
+  - `src/corruption.py` — 14 acquisition corruptions + `apply_corruption`, `random_acquisition_augment`, mask-preserving geometry (`*_pair`).
+  - `src/enhancement.py` — `denoise`, `clahe`, `unsharp`, `gamma`, `autocontrast`, `apply_preprocess_steps`.
+  - CLI: `--resize-size`, `--crop-size`, `--no-augment`, `--augment-profile {standard,industrial,none}`, `--augment-strength`, `--preprocess-steps`.
+- **Leakage control:** scaler/PCA fitted on train only; augmentation applied to train only.
+- **Evidence:** `results/prep_*` (restoration ablations), `results/robustness_*`.
+- **Gap:** none blocking; document the leakage-prevention rationale in the report.
+
+## Phase 3 — Feature construction / extraction 🟢
+
+- **Implemented:**
+  - Classical: `src/classic_features.py:extract_classic_patch_descriptors` → 112-D (multi-radius LBP, GLCM/Haralick, HOG, Gabor, HSV moments).
+  - Deep: `src/deep_features.py:DeepFeatureExtractor` → WideResNet-50-2 `layer2+layer3`, 3×3 neighbourhood pooling, configurable `--scales` (1536-D single-scale, 3072-D at 1.0+1.5).
+- **Evidence:** `results/standard`, `results/all`, `results/multiscale`.
+- **Gap (rubric risk):** the rubric penalises "features generated by an existing model without justification". Need an **ablation/analysis** of *why* (layer choice, pooling, multi-scale) — partly in `docs/PLAN.md`.
+- **Next:** Phase-3 ablation table + clustering/feature-selection analyses (see R4/R5).
+
+## Phase 4 — Feature selection / dimensionality reduction 🟡
+
+- **Implemented:** PCA reducer `src/memory_bank.py:fit_pca_reducer`, exposed via `--pca-dims` (128/64). Trained on train only.
+- **Gap:** **explicit feature selection** is absent (no importance ranking / top-k retraining).
+- **Next:** teacher recommendation **R5** (DT/XGBoost importance → retrain on top-k).
+
+## Phase 5 — ML modeling / application 🟢
+
+- **Implemented:** `src/detectors.py` + `src/memory_bank.py`.
+  - `KNNBank` (PatchCore-style memory bank), `greedy_k_center` (coreset), `MahalanobisDetector`, `StaticTemplateDetector`, `GlobalAnomalyDetector` (OCSVM / IsolationForest), `global_features`.
+  - `run_phase3.py` compares 10 detectors on shared features/split (kNN, coreset, Mahalanobis, OCSVM, IForest, static, rank-fusion, feature-fusion). CLI: `--methods`, `--coreset-size`, `--coreset-candidates`, `--fusion-*`, `--resume`.
+- **Evidence:** `results/phase3/{bottle,carpet,metal_nut}_methods.json`.
+- **Gap:** no explicit **cascade** and no **two-stage pipeline** (teacher **R6**).
+- **Next:** add cascade; optional two-stage router.
+
+## Phase 6 — Validation of learning 🟡
+
+- **Implemented:** `src/metrics.py` → `image_auroc`, `image_average_precision`, `f1_at_best_threshold`, `per_defect_type_auroc`, `pixel_auroc`, `aupro`, `upsample_score_map`. `src/experiment.py` → `kfold_indices`, `summarize`, `paired_wilcoxon`, `set_seed`, `configure_determinism`.
+- **Evidence:** `results/metrics_summary.json` etc.
+- **Gaps (biggest rubric gap):**
+  1. Full **15-category** run — current results cover only 2–3 categories.
+  2. **k-fold mean ± std** — utilities exist but `--folds N` is not wired.
+  3. **Balanced accuracy** (R2) and **isolated-distortion** experiments (R3).
+- **Next:** `feat/evaluation` branch: wire `--folds`, run 15 cats, add balanced accuracy + per-distortion train/test.
+
+## Phase 7 — Visualization & result analysis 🟢
+
+- **Implemented:** `MVTecAD_Anomaly_Detection_Notebook.ipynb` (full walkthrough) + `MVTecAD_Anomaly_Detection_Presentation.ipynb`; ROC/PR, heatmaps, robustness/scenario/preprocessing comparisons. Archived exploratory notebooks in `notebooks/archive/` (untracked).
+- **Gap:** notebooks reference `results/` paths (already fixed after consolidation); keep them in sync as new experiments land.
+
+## Phase 8 — Discussion, limitations, ethics, future work 🟡
+
+- **Implemented:** findings/conclusions drafted in `docs/PLAN.md` (coreset memory savings, Mahalanobis domain dependence, fusion behaviour, robustness breakpoints).
+- **Gap:** move into the report with **limitations**, **ethical aspects** (industrial deployment, false negatives) and **future work**.
+
+## Phase 9 — Report 🔴
+
+- **Not started.** `report/` is empty. Required sections: Abstract, Introduction, Background & related work, Implementation, Evaluation, Discussion & Future work, Conclusion, References (≥5 peer-reviewed ML papers; no web pages). Word target 2750–4450.
+
+## Phase 10 — Packaging & reproducibility 🟡
+
+- **Implemented:** `requirements.txt` (versions), `setup_env.sh` (env + Jupyter kernel), `configs/default.json`.
+- **Gap:** `README.md` with exact library versions and a **reproduce-my-numbers** user manual (the assignment explicitly requires this for the Project Work submission).
+
+---
+
+## Teacher recommendations — status
+
+| ID | Recommendation | Status | Where it lands |
+|---|---|---|---|
+| R1 | Cross-validation on hybrid + AD models | 🟡 Utilities exist, `--folds` not wired | Phase 6 · `feat/evaluation` |
+| R2 | Balance classes + balanced accuracy | 🔴 Not implemented | Phase 6 · `feat/evaluation` |
+| R3 | Isolated distortion-type experiments | 🟡 Test-side per-corruption done; train-side isolated pending | Phase 6 · `feat/evaluation` |
+| R4 | Unsupervised PCA/ICA clustering | 🔴 Not implemented | Phase 4/7 · `feat/clustering` |
+| R5 | Automated feature selection (DT/XGBoost) | 🔴 Not implemented | Phase 4 · `feat/feature-selection` |
+| R6 | Two-stage pipeline (router → detector) | 🔴 Not implemented | Phase 5 · `feat/two-stage` |
+
+---
+
+## How to verify current state / reproduce
+
+```bash
+source .venv/bin/activate
+
+# Main pipeline (2 categories, fast)
+python run_experiments.py --categories carpet bottle
+
+# Detector comparison
+python run_phase3.py --category bottle
+
+# Robustness / scenarios
+python run_robustness.py --category bottle
+python run_scenarios.py --category carpet
+```
+
+Environment verified: `python -m py_compile src/*.py run_*.py` OK; `import src.*` OK; **CUDA available** (torch 2.15.0+cu132).
+
+## Git state
+
+- `main` — clean baseline (snapshot → archive/docs → results consolidation).
+- Cleanup branches `cleanup/gitignore-and-archive`, `cleanup/results` already merged.
+- Next work happens on `feat/evaluation`, then `feat/clustering`, `feat/feature-selection`, `feat/two-stage`, `docs/readme`, and finally `report`.
+
+## How to update this tracker
+
+1. Change the badge in the **Master tracker** and the phase section.
+2. If a gap is closed, move it from "Gap" to "Implemented" and add the evidence path under `results/`.
+3. Keep "Evidence on disk" pointing at concrete files so the report can cite them directly.
