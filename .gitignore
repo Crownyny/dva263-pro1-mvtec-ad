@@ -1,3 +1,6 @@
+# Local agent files (not part of the submission)
+AGENTS.md
+
 # Environment
 .venv/
 __pycache__/
