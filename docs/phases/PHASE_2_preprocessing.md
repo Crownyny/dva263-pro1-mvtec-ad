@@ -25,6 +25,7 @@
 | `py_compile scripts/ src/ tests/` | OK |
 | `pytest tests/` | **13 passed** |
 | Regression (defaults preserved): classic `carpet` | **AUROC 0.7829, F1 0.8842, 26.9 MB** — exact match |
+| Regression (defaults preserved): deep `carpet` | **AUROC 0.9992, F1 0.9944, 1286.2 MB** — exact match |
 | Sweep smoke (`carpet`, classic, 1 seed, per_type) | runs; **AUROC 0.7568**, F1 operational 0.7417 vs oracle 0.8725 (shows threshold optimism) |
 | `analyze_preprocessing` | summary JSON/CSV written |
 
@@ -46,7 +47,7 @@
 - **Analysis:** add paired Wilcoxon + Holm + bootstrap CI (scipy available) and plots (factor curves, Pareto).
 - **Geometry levels:** add full-resize / letterbox-all to `MVTecDataset` (currently center-crop + letterbox).
 - **Normalization registry:** backbone-specific normalization for future DINOv2/CLIP.
-- **Deep regression confirmation** on `carpet` (expected 0.9992) — pending a full run.
+- ~~Deep regression confirmation~~ — **confirmed**: deep `carpet` = **0.9992** (F1 0.9944, 1286.2 MB).
 
 ## Links
 
