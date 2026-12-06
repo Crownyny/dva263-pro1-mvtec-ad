@@ -17,7 +17,7 @@
 
 | Phase | Lifecycle stage | Status | Rubric pts | Core code | Evidence on disk |
 |---|---|---|---|---|---|
-| 0 | Problem framing | 🟡 Partial | Problem formulation (15) | — | `docs/PRO1 Problem Formulation …docx`, `docs/PLAN.md` §0 |
+| 0 | Problem framing | 🟢 Implemented | Problem formulation (15) | — | `docs/PROBLEM_FRAMING.md`, `docs/PRO1 Problem Formulation …docx` |
 | 1 | Data acquisition & exploration | 🟡 Partial | Data exploration (10) | `src/dataset.py` | `MVTecAD/` (15 cats), notebook visuals |
 | 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py` | `results/prep_*`, `results/robustness_*` |
 | 3 | Feature construction / extraction | 🟢 Implemented | Feature Construction (10) | `src/classic_features.py`, `src/deep_features.py` | `results/standard`, `results/multiscale`, `results/all` |
@@ -31,11 +31,12 @@
 
 ---
 
-## Phase 0 — Problem framing 🟡
+## Phase 0 — Problem framing 🟢
 
-- **Implemented:** problem scoped to one-class anomaly detection on MVTec AD; problem-formulation document exists.
-- **Gap:** formalise explicit **hypotheses** and **measurable success criteria** (e.g. "patch-based deep features reach image AUROC ≥ 0.99 on ≥ 12/15 categories") in the report.
-- **Next:** lift the framing from the `.docx` into the report Introduction.
+- **Implemented:** finalized in `docs/PROBLEM_FRAMING.md` — specific technical challenge (confounded comparisons; robustness & cost under-characterized), formal learning setting, inputs/outputs, assumptions, constraints, RQ1–RQ4 with hypotheses, and measurable objectives O1–O7. Framing chosen: **accuracy–robustness–cost joint trade-off** (alternative B), absorbing the draft's feature comparison (RQ1) and compression (RQ3).
+- **Rubric self-check:** all five "Excellent" requirements mapped (§14 of the framing doc).
+- **Gap:** lift the framing into the report Introduction (Phase 9).
+- **Next:** no further framing work needed; move to Phase 1 (data exploration).
 
 ## Phase 1 — Data acquisition & exploration 🟡
 
