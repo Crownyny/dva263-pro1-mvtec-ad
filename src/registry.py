@@ -30,6 +30,12 @@ def _reducer_none(**kwargs: Any):
     return IdentityReducer()
 
 
+def _reducer_standardize(**kwargs: Any):
+    from src.adapters import StandardizeReducer
+
+    return StandardizeReducer()
+
+
 def _reducer_pca(**kwargs: Any):
     from src.adapters import PCAReducer
 
@@ -61,6 +67,7 @@ EXTRACTORS: Dict[str, Callable[..., Any]] = {
 
 REDUCERS: Dict[str, Callable[..., Any]] = {
     "none": _reducer_none,
+    "standardize": _reducer_standardize,
     "pca": _reducer_pca,
 }
 
