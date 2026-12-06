@@ -2,6 +2,8 @@
 
 > Source of truth for the report's **Problem formulation** (15 pts, target 5/Excellent). Supersedes the Supervision-1 draft (`docs/PRO1 Problem Formulation …docx`); the deltas and decisions are summarised in §12–§13. The phase tracker lives in `docs/PROJECT_STATUS.md`.
 
+> **Notation — professor recommendations.** `R1–R6` are the *professor's* recommendations: **R1** cross-validation, **R2** balancing + balanced accuracy, **R3** isolated distortion-type experiments, **R4** unsupervised PCA/ICA clustering, **R5** automated feature selection (DT/XGBoost), **R6** two-stage router pipeline. They are tagged **(professor recommendation R#)** wherever they are used in this document.
+
 ---
 
 ## 1. Problem and motivation (why it matters)
@@ -60,7 +62,7 @@ Because previous comparisons often change the detector, the split, or the prepro
   **H3:** a coreset retains ≥95% of full-bank image AUROC at ≤10% of the bank memory.
 - **RQ4 — Hybrid fusion (secondary).** Does fusing classical + deep evidence improve over the best single branch, and at what memory/compute cost?
   **H4:** fusion helps mainly on textures (where classical is strong) and is neutral-to-negative on objects.
-- **Secondary analysis.** (a) error analysis by defect **size/type**; (b) unsupervised **clustering separability** of normal vs defective features (R4); (c) **feature importance** by tree models → top-k retraining (R5). These support RQ1/RQ4 and the rubric's "feature analysis" requirement.
+- **Secondary analysis.** (a) error analysis by defect **size/type**; (b) unsupervised **clustering separability** of normal vs defective features **(professor recommendation R4)**; (c) **feature importance** by tree models → top-k retraining **(professor recommendation R5)**. These support RQ1/RQ4 and the rubric's "feature analysis" requirement.
 
 ## 8. Objectives and measurable success criteria
 
@@ -80,7 +82,7 @@ These replace the draft's "proposed, to confirm" thresholds with concrete, testa
 
 **In scope:** feature-family comparison; compression (PCA, coreset); classical + deep + hybrid detectors; robustness under controlled corruptions and combined scenarios; image + pixel metrics; statistical validation; error analysis; clustering and feature-importance analyses.
 
-**Out of scope (explicit):** model deployment/serving; supervised defect *classification* (defect types known at test); open-set/cross-category generalization and domain adaptation; synthetic defect generation (CutPaste/DRAEM); the two-stage category-router pipeline (R6) — noted as future work because it changes the standard MVTec protocol; 3D/multimodal/temporal inspection.
+**Out of scope (explicit):** model deployment/serving; supervised defect *classification* (defect types known at test); open-set/cross-category generalization and domain adaptation; synthetic defect generation (CutPaste/DRAEM); the two-stage category-router pipeline **(professor recommendation R6)** — noted as future work because it changes the standard MVTec protocol; 3D/multimodal/temporal inspection.
 
 ## 10. Limitations and threats to validity
 
@@ -100,9 +102,9 @@ These replace the draft's "proposed, to confirm" thresholds with concrete, testa
 | **B** | **Accuracy–robustness–cost joint trade-off** (recommended) | Matches implemented robustness/scenarios/coreset/fusion; specific gap; measurable; strong for Evaluation/Discussion | Broader; needs 15-cat × corruption grid (compute) | **PRIMARY framing** |
 | **C** | Efficiency-first (coreset/PCA Pareto only) | Sharp, highly measurable | Underuses robustness work; narrower contribution | Sub-axis (RQ3) |
 | **D** | Cross-category generalization / domain adaptation | High novelty | Not implemented; high risk/time | Future work |
-| **E** | Two-stage router (category → detector) | Deployment realism | Changes benchmark protocol; extra scope (R6) | Future work |
+| **E** | Two-stage router (category → detector) | Deployment realism | Changes benchmark protocol; extra scope **(professor recommendation R6)** | Future work |
 
-**Decision:** adopt **B** as the primary framing, with **A** (RQ1) and **C** (RQ3) as first-class sub-axes and **D/E** explicitly out of scope. This keeps the framing aligned with what is built and with the teacher's evaluation-focused recommendations (R1–R6), instead of promising unimplemented methods.
+**Decision:** adopt **B** as the primary framing, with **A** (RQ1) and **C** (RQ3) as first-class sub-axes and **D/E** explicitly out of scope. This keeps the framing aligned with what is built and with the **professor's** evaluation-focused recommendations (R1–R6), instead of promising unimplemented methods.
 
 ## 12. Changes from the Supervision-1 draft
 
@@ -110,7 +112,7 @@ These replace the draft's "proposed, to confirm" thresholds with concrete, testa
 2. **Compression broadened** to PCA **and** k-center coreset (coreset implemented; Sparse Random Projection retained only as an optional ablation, see §13).
 3. **Scope raised to all 15 categories** (the draft left 6 as an option) to satisfy "comprehensive" in the rubric.
 4. **Success criteria made concrete** (O2–O5) instead of "proposed, to confirm".
-5. **Hybrid fusion** added as RQ4 (implemented) and **secondary analyses** aligned to R4/R5.
+5. **Hybrid fusion** added as RQ4 (implemented) and **secondary analyses** aligned to the professor's recommendations R4/R5.
 6. **Supervisor questions resolved into decisions** (see §13).
 7. **Explicit non-goals and limitations** added to prevent scope creep and to pre-empt rubric criticism.
 
@@ -142,6 +144,6 @@ These replace the draft's "proposed, to confirm" thresholds with concrete, testa
 - Ojala et al. (2002). *Multiresolution gray-scale and rotation invariant texture classification with LBP.* IEEE TPAMI.
 - Haralick et al. (1973). *Textural features for image classification.* IEEE Trans. SMC.
 - Zagoruyko & Komodakis (2016). *Wide residual networks.* BMVC.
-- Chen & Guestrin (2016). *XGBoost: A scalable tree boosting system.* KDD. *(R5)*
-- van der Maaten & Hinton (2008). *Visualizing data using t-SNE.* JMLR. *(R4)*
-- Hyvärinen & Oja (2000). *Independent component analysis: algorithms and applications.* Neural Networks. *(R4)*
+- Chen & Guestrin (2016). *XGBoost: A scalable tree boosting system.* KDD. *(professor recommendation R5)*
+- van der Maaten & Hinton (2008). *Visualizing data using t-SNE.* JMLR. *(professor recommendation R4)*
+- Hyvärinen & Oja (2000). *Independent component analysis: algorithms and applications.* Neural Networks. *(professor recommendation R4)*
