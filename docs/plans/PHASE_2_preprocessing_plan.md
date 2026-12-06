@@ -45,6 +45,8 @@ Determine, with **controlled and bias-aware** experiments, which preprocessing c
 | Mask/annotation bias | Pixel metrics wrong | Official masks; mask-coverage validation | Mask coverage report |
 | Object-semantics bias | Flips/rotations of objects | Per-type augmentation policy | Per-type ablation |
 | Padding-region bias | Border FPs from black padding | Mask excludes padding; border-region analysis | Border vs interior metrics |
+| Synthetic-corruption overfitting | Tuning to simulated corruptions | Calibrate severities; evaluate **clean vs corrupted**; treat corruptions as a proxy | Clean vs corrupted table |
+| Clean-only discard bias | Discarding configs that help under degradation | Final discard only with both clean **and** corrupted evidence | Per-config clean/corrupted |
 | Cherry-picking | Only winners reported | Frozen decision rule; full appendix | All configs table |
 | Domain/dataset bias | Over-generalization | Single dataset stated as limitation | Threats to validity |
 
@@ -82,9 +84,9 @@ Determine, with **controlled and bias-aware** experiments, which preprocessing c
 ## 7. Experimental phases & gates
 
 - **P0 — Correctness & leakage (code, low cost).** Add normal-only val split; threshold from val percentile; default `augment_profile=standard`; per-type augmentation policy; integrity checks (image readability, mask coverage); build the sweep/analysis tooling. **Gate G0:** current baseline regression unchanged (`carpet` deep 0.9992, classic 0.7829).
-- **P1 — Dev OFAT sweep.** 4 dev categories × factor levels × 3 seeds. **Gate G1:** stats + detector-stability computed.
-- **P2 — Held-out confirmation.** Shortlist ≤3 configs, freeze, run on the 11 held-out categories × 3 seeds. **Gate G2:** one-shot confirmation (if it fails, report honestly; no re-tuning).
-- **P3 — Interactions & robustness.** Factorial for key pairs; clean vs corrupted test for the chosen augmentation/restoration. **Gate G3.**
+- **P1 — Dev OFAT sweep.** 4 dev categories × factor levels × 3 seeds. **Gate G1:** stats + detector-stability computed. Discards are **provisional** until the corrupted-test check (P3).
+- **P2 — Held-out confirmation.** Shortlist ≤3 configs, freeze, run on the 11 held-out categories × 3 seeds; finalists also evaluated on a **corrupted test** (initial robustness screen). **Gate G2:** one-shot confirmation (if it fails, report honestly; no re-tuning).
+- **P3 — Interactions & robustness.** Factorial for key pairs; full **clean vs corrupted** evaluation for the chosen augmentation/restoration; permanent discard only with **both** axes. **Gate G3.**
 - **P4 — Synthesis.** Full-15 descriptive table (chosen config vs baseline), plots, phase doc, report section. **Gate G4.**
 
 ## 8. Pre-registered decision rule

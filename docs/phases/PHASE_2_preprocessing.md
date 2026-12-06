@@ -72,10 +72,28 @@ Every tryout is logged (rule: `AGENTS.md` → Experiment logging). Negative/disc
 | `none` profile | same | 0.8792 / 0.8390 | keep as clean baseline | simple, competitive |
 | `industrial` profile | same | 0.8693 / 0.8347 | keep as robustness baseline | lower clean quality |
 | `per_type` policy (under `industrial`) | same | 0.8725 / 0.8320 | keep → test under `standard` | weakly positive on objects |
-| `clahe` (under `industrial`) | same | 0.8838 / 0.8349 | needs test under `standard` | mixed: helps carpet, hurts bottle |
-| `clahe` + `unsharp` | same | 0.8050 / 0.8064 | **discard** | breaks bottle (operational F1 0.25) |
-| resolution 384 (under `industrial`) | same | 0.8776 / 0.7901 | **discard for now** | no AUROC gain, worse AUPRO, costly; confounded with profile |
+| `clahe` (under `industrial`) | same | 0.8838 / 0.8349 | needs test under `standard` + corrupted test | mixed: helps carpet, hurts bottle |
+| `clahe` + `unsharp` | same | 0.8050 / 0.8064 | **discard for clean benchmark; re-check under corrupted test (P3)** | breaks bottle (operational F1 0.25); may help degraded/matte surfaces |
+| resolution 384 (under `industrial`) | same | 0.8776 / 0.7901 | **discard for clean classic benchmark; revisit with adapted patch size / deep (P3)** | no AUROC gain, worse AUPRO, costly; confounded with profile and patch size |
 | calibration: test-optimal F1 | any | oracle F1 ≫ operational F1 | **discard as headline** | leaks test labels; report only to quantify optimism |
+
+## 3d. External validity — clean vs corrupted, and real-world conditions
+
+A config that is worse on the **clean** benchmark is not necessarily useless: several of our tests model **real acquisition conditions in industrial plants**. Before a permanent discard, finalists must be evaluated on a **corrupted test set** (RQ2). Decision labels distinguish "discard for the clean benchmark" from "discard altogether".
+
+| Test / configuration | Real acquisition condition | Why "bad on clean" can still be real |
+|---|---|---|
+| `industrial` (blur, noise, perspective, glare, vignetting, color cast, shadows, JPEG) | Conveyor vibration, focus drift, tilted mount, uneven lighting, reflections, dirt, compression | Widens the normal manifold → lower clean AUROC but higher robustness (e.g. perspective 0.57→0.98 in `docs/PLAN.md`) |
+| `standard` / `none` | Well-controlled cell (fixed camera, stable light) | If deployment is clean, heavy augmentation "hurts" a case that does not occur |
+| `clahe` | Low contrast / poor illumination | Helps matte textures, hurts reflective/transparent objects (bottle) |
+| `clahe` + `unsharp` | Shiny / transparent parts | Sharpening amplifies highlights/noise and can erase defect cues (real for glass/polished metal) |
+| strong `denoise` | Sensor noise | May erase fine / sub-millimetre defects |
+| resolution 384 | Small defects needing detail | "Bad" result is a confound of the classic 28-px patch, not a universal truth; revisit with adapted patch size / deep features |
+| perspective / tilt | Mis-mounted camera | Real and frequent failure mode → justifies geometric robustness |
+| JPEG | Camera compression | Usually benign (≈1.0 in `docs/PLAN.md`) → safe to drop as a factor |
+| shadows / glare | Lighting occlusion / reflection | Real false-positive sources at borders / specular surfaces |
+
+**Policy:** decisions are made on **clean + corrupted** evidence; "discard for clean benchmark" ≠ "discard for deployment". A config that is bad on clean but good under degradation is a **real trade-off**, logged as such.
 
 ## 4. Future work (P1–P4, how)
 
