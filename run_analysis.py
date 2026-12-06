@@ -86,7 +86,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Precompute analysis artifacts.")
     parser.add_argument("--category", default="carpet")
     parser.add_argument("--config", default="configs/default.json")
-    parser.add_argument("--output-dir", default="./results_analysis")
+    parser.add_argument("--output-dir", default="./results/analysis")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--aupro-thresholds", type=int, default=20)
     args = parser.parse_args()

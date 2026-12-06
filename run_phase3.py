@@ -101,7 +101,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Phase 3 detector-family comparison.")
     parser.add_argument("--category", default="bottle")
     parser.add_argument("--config", default="configs/default.json")
-    parser.add_argument("--output-dir", default="./results_phase3")
+    parser.add_argument("--output-dir", default="./results/phase3")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--coreset-size", type=int, default=2000)
     parser.add_argument("--coreset-candidates", type=int, default=10000)
