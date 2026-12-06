@@ -37,6 +37,7 @@
 - **Rubric self-check:** all five "Excellent" requirements mapped (§14 of the framing doc).
 - **Gap:** lift the framing into the report Introduction (Phase 9).
 - **Next:** no further framing work needed; move to Phase 1 (data exploration).
+- **Phase doc:** `docs/phases/PHASE_0_problem_framing.md`.
 
 ## Phase 1 — Data acquisition & exploration 🟡
 
@@ -152,3 +153,5 @@ Environment verified: `python -m py_compile src/*.py run_*.py` OK; `import src.*
 1. Change the badge in the **Master tracker** and the phase section.
 2. If a gap is closed, move it from "Gap" to "Implemented" and add the evidence path under `results/`.
 3. Keep "Evidence on disk" pointing at concrete files so the report can cite them directly.
+4. When a phase closes, write/refresh `docs/phases/PHASE_<NN>_<slug>.md` and link it from that phase's section.
+5. Merges into `main` require explicit user approval after a change summary (see `AGENTS.md`).
