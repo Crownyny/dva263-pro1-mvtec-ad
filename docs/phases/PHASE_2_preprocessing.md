@@ -62,6 +62,21 @@ Findings (preliminary):
 
 Caveats: 1 seed, 2 categories, classic only, large std across 2 cats. P1-B confirms with 4 dev categories × 3 seeds.
 
+## 3c. Experiments tried & discarded (P1-A)
+
+Every tryout is logged (rule: `AGENTS.md` → Experiment logging). Negative/discarded results are kept and will feed the report's Evaluation/Discussion.
+
+| Experiment | Scope | AUROC / AUPRO (mean) | Decision | Why |
+|---|---|---|---|---|
+| `standard` profile | carpet,bottle · seed42 | 0.9159 / 0.8590 | **keep → confirming** | best clean detection + localization |
+| `none` profile | same | 0.8792 / 0.8390 | keep as clean baseline | simple, competitive |
+| `industrial` profile | same | 0.8693 / 0.8347 | keep as robustness baseline | lower clean quality |
+| `per_type` policy (under `industrial`) | same | 0.8725 / 0.8320 | keep → test under `standard` | weakly positive on objects |
+| `clahe` (under `industrial`) | same | 0.8838 / 0.8349 | needs test under `standard` | mixed: helps carpet, hurts bottle |
+| `clahe` + `unsharp` | same | 0.8050 / 0.8064 | **discard** | breaks bottle (operational F1 0.25) |
+| resolution 384 (under `industrial`) | same | 0.8776 / 0.7901 | **discard for now** | no AUROC gain, worse AUPRO, costly; confounded with profile |
+| calibration: test-optimal F1 | any | oracle F1 ≫ operational F1 | **discard as headline** | leaks test labels; report only to quantify optimism |
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
