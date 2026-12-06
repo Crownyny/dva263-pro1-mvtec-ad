@@ -117,7 +117,7 @@
 
 ## Professor recommendations (R1–R6) — status
 
-> These six items are the **professor's recommendations**, tracked here and in `AGENTS.md`. They are part of the required scope, not optional extras. Each is tagged **(professor recommendation R#)** where it appears in other documents.
+> These six items are the **professor's recommendations**, tracked here and in `docs/PROJECT_STANDARDS.md`. They are part of the required scope, not optional extras. Each is tagged **(professor recommendation R#)** where it appears in other documents.
 
 | ID | Recommendation | Status | Where it lands |
 |---|---|---|---|
@@ -166,4 +166,4 @@ Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK
 2. If a gap is closed, move it from "Gap" to "Implemented" and add the evidence path under `results/`.
 3. Keep "Evidence on disk" pointing at concrete files so the report can cite them directly.
 4. When a phase closes, write/refresh `docs/phases/PHASE_<NN>_<slug>.md` and link it from that phase's section.
-5. Merges into `main` require explicit user approval after a change summary (see `AGENTS.md`).
+5. Merges into `main` require explicit approval after a change summary (see `docs/PROJECT_STANDARDS.md` §3).

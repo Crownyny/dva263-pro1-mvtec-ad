@@ -6,12 +6,12 @@ One-class anomaly **detection and localization** on the [MVTec AD](https://www.m
 
 ```
 .
-├── AGENTS.md                     # local agent guide (gitignored, not part of the submission)
 ├── configs/default.json          # dataset path, categories, preprocessing, hyperparameters
 ├── docs/
 │   ├── ARCHITECTURE.md           # ports/adapters design (A/B/C + D/E add-ons)
 │   ├── PLAN.md                   # working narrative log
 │   ├── PROBLEM_FRAMING.md        # research problem, RQs, objectives (report Introduction source)
+│   ├── PROJECT_STANDARDS.md      # mandatory documentation + scientific rigor
 │   ├── PROJECT_STATUS.md         # phase tracker + rubric mapping
 │   └── phases/                   # one doc per closed phase
 ├── notebooks/
@@ -114,6 +114,7 @@ pytest tests/                          # or: python tests/test_ports.py
 
 ## Documentation
 
+- `docs/PROJECT_STANDARDS.md` — mandatory documentation and scientific-rigor standards.
 - `docs/PROJECT_STATUS.md` — phase tracker mapped to the course rubric.
 - `docs/PROBLEM_FRAMING.md` — problem, research questions, objectives, success criteria.
 - `docs/ARCHITECTURE.md` — pipeline design and how D/E plug in.

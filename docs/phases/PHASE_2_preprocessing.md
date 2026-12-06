@@ -64,7 +64,7 @@ Caveats: 1 seed, 2 categories, classic only, large std across 2 cats. P1-B confi
 
 ## 3c. Experiments tried & discarded (P1-A)
 
-Every tryout is logged (rule: `AGENTS.md` → Experiment logging). Negative/discarded results are kept and will feed the report's Evaluation/Discussion.
+Every tryout is logged (rule: `docs/PROJECT_STANDARDS.md` → Documentation of all processes). Negative/discarded results are kept and will feed the report's Evaluation/Discussion.
 
 | Experiment | Scope | AUROC / AUPRO (mean) | Decision | Why |
 |---|---|---|---|---|
