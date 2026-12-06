@@ -139,6 +139,22 @@ Findings (preliminary):
 
 Caveats: 1 seed, 3 categories, 3 corruptions, classic only; severity mapping heuristic. Not conclusive.
 
+## 3g. P1-C — threshold-percentile calibration (dev, classic, 4 cats × 3 seeds)
+
+Thresholds chosen on **normal-only validation** at percentiles {90, 95, 97, 99}; metrics on test. Aggregate over 12 runs (`standard+per_type`).
+
+| Percentile | F1 operational (mean±std) | Balanced accuracy | metal_nut F1 | carpet F1 | bottle F1 |
+|---|---|---|---|---|---|
+| 90 | **0.850** ±0.084 | 0.718 | **0.732** | 0.834 | 0.959 |
+| **95** | **0.850** ±0.103 | 0.772 | 0.706 | 0.825 | **0.979** |
+| 97 | 0.838 ±0.125 | 0.794 | 0.652 | 0.812 | 0.981 |
+| 99 | 0.796 ±0.180 | **0.798** | 0.549 | 0.738 | 0.973 |
+
+Findings:
+- **F1 peaks at 90/95**; the 99th percentile is too conservative (lower recall, much higher variance), especially on `metal_nut` (F1 0.549 vs 0.732).
+- **Balanced accuracy increases with the percentile** (fewer false positives) while recall drops → F1 and balanced accuracy disagree; the choice encodes the **cost of FP vs FN**.
+- **Decision (provisional): default `threshold_percentile = 95`** — same mean F1 as 90, higher balanced accuracy (0.772 vs 0.718), better `bottle` (0.979). `90` is the *recall-first* alternative; `99` is rejected (too conservative). Confirm on held-out (P2) and with deep features.
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.

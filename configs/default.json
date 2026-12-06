@@ -21,7 +21,7 @@
   "n_jobs": 8,
   "seed": 42,
   "val_ratio": 0.2,
-  "threshold_percentile": 99.0,
+  "threshold_percentile": 95.0,
   "augmentation_policy": "global",
   "n_splits": 5,
   "compute_pixel_metrics": true,
