@@ -100,3 +100,12 @@ Owns:
 ## 8. Definition of done (per task)
 
 Code + unit check + results JSON + phase-doc entry ("what was done / decisions / future work" + "tried & discarded") + `docs/PROJECT_STATUS.md` updated + branch pushed + reviewed + merged with approval.
+
+## 9. GitHub issue board
+
+- **Hub / board issue:** [#11 📋 Project Board](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/11)
+- Track A: [#1 finish preprocessing](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/1) · [#2 EDA](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/2) · [#3 feature ablations](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/3) · [#4 R4+R5](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/4)
+- Track B: [#5 CV+balanced acc (R1+R2)](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/5) · [#6 isolated distortion (R3)](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/6) · [#7 15-category eval](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/7) · [#8 cascade / D-E](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/8)
+- Shared: [#9 report outline+refs](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/9) · [#10 reproducibility+submission](https://github.com/Crownyny/dva263-pro1-mvtec-ad/issues/10)
+
+> GitHub *Projects* (Kanban) cannot be created with the API token used here. To get a real board: **Projects → New project → Board → Add items**, and select issues #1–#10. The checklists in #11 already group them by column. Assign Track B issues (#5–#8) to the second team member.
