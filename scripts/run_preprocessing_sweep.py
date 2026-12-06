@@ -23,7 +23,9 @@ from typing import Any, Dict, List
 
 import numpy as np
 import torch
+from PIL import Image
 
+from src.corruption import AVAILABLE_CORRUPTIONS, apply_corruption
 from src.dataset import MVTecDataset
 from src.experiment import configure_determinism, load_config, save_json, set_seed
 from src.metrics import aupro, image_auroc, pixel_auroc, upsample_score_map
@@ -40,6 +42,10 @@ OBJECT_CATEGORIES = {
     "bottle", "cable", "capsule", "hazelnut", "metal_nut",
     "pill", "screw", "toothbrush", "transistor", "zipper",
 }
+# Corruptions that move pixels; masks would need the *_pair variants, so they are
+# rejected for pixel-metric evaluation. Photometric/blur/noise ones keep masks valid.
+GEOMETRIC_CORRUPTIONS = {"perspective", "small_rotation", "translate", "zoom_crop"}
+
 DEV_CATEGORIES = ["carpet", "leather", "bottle", "metal_nut"]
 HELDOUT_CATEGORIES = [
     "grid", "tile", "wood",
@@ -109,9 +115,21 @@ def main() -> None:
     p.add_argument("--threshold-percentile", type=float, default=99.0)
     p.add_argument("--no-pixel", action="store_true")
     p.add_argument("--validate", action="store_true", help="run dataset integrity checks first")
+    p.add_argument("--test-corruptions", nargs="*", default=[],
+                   help="apply corruptions to the test set (non-geometric; masks stay valid)")
+    p.add_argument("--corruption-severities", nargs="*", type=float, default=[0.3, 0.6])
     p.add_argument("--n-jobs", type=int, default=8)
     p.add_argument("--output-dir", default="./results/preprocessing")
     args = p.parse_args()
+
+    for corr in args.test_corruptions:
+        if corr not in AVAILABLE_CORRUPTIONS:
+            raise SystemExit(f"Unknown corruption {corr!r}; available: {sorted(AVAILABLE_CORRUPTIONS)}")
+        if corr in GEOMETRIC_CORRUPTIONS and not args.no_pixel:
+            raise SystemExit(
+                f"Corruption {corr!r} is geometric; masks would misalign. "
+                "Use --no-pixel or a non-geometric corruption."
+            )
 
     config = load_config(args.config)
     root = config.get("dataset_root", "./MVTecAD")
@@ -219,6 +237,36 @@ def main() -> None:
                 score_maps = [upsample_score_map(ps, _grid_from_len(len(ps)), (crop, crop)) for ps in patch_scores]
                 entry["pixel_auroc"] = float(pixel_auroc(score_maps, masks))
                 entry["aupro"] = float(aupro(score_maps, masks, fpr_limit=0.3, n_thresholds=50))
+
+            if args.test_corruptions:
+                entry["corrupted"] = {}
+                for corr in args.test_corruptions:
+                    for sev in args.corruption_severities:
+                        corrupted = []
+                        for i, sample in enumerate(test_samples):
+                            img = Image.fromarray(sample["classic_rgb"])
+                            rng = np.random.RandomState(seed * 100000 + i)
+                            img = apply_corruption(img, corr, float(sev), rng)
+                            cs = dict(sample)
+                            cs["classic_rgb"] = np.asarray(img, dtype=np.uint8)
+                            cs["classic_gray"] = np.asarray(img.convert("L"), dtype=np.uint8)
+                            if "deep_tensor" in sample:
+                                cs["deep_tensor"] = test_ds.deep_transform(img)
+                            corrupted.append(cs)
+                        c_scored = pipe.score_many(corrupted, n_jobs=args.n_jobs)
+                        c_y = [int(s["label"]) for s in corrupted]
+                        c_scores = [float(sc) for sc, _ in c_scored]
+                        c_patch = [np.asarray(ps, dtype=np.float32) for _, ps in c_scored]
+                        c_entry = {
+                            "auroc": float(image_auroc(c_y, c_scores)),
+                            "f1_operational": f1_at_threshold(c_y, c_scores, threshold),
+                            "f1_oracle": oracle_f1(c_y, c_scores),
+                        }
+                        if not args.no_pixel:
+                            c_maps = [upsample_score_map(ps, _grid_from_len(len(ps)), (crop, crop)) for ps in c_patch]
+                            c_entry["pixel_auroc"] = float(pixel_auroc(c_maps, masks))
+                            c_entry["aupro"] = float(aupro(c_maps, masks, fpr_limit=0.3, n_thresholds=50))
+                        entry["corrupted"][f"{corr}@{sev}"] = c_entry
 
             payload = {
                 "config_hash": config_hash, "commit": commit, "study": _jsonable(study_cfg),
