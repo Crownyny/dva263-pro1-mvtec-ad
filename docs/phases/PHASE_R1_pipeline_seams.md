@@ -14,9 +14,9 @@ Implemented the **ports/adapters** architecture so A/B/C run through a composabl
 - `src/registry.py` — lazy, fail-loud factories: `EXTRACTORS`, `REDUCERS` (`none`/`standardize`/`pca`), `DETECTORS` (`knn`/`coreset`/`mahalanobis`); `ROUTERS`/`PROTOCOLS` reserved for D/E.
 - `src/pipeline.py` — `Pipeline` (extractor→reducer→detector) with `fit`/`score`/`score_many`, and `build_pipeline(config)`.
 - `src/routers.py` — `NearestCentroidRouter` (framing E / professor recommendation R6; uses category labels only).
-- `run_pipeline.py` — additive single-category runner over the seams (feature/reducer/detector, `--n-jobs`).
-- `run_cross_category.py` — framing D (leave-one-category-out).
-- `run_two_stage.py` — framing E (router → per-category detector).
+- `scripts/run_pipeline.py` — additive single-category runner over the seams (feature/reducer/detector, `--n-jobs`).
+- `scripts/run_cross_category.py` — framing D (leave-one-category-out).
+- `scripts/run_two_stage.py` — framing E (router → per-category detector).
 - `tests/verify_ports.py` — standalone checks that adapters reproduce the original functions.
 
 ## 2. Considerations / decisions
@@ -31,10 +31,10 @@ Implemented the **ports/adapters** architecture so A/B/C run through a composabl
 | Check | Command | Result |
 |---|---|---|
 | Adapter parity | `tests/verify_ports.py` | ALL PASSED |
-| Classic regression | `run_pipeline.py --category carpet --feature classic --reducer standardize --detector knn --no-pixel` | **AUROC 0.7829, F1 0.8842, 26.9 MB** — exact match to `evaluate_category` |
-| Deep regression | `run_pipeline.py --category carpet --feature deep --detector knn --no-pixel` | **AUROC 0.9992, F1 0.9944, 1286.2 MB** — exact match |
-| D (cross-category) | `run_cross_category.py --held-out bottle --feature classic --max-train-per-cat 40 --no-pixel` | runs; **AUROC 0.2556** (below chance → poor generalization) |
-| E (two-stage) | `run_two_stage.py --categories carpet bottle metal_nut --feature classic --max-train-per-cat 20 --no-pixel` | runs; **router_acc 0.708, AUROC 0.5576** |
+| Classic regression | `python -m scripts.run_pipeline --category carpet --feature classic --reducer standardize --detector knn --no-pixel` | **AUROC 0.7829, F1 0.8842, 26.9 MB** — exact match to `evaluate_category` |
+| Deep regression | `python -m scripts.run_pipeline --category carpet --feature deep --detector knn --no-pixel` | **AUROC 0.9992, F1 0.9944, 1286.2 MB** — exact match |
+| D (cross-category) | `python -m scripts.run_cross_category --held-out bottle --feature classic --max-train-per-cat 40 --no-pixel` | runs; **AUROC 0.2556** (below chance → poor generalization) |
+| E (two-stage) | `python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --max-train-per-cat 20 --no-pixel` | runs; **router_acc 0.708, AUROC 0.5576** |
 
 ## 3. Future work left pending (and how / why)
 
