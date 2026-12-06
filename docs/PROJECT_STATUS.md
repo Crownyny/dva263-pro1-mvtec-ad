@@ -131,15 +131,21 @@
 ```bash
 source .venv/bin/activate
 
+# Runners live in scripts/ and are executed as modules from the repo root:
 # Main pipeline (2 categories, fast)
-python run_experiments.py --categories carpet bottle
+python -m scripts.run_experiments --categories carpet bottle
 
 # Detector comparison
-python run_phase3.py --category bottle
+python -m scripts.run_phase3 --category bottle
 
 # Robustness / scenarios
-python run_robustness.py --category bottle
-python run_scenarios.py --category carpet
+python -m scripts.run_robustness --category bottle
+python -m scripts.run_scenarios --category carpet
+
+# Composable pipeline (seams) and D/E add-ons
+python -m scripts.run_pipeline --category carpet --feature deep --detector knn --no-pixel
+python -m scripts.run_cross_category --held-out bottle --feature classic --reducer standardize --no-pixel
+python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --no-pixel
 ```
 
 Environment verified: `python -m py_compile src/*.py run_*.py` OK; `import src.*` OK; **CUDA available** (torch 2.15.0+cu132).
