@@ -113,6 +113,8 @@ def main() -> None:
     p.add_argument("--restoration", nargs="*", default=None)
     p.add_argument("--val-ratio", type=float, default=0.2)
     p.add_argument("--threshold-percentile", type=float, default=99.0)
+    p.add_argument("--threshold-percentiles", nargs="*", type=float, default=None,
+                   help="evaluate several validation percentiles in one pass (e.g. 90 95 97 99)")
     p.add_argument("--no-pixel", action="store_true")
     p.add_argument("--validate", action="store_true", help="run dataset integrity checks first")
     p.add_argument("--test-corruptions", nargs="*", default=[],
@@ -232,6 +234,15 @@ def main() -> None:
                 "num_train": len(train_ds), "num_val": len(val_ds), "num_test": len(test_ds),
                 "memory_mb": pipe.memory_bytes() / (1024 * 1024),
             }
+            percentiles = args.threshold_percentiles or [args.threshold_percentile]
+            entry["thresholds"] = {}
+            for pct in percentiles:
+                thr_pct = percentile_threshold(val_scores, float(pct))
+                entry["thresholds"][str(pct)] = {
+                    "threshold": thr_pct,
+                    "f1_operational": f1_at_threshold(y_true, scores, thr_pct),
+                    "balanced_accuracy": balanced_accuracy_at_threshold(y_true, scores, thr_pct),
+                }
             if not args.no_pixel:
                 masks = [test_ds.get_mask(i) for i in range(len(test_ds))]
                 score_maps = [upsample_score_map(ps, _grid_from_len(len(ps)), (crop, crop)) for ps in patch_scores]
