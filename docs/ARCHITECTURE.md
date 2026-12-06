@@ -129,3 +129,19 @@ result = PROTOCOLS["routed"](router, detectors).run(dataset, metrics)
 - `Detector.score` signatures differ (`patches` vs `image` vs `features`); adapters must normalize to `(image_score, map)`.
 - D's outcome is uncertain (generalization may be weak) — acceptable as a documented extension, not a headline result.
 - E changes the MVTec benchmark protocol — keep it an extension, never the main benchmark.
+
+## Implementation status
+
+| Piece | File | Status |
+|---|---|---|
+| Ports (Protocols) | `src/ports.py` | ✅ implemented |
+| Adapters (classic, deep, PCA, standardize, coreset) | `src/adapters.py` | ✅ implemented, unit-verified vs originals |
+| Registry (lazy factories, fail-loud) | `src/registry.py` | ✅ implemented |
+| `Pipeline` + `build_pipeline` | `src/pipeline.py` | ✅ implemented |
+| Single-category runner over the seams | `run_pipeline.py` | ✅ exact regression on `carpet` (classic 0.7829, deep 0.9992) |
+| Category router (E / R6) | `src/routers.py` | ✅ `NearestCentroidRouter` |
+| Leave-one-category-out (D) | `run_cross_category.py` | ✅ runs; weak generalization (bottle held-out AUROC 0.26) — extension |
+| Two-stage router→detector (E / R6) | `run_two_stage.py` | ✅ runs; router 0.708 / AUROC 0.56 on 3 cats — extension |
+| `evaluate_category` rewiring to `build_pipeline` | `src/evaluate.py` | ⏳ not done (kept intact to avoid regressions) |
+
+> The legacy `evaluate_category` path is deliberately left untouched. The new runner/add-ons are additive; rewiring the legacy path is a separate, regression-gated step.

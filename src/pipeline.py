@@ -31,13 +31,17 @@ class Pipeline:
         self.name = name
 
     @torch.no_grad()
-    def fit(self, samples: Sequence[Any]) -> "Pipeline":
+    def fit(self, samples: Sequence[Any], n_jobs: Optional[int] = None) -> "Pipeline":
         if len(samples) == 0:
             raise ValueError("Pipeline.fit requires at least one normal sample")
-        patches = np.vstack(
-            [np.asarray(self.extractor.extract_one(s), dtype=np.float32) for s in samples]
-        )
-        reduced = self.reducer.fit_transform(patches)
+        samples = list(samples)
+        if n_jobs and hasattr(self.extractor, "extract_many"):
+            patches = self.extractor.extract_many(samples, n_jobs=n_jobs)
+        else:
+            patches = np.vstack(
+                [np.asarray(self.extractor.extract_one(s), dtype=np.float32) for s in samples]
+            )
+        reduced = self.reducer.fit_transform(np.asarray(patches, dtype=np.float32))
         self.detector = self._detector_factory(
             torch.from_numpy(np.ascontiguousarray(reduced))
         )
@@ -49,6 +53,21 @@ class Pipeline:
         patches = np.asarray(self.extractor.extract_one(sample), dtype=np.float32)
         reduced = self.reducer.transform(patches)
         return self.detector.score(torch.from_numpy(np.ascontiguousarray(reduced)))
+
+    def score_many(self, samples: Sequence[Any], n_jobs: Optional[int] = None):
+        """Score a list of samples; parallel extraction when the extractor supports it."""
+        if self.detector is None:
+            raise RuntimeError("Pipeline.score_many called before fit")
+        samples = list(samples)
+        if n_jobs and hasattr(self.extractor, "extract_many"):
+            patch_list = self.extractor.extract_many(samples, n_jobs=n_jobs, stack=False)
+        else:
+            patch_list = [self.extractor.extract_one(s) for s in samples]
+        outputs = []
+        for patches in patch_list:
+            reduced = self.reducer.transform(np.asarray(patches, dtype=np.float32))
+            outputs.append(self.detector.score(torch.from_numpy(np.ascontiguousarray(reduced))))
+        return outputs
 
     def memory_bytes(self) -> int:
         return 0 if self.detector is None else self.detector.memory_bytes()

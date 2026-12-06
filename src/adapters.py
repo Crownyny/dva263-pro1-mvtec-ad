@@ -30,6 +30,24 @@ class IdentityReducer:
         return np.asarray(patches, dtype=np.float32)
 
 
+class StandardizeReducer:
+    """Per-feature standardisation fitted on normal training patches only."""
+
+    def __init__(self):
+        self.scaler = None
+
+    def fit_transform(self, train_patches: np.ndarray) -> np.ndarray:
+        from sklearn.preprocessing import StandardScaler
+
+        self.scaler = StandardScaler().fit(np.asarray(train_patches, dtype=np.float32))
+        return self.scaler.transform(np.asarray(train_patches, dtype=np.float32))
+
+    def transform(self, patches: np.ndarray) -> np.ndarray:
+        if self.scaler is None:
+            raise RuntimeError("StandardizeReducer.transform called before fit_transform")
+        return self.scaler.transform(np.asarray(patches, dtype=np.float32))
+
+
 class PCAReducer:
     """PCA fitted on normal training patches only (leakage-free)."""
 
@@ -91,6 +109,13 @@ class ClassicalExtractor:
         gray = sample["classic_gray"] if isinstance(sample, dict) else sample
         rgb = sample.get("classic_rgb") if isinstance(sample, dict) else None
         return extract_classic_patch_descriptors(gray, rgb_img=rgb, **self.kwargs)
+
+    def extract_many(self, samples: Sequence[Any], n_jobs: int = 8, stack: bool = True):
+        """Parallel extraction (joblib). ``stack=False`` returns a per-sample list."""
+        from joblib import Parallel, delayed
+
+        results = Parallel(n_jobs=n_jobs)(delayed(self.extract_one)(s) for s in samples)
+        return np.vstack(results) if stack else results
 
 
 class DeepExtractor:
