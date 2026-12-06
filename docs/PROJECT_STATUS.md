@@ -1,7 +1,7 @@
 # Project Status & Phase Tracker — MVTec AD One-Class Anomaly Detection
 
 > **Living document** for DVA263 PRO1. Update the status table as phases advance.
-> Working narrative/plan: `docs/PLAN.md` · Dataset: `MVTecAD/` (untracked) · Code: `src/` · Runners: `run_*.py` · Results: `results/`.
+> Working narrative/plan: `docs/PLAN.md` · Dataset: `MVTecAD/` (untracked) · Code: `src/` · Runners: `scripts/` (run with `python -m scripts.<name>`) · Results: `results/`.
 > Approach in one line: one-class anomaly detection — train on normal images only, score patch-level distance to a memory bank of normal patches (PatchCore-style), with a classical-feature branch and a deep-feature branch.
 
 ## Status legend
@@ -27,7 +27,7 @@
 | 7 | Visualization & result analysis | 🟢 Implemented | Evaluation / Discussion | `MVTecAD_*Notebook*.ipynb` | `results/**/*.png` (regenerable) |
 | 8 | Discussion, limitations, ethics, future work | 🟡 Partial | Discussion & Conclusions (15) | — | `docs/PLAN.md` §findings |
 | 9 | Report writing | 🔴 Not started | Research & refs (10) + Presentation (10) | — | `report/` (empty) |
-| 10 | Packaging & reproducibility | 🟡 Partial | Report presentation (10) | `requirements.txt`, `setup_env.sh`, `configs/` | — (no README yet) |
+| 10 | Packaging & reproducibility | 🟢 Implemented | Report presentation (10) | `requirements*.txt`, `setup_env.sh`, `configs/`, `scripts/`, `tests/` | `README.md`, `pytest` |
 
 ---
 
@@ -75,10 +75,11 @@
 
 - **Implemented:** `src/detectors.py` + `src/memory_bank.py`.
   - `KNNBank` (PatchCore-style memory bank), `greedy_k_center` (coreset), `MahalanobisDetector`, `StaticTemplateDetector`, `GlobalAnomalyDetector` (OCSVM / IsolationForest), `global_features`.
-  - `run_phase3.py` compares 10 detectors on shared features/split (kNN, coreset, Mahalanobis, OCSVM, IForest, static, rank-fusion, feature-fusion). CLI: `--methods`, `--coreset-size`, `--coreset-candidates`, `--fusion-*`, `--resume`.
+  - `scripts/run_phase3.py` compares 10 detectors on shared features/split (kNN, coreset, Mahalanobis, OCSVM, IForest, static, rank-fusion, feature-fusion). CLI: `--methods`, `--coreset-size`, `--coreset-candidates`, `--fusion-*`, `--resume`.
+  - **Composable pipeline** for framings A/B/C: `src/ports.py`, `src/adapters.py`, `src/registry.py`, `src/pipeline.py`; add-ons D/E via `src/routers.py` + `scripts/run_cross_category.py` / `scripts/run_two_stage.py` (see `docs/ARCHITECTURE.md`, `docs/phases/PHASE_R1_pipeline_seams.md`).
 - **Evidence:** `results/phase3/{bottle,carpet,metal_nut}_methods.json`.
-- **Gap:** no explicit **cascade** and no **two-stage pipeline** (professor recommendation **R6**).
-- **Next:** add cascade; optional two-stage router.
+- **Gap:** no explicit **cascade**; the two-stage router exists only as a weak initial add-on (professor recommendation **R6**).
+- **Next:** add cascade; improve the router add-on (supervised router / deep stage-2).
 
 ## Phase 6 — Validation of learning 🟡
 
@@ -92,7 +93,7 @@
 
 ## Phase 7 — Visualization & result analysis 🟢
 
-- **Implemented:** `MVTecAD_Anomaly_Detection_Notebook.ipynb` (full walkthrough) + `MVTecAD_Anomaly_Detection_Presentation.ipynb`; ROC/PR, heatmaps, robustness/scenario/preprocessing comparisons. Archived exploratory notebooks in `notebooks/archive/` (untracked).
+- **Implemented:** `notebooks/MVTecAD_Anomaly_Detection_Notebook.ipynb` (full walkthrough) + `notebooks/MVTecAD_Anomaly_Detection_Presentation.ipynb` (outputs stripped; run from `notebooks/`); ROC/PR, heatmaps, robustness/scenario/preprocessing comparisons. Archived exploratory notebooks in `notebooks/archive/` (untracked).
 - **Gap:** notebooks reference `results/` paths (already fixed after consolidation); keep them in sync as new experiments land.
 
 ## Phase 8 — Discussion, limitations, ethics, future work 🟡
@@ -104,10 +105,11 @@
 
 - **Not started.** `report/` is empty. Required sections: Abstract, Introduction, Background & related work, Implementation, Evaluation, Discussion & Future work, Conclusion, References (≥5 peer-reviewed ML papers; no web pages). Word target 2750–4450.
 
-## Phase 10 — Packaging & reproducibility 🟡
+## Phase 10 — Packaging & reproducibility 🟢
 
-- **Implemented:** `requirements.txt` (versions), `setup_env.sh` (env + Jupyter kernel), `configs/default.json`.
-- **Gap:** `README.md` with exact library versions and a **reproduce-my-numbers** user manual (the assignment explicitly requires this for the Project Work submission).
+- **Implemented:** `README.md` (structure, setup, dataset, how-to-run, reproduce-my-numbers, docs links); `requirements.txt` + `requirements-dev.txt`; `setup_env.sh`; `configs/default.json`; runners in `scripts/` (`python -m scripts.<name>`); notebooks in `notebooks/`; `pytest` suite (`tests/test_ports.py`, 5 passed); `.gitignore`.
+- **Gap (minor):** `requirements.txt` uses `>=` rather than exact pins.
+- **Next:** optionally freeze exact versions (`uv pip freeze`) before hand-in.
 
 ---
 
@@ -122,7 +124,7 @@
 | R3 | Isolated distortion-type experiments | 🟡 Test-side per-corruption done; train-side isolated pending | Phase 6 · `feat/evaluation` |
 | R4 | Unsupervised PCA/ICA clustering | 🔴 Not implemented | Phase 4/7 · `feat/clustering` |
 | R5 | Automated feature selection (DT/XGBoost) | 🔴 Not implemented | Phase 4 · `feat/feature-selection` |
-| R6 | Two-stage pipeline (router → detector) | 🔴 Not implemented | Phase 5 · `feat/two-stage` |
+| R6 | Two-stage pipeline (router → detector) | 🟡 Initial add-on `scripts/run_two_stage.py` (weak: router 0.708 / AUROC 0.56 on 3 cats) | Phase 5 · `feat/two-stage` |
 
 ---
 
@@ -148,13 +150,13 @@ python -m scripts.run_cross_category --held-out bottle --feature classic --reduc
 python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --no-pixel
 ```
 
-Environment verified: `python -m py_compile src/*.py run_*.py` OK; `import src.*` OK; **CUDA available** (torch 2.15.0+cu132).
+Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (5 passed); **CUDA available** (torch 2.15.0+cu132).
 
 ## Git state
 
-- `main` — clean baseline (snapshot → archive/docs → results consolidation).
-- Cleanup branches `cleanup/gitignore-and-archive`, `cleanup/results` already merged.
-- Next work happens on `feat/evaluation`, then `feat/clustering`, `feat/feature-selection`, `feat/two-stage`, `docs/readme`, and finally `report`.
+- `main` — clean integration branch. Merged: cleanup (`gitignore-and-archive`, `results`), `docs/*`, `refactor/pipeline-ports`, `feat/pipeline-runner-and-addons`, `chore/hygiene`.
+- Current structure: runners in `scripts/`, notebooks in `notebooks/`, docs in `docs/` (+ `docs/phases/`), tests in `tests/`.
+- Next work: `feat/evaluation` (professor recommendations R1–R3 + 15 categories), then `feat/clustering` (R4), `feat/feature-selection` (R5), D/E improvements, and finally the `report`.
 
 ## How to update this tracker
 
