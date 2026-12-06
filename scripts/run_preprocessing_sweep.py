@@ -1,0 +1,236 @@
+"""Preprocessing sweep with leakage-free validation (P0/P1 tooling).
+
+For each (category, seed, config): fit on normal train, pick the anomaly
+threshold on a **normal-only validation split**, then evaluate on the official
+test split. Saves one JSON per run under ``results/preprocessing/<config_hash>/``.
+
+Example (fast, classic):
+    python -m scripts.run_preprocessing_sweep --split dev --feature classic \
+        --reducer standardize --detector knn --seeds 42 --augmentation-policy per_type --no-pixel
+
+Example (deep):
+    python -m scripts.run_preprocessing_sweep --split dev --feature deep \
+        --detector knn --seeds 42 43 44 --no-pixel
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List
+
+import numpy as np
+import torch
+
+from src.dataset import MVTecDataset
+from src.experiment import configure_determinism, load_config, save_json, set_seed
+from src.metrics import aupro, image_auroc, pixel_auroc, upsample_score_map
+from src.pipeline import build_pipeline
+from src.splits import train_val_indices
+from src.thresholds import (
+    balanced_accuracy_at_threshold,
+    f1_at_threshold,
+    oracle_f1,
+    percentile_threshold,
+)
+
+OBJECT_CATEGORIES = {
+    "bottle", "cable", "capsule", "hazelnut", "metal_nut",
+    "pill", "screw", "toothbrush", "transistor", "zipper",
+}
+DEV_CATEGORIES = ["carpet", "leather", "bottle", "metal_nut"]
+HELDOUT_CATEGORIES = [
+    "grid", "tile", "wood",
+    "cable", "capsule", "hazelnut", "pill", "screw", "toothbrush", "transistor", "zipper",
+]
+
+
+def _sid(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def _jsonable(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {str(k): _jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(v) for v in obj]
+    if isinstance(obj, torch.device):
+        return str(obj)
+    return obj
+
+
+def _git_commit() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True
+        ).strip()
+    except Exception:
+        return "unknown"
+
+
+def _grid_from_len(num_patches: int):
+    side = int(round(np.sqrt(num_patches)))
+    if side * side != num_patches:
+        raise ValueError(f"Patch score count {num_patches} is not a perfect square")
+    return side, side
+
+
+def _categories(args, config) -> List[str]:
+    if args.categories:
+        return list(args.categories)
+    if args.split == "dev":
+        return list(DEV_CATEGORIES)
+    if args.split == "heldout":
+        return list(HELDOUT_CATEGORIES)
+    return list(config.get("categories", DEV_CATEGORIES + HELDOUT_CATEGORIES))
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="Preprocessing sweep (validation-thresholded).")
+    p.add_argument("--config", default="configs/default.json")
+    p.add_argument("--categories", nargs="*", default=None)
+    p.add_argument("--split", choices=["dev", "heldout", "all"], default="dev")
+    p.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
+    p.add_argument("--feature", choices=["classic", "deep"], default="classic")
+    p.add_argument("--reducer", choices=["none", "standardize", "pca"], default="standardize")
+    p.add_argument("--reducer-kwargs", default="{}")
+    p.add_argument("--detector", choices=["knn", "coreset"], default="knn")
+    p.add_argument("--detector-kwargs", default="{}")
+    p.add_argument("--resize-size", type=int, default=None)
+    p.add_argument("--crop-size", type=int, default=None)
+    p.add_argument("--letterbox", choices=["auto", "on", "off"], default="auto")
+    p.add_argument("--letterbox-fill", type=int, default=0)
+    p.add_argument("--augment-profile", choices=["config", "none", "standard", "industrial"], default="config")
+    p.add_argument("--augmentation-policy", choices=["global", "per_type"], default="global")
+    p.add_argument("--restoration", nargs="*", default=None)
+    p.add_argument("--val-ratio", type=float, default=0.2)
+    p.add_argument("--threshold-percentile", type=float, default=99.0)
+    p.add_argument("--no-pixel", action="store_true")
+    p.add_argument("--validate", action="store_true", help="run dataset integrity checks first")
+    p.add_argument("--n-jobs", type=int, default=8)
+    p.add_argument("--output-dir", default="./results/preprocessing")
+    args = p.parse_args()
+
+    config = load_config(args.config)
+    root = config.get("dataset_root", "./MVTecAD")
+    resize = args.resize_size or int(config.get("resize_size", 256))
+    crop = args.crop_size or int(config.get("crop_size", 224))
+    restoration = tuple(args.restoration) if args.restoration is not None else tuple(config.get("preprocess_steps", ()))
+
+    if args.augment_profile == "config":
+        profile = str(config.get("augment_profile", "standard"))
+        augment = bool(config.get("augment", True))
+    elif args.augment_profile == "none":
+        profile, augment = "none", False
+    else:
+        profile, augment = args.augment_profile, True
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    feature_kwargs = (
+        dict(config.get("classic", {})) if args.feature == "classic"
+        else {"device": device, "layers": tuple(config.get("deep_layers", ("layer2", "layer3"))),
+              "scales": tuple(config.get("deep_scales", (1.0,)))}
+    )
+    base_cfg = {
+        "feature": args.feature,
+        "feature_kwargs": feature_kwargs,
+        "reducer": args.reducer,
+        "reducer_kwargs": json.loads(args.reducer_kwargs),
+        "detector": args.detector,
+        "detector_kwargs": json.loads(args.detector_kwargs),
+    }
+    study_cfg = {
+        "feature": args.feature, "reducer": args.reducer, "detector": args.detector,
+        "resize_size": resize, "crop_size": crop, "letterbox": args.letterbox,
+        "letterbox_fill": args.letterbox_fill, "augment_profile": profile,
+        "augment": augment, "augmentation_policy": args.augmentation_policy,
+        "restoration": list(restoration), "val_ratio": args.val_ratio,
+        "threshold_percentile": args.threshold_percentile,
+        "feature_kwargs": feature_kwargs, "reducer_kwargs": base_cfg["reducer_kwargs"],
+        "detector_kwargs": base_cfg["detector_kwargs"],
+    }
+    config_hash = _sid(json.dumps(_jsonable(study_cfg), sort_keys=True))
+    out_dir = Path(args.output_dir) / config_hash
+    out_dir.mkdir(parents=True, exist_ok=True)
+    commit = _git_commit()
+
+    cats = _categories(args, config)
+    print(f"[sweep] config {config_hash} | cats={len(cats)} seeds={args.seeds} feature={args.feature} "
+          f"profile={profile} policy={args.augmentation_policy} resize={resize} crop={crop}")
+    print(f"[sweep] out={out_dir} commit={commit}")
+
+    n_runs = 0
+    for seed in args.seeds:
+        for cat in cats:
+            set_seed(seed)
+            configure_determinism()
+            letterbox = (
+                (args.letterbox == "on")
+                or (args.letterbox == "auto" and bool(config.get("letterbox_objects", True)) and cat in OBJECT_CATEGORIES)
+            )
+            ds_common = dict(
+                resize_size=resize, crop_size=crop, letterbox=letterbox,
+                augment_profile=profile, augment_strength=float(config.get("augment_strength", 0.5)),
+                preprocess_steps=restoration, seed=seed,
+                augmentation_policy=args.augmentation_policy, letterbox_fill=args.letterbox_fill,
+            )
+            full_train = MVTecDataset(root, cat, split="train", augment=augment, **ds_common)
+            test_ds = MVTecDataset(root, cat, split="test", augment=False, **ds_common)
+
+            if args.validate:
+                rep_train = full_train.validate_integrity(check_masks=False)
+                rep_test = test_ds.validate_integrity(check_masks=True)
+                if not (rep_train["ok"] and rep_test["ok"]):
+                    print(f"[sweep][WARN] integrity {cat}: train_ok={rep_train['ok']} test_ok={rep_test['ok']}")
+
+            train_idx, val_idx = train_val_indices(len(full_train), args.val_ratio, seed=seed + 7)
+            train_ds = MVTecDataset(root, cat, split="train", augment=augment, indices=train_idx, **ds_common)
+            val_ds = MVTecDataset(root, cat, split="train", augment=False, indices=val_idx, **ds_common)
+
+            pipe = build_pipeline(base_cfg)
+            pipe.fit([train_ds[i] for i in range(len(train_ds))], n_jobs=args.n_jobs)
+
+            val_scored = pipe.score_many([val_ds[i] for i in range(len(val_ds))], n_jobs=args.n_jobs)
+            val_scores = [float(sc) for sc, _ in val_scored]
+            threshold = percentile_threshold(val_scores, args.threshold_percentile)
+
+            test_samples = [test_ds[i] for i in range(len(test_ds))]
+            test_scored = pipe.score_many(test_samples, n_jobs=args.n_jobs)
+            y_true = [int(s["label"]) for s in test_samples]
+            scores = [float(sc) for sc, _ in test_scored]
+            patch_scores = [np.asarray(ps, dtype=np.float32) for _, ps in test_scored]
+
+            f1_op = f1_at_threshold(y_true, scores, threshold)
+            entry: Dict[str, Any] = {
+                "auroc": float(image_auroc(y_true, scores)),
+                "f1_operational": f1_op,
+                "f1_oracle": oracle_f1(y_true, scores),
+                "balanced_accuracy": balanced_accuracy_at_threshold(y_true, scores, threshold),
+                "threshold": threshold,
+                "val_score_mean": float(np.mean(val_scores)),
+                "val_score_p99": threshold,
+                "num_train": len(train_ds), "num_val": len(val_ds), "num_test": len(test_ds),
+                "memory_mb": pipe.memory_bytes() / (1024 * 1024),
+            }
+            if not args.no_pixel:
+                masks = [test_ds.get_mask(i) for i in range(len(test_ds))]
+                score_maps = [upsample_score_map(ps, _grid_from_len(len(ps)), (crop, crop)) for ps in patch_scores]
+                entry["pixel_auroc"] = float(pixel_auroc(score_maps, masks))
+                entry["aupro"] = float(aupro(score_maps, masks, fpr_limit=0.3, n_thresholds=50))
+
+            payload = {
+                "config_hash": config_hash, "commit": commit, "study": _jsonable(study_cfg),
+                "category": cat, "seed": seed, "split": args.split, "result": entry,
+            }
+            save_json(payload, str(out_dir / f"{cat}_seed{seed}.json"))
+            n_runs += 1
+            print(f"  {cat} seed={seed}: AUROC={entry['auroc']:.4f} F1op={f1_op['f1']:.4f} "
+                  f"F1or={entry['f1_oracle']['f1']:.4f} thr={threshold:.4f}")
+
+    print(f"[sweep] done: {n_runs} runs -> {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

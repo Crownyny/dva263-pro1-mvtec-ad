@@ -53,8 +53,10 @@
   - `src/enhancement.py` — `denoise`, `clahe`, `unsharp`, `gamma`, `autocontrast`, `apply_preprocess_steps`.
   - CLI: `--resize-size`, `--crop-size`, `--no-augment`, `--augment-profile {standard,industrial,none}`, `--augment-strength`, `--preprocess-steps`.
 - **Leakage control:** scaler/PCA fitted on train only; augmentation applied to train only.
+- **P0 (leakage-free validation) done:** `src/splits.py`, `src/thresholds.py`, `src/dataset.py` (`indices`, `per_type` augmentation policy, `validate_integrity`), `scripts/run_preprocessing_sweep.py` + `scripts/analyze_preprocessing.py`, tests. Threshold now from **normal-only validation**; `oracle_f1` reported only to quantify optimism.
 - **Evidence:** `results/prep_*` (restoration ablations), `results/robustness_*`.
-- **Gap:** none blocking; document the leakage-prevention rationale in the report.
+- **Gap:** P1–P4 ablation sweep (dev → held-out) pending — see the plan.
+- **Plan/doc:** `docs/plans/PHASE_2_preprocessing_plan.md`, `docs/phases/PHASE_2_preprocessing.md`.
 
 ## Phase 3 — Feature construction / extraction 🟢
 

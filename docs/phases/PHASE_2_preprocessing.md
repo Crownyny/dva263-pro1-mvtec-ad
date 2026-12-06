@@ -1,0 +1,55 @@
+# Phase 2 — Preprocessing (P0: correctness & leakage)
+
+- **Status:** 🟢 P0 done · P1–P4 pending
+- **Branch:** `feat/preprocessing` (stacked on `docs/phase2-plan`)
+- **Plan:** `docs/plans/PHASE_2_preprocessing_plan.md`
+
+## 1. What was done (P0)
+
+- `src/splits.py` — deterministic, disjoint normal-only train/val split (`train_val_indices`).
+- `src/thresholds.py` — leakage-free threshold from **normal-only validation** (`percentile_threshold`) plus `f1_at_threshold`, `balanced_accuracy_at_threshold`, `oracle_f1` (to quantify threshold optimism).
+- `src/dataset.py` (backward-compatible additions):
+  - `indices` to restrict a split (for train/val partitioning),
+  - `augmentation_policy` (`global` default, `per_type` opt-in: objects keep orientation — no 90/270 rotations, no vertical flip),
+  - `letterbox_fill` (padding choice for the sweep),
+  - `validate_integrity()` (image readability + test-mask coverage; explicit, not run on every load).
+- `scripts/run_preprocessing_sweep.py` — config × category × seed sweep; dev/heldout/all; validation-thresholded metrics; JSON per run with **config hash + git commit**.
+- `scripts/analyze_preprocessing.py` — aggregates runs into mean/std per config (JSON + CSV), ranks by a chosen metric.
+- `configs/default.json` — added `val_ratio`, `threshold_percentile`, `augmentation_policy` (behavior-preserving defaults).
+- `tests/test_splits.py`, `tests/test_thresholds.py`.
+
+## 2. Verification
+
+| Check | Result |
+|---|---|
+| `py_compile scripts/ src/ tests/` | OK |
+| `pytest tests/` | **13 passed** |
+| Regression (defaults preserved): classic `carpet` | **AUROC 0.7829, F1 0.8842, 26.9 MB** — exact match |
+| Sweep smoke (`carpet`, classic, 1 seed, per_type) | runs; **AUROC 0.7568**, F1 operational 0.7417 vs oracle 0.8725 (shows threshold optimism) |
+| `analyze_preprocessing` | summary JSON/CSV written |
+
+> The sweep AUROC (0.7568) is lower than the full-train regression (0.7829) because 20% of normals are held out for validation — expected and honest.
+
+## 3. Considerations / decisions
+
+- **Backward compatibility:** new dataset parameters default to the previous behaviour (`indices=None`, `augmentation_policy="global"`, `letterbox_fill=0`); hence the exact regression.
+- **Defaults not changed yet:** `augment_profile` stays `industrial` and policy stays `global`; the sweep explores `standard`/`none` and `per_type` explicitly. Choosing a new default is a **P4** decision (synthesis), not P0 — this avoids confounding and preserves the regression gate.
+- **No test tuning:** thresholds come from normal-only validation; test labels are used only for final metrics. `oracle_f1` is reported only to quantify optimism.
+- **Dev/held-out categories frozen** in the plan: dev = `carpet, leather, bottle, metal_nut`; held-out = the other 11.
+
+## 4. Future work (P1–P4, how)
+
+- **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
+- **P2 — held-out confirmation:** shortlist ≤3 configs, freeze, run on 11 held-out categories. *Gate:* one-shot confirmation (no re-tuning).
+- **P3 — interactions & robustness:** `resolution × geometry`, `profile × policy`; clean vs corrupted test. *Gate:* stability under corruption.
+- **P4 — synthesis:** full-15 descriptive table for the chosen config; decide new defaults; phase doc + report section.
+- **Analysis:** add paired Wilcoxon + Holm + bootstrap CI (scipy available) and plots (factor curves, Pareto).
+- **Geometry levels:** add full-resize / letterbox-all to `MVTecDataset` (currently center-crop + letterbox).
+- **Normalization registry:** backbone-specific normalization for future DINOv2/CLIP.
+- **Deep regression confirmation** on `carpet` (expected 0.9992) — pending a full run.
+
+## Links
+
+- `docs/plans/PHASE_2_preprocessing_plan.md`
+- `docs/PROJECT_STATUS.md` (Phase 2)
+- `docs/PROBLEM_FRAMING.md` (RQ2 robustness)
