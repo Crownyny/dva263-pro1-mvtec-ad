@@ -38,6 +38,30 @@
 - **No test tuning:** thresholds come from normal-only validation; test labels are used only for final metrics. `oracle_f1` is reported only to quantify optimism.
 - **Dev/held-out categories frozen** in the plan: dev = `carpet, leather, bottle, metal_nut`; held-out = the other 11.
 
+## 3b. P1-A — dev screen (preliminary, classic)
+
+Setup: `carpet` + `bottle`, seed 42, classic 112-D + StandardScaler + kNN, 7 configs (224 unless noted). *Screen only — not conclusive.*
+
+| Config | AUROC (mean) | AUPRO (mean) | carpet AUROC | bottle AUROC |
+|---|---|---|---|---|
+| **standard + global** | **0.9159** ±0.081 | **0.8590** | 0.8351 | 0.9968 |
+| none + global | 0.8792 ±0.118 | 0.8390 | 0.7608 | 0.9976 |
+| industrial + clahe | 0.8838 ±0.081 | 0.8349 | 0.8034 | 0.9643 |
+| industrial + global (baseline) | 0.8693 ±0.113 | 0.8347 | 0.7568 | 0.9817 |
+| industrial + per_type | 0.8725 ±0.116 | 0.8320 | 0.7568 | 0.9881 |
+| industrial + clahe + unsharp | 0.8050 ±0.010 | 0.8064 | 0.7949 | 0.8151 |
+| industrial + res 384 | 0.8776 ±0.083 | 0.7901 | 0.7949 | 0.9603 |
+
+Findings (preliminary):
+- **`standard` profile dominates** `industrial` on both AUROC and AUPRO (clean benchmark) → strong signal to make `standard` the default (P4 decision).
+- **Aggressive restoration (`clahe+unsharp`) breaks `bottle`** (AUROC 0.815, operational F1 0.25) → not viable.
+- **CLAHE alone** helps `carpet` but hurts `bottle` (mixed, ~neutral AUPRO).
+- **Resolution 384 under `industrial`** gives no AUROC gain and worse AUPRO → deprioritised (also confounded: resolution only tested under `industrial`).
+- **`per_type`** leaves texture unchanged and slightly improves the object category → weakly positive.
+- **Threshold optimism is real:** e.g. `standard`/`carpet` operational F1 0.69 vs oracle F1 0.89 → validation-percentile thresholds are conservative; AUROC/AUPRO remain primary.
+
+Caveats: 1 seed, 2 categories, classic only, large std across 2 cats. P1-B confirms with 4 dev categories × 3 seeds.
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
