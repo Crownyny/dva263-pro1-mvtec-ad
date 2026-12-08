@@ -1,6 +1,6 @@
 # Phase 2 — Preprocessing (P0: correctness & leakage)
 
-- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟢 **deep confirmation done** (§3m) · 🟡 geometric clean-vs-corrupted pending (§5) · 🟡 default not frozen yet (after corrupted; wire `augmentation_policy` into the canonical runners first)
+- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟢 **deep confirmation done** (§3m) · 🟢 **clean-vs-corrupted with geometric corruptions done** (§3n, 1 seed) · 🟡 default not frozen yet (wire `augmentation_policy` into the canonical runners first)
 - **Issue:** #1 `[Phase 2][P1] Preprocessing — finalize validation and select the configuration`
 - **Branch:** `feat/preprocessing` (stacked on `docs/phase2-plan`)
 - **Plan:** `docs/plans/PHASE_2_preprocessing_plan.md`
@@ -288,6 +288,32 @@ Findings:
 - With **n=4 dev categories and near-ceiling performance**, the differences are **not statistically significant**. Do not claim significance; the classic held-out result is the stronger evidence for `per_type`.
 - Deep threshold on dev: p95 F1 0.978, FPR 0.123; p99 F1 0.987, FPR 0.044. The pre-registered p95 is kept; deep might prefer a higher percentile, but this is not re-tuned.
 
+## 3n. Clean vs corrupted (dev 4 cats, seed 42, classic) — geometric included
+
+Setup: 4 dev categories, seed 42, classic 112-D + StandardScaler + kNN, threshold 95; baseline `industrial+global` vs finalist `standard+per_type`; **1 seed (reduced scope)**. Conditions: clean + {brightness, gaussian_blur, gaussian_noise, perspective, rotation, translate} × {0.3, 0.6}, with geometric corruptions transforming the masks (`apply_corruption_pair`). Macro over categories.
+
+| Condition | baseline AUROC/AUPRO | finalist AUROC/AUPRO |
+|---|---|---|
+| clean | 0.786/0.737 | **0.893/0.809** |
+| brightness@0.3 | 0.759/0.723 | 0.874/0.798 |
+| brightness@0.6 | 0.750/0.693 | 0.865/0.778 |
+| gaussian_blur@0.3 | 0.818/0.696 | 0.840/0.683 |
+| gaussian_blur@0.6 | **0.866/0.659** | 0.686/0.400 |
+| gaussian_noise@0.3 | 0.727/0.600 | 0.784/0.669 |
+| gaussian_noise@0.6 | 0.722/0.604 | 0.752/0.498 |
+| perspective@0.3 | 0.610/0.558 | 0.733/0.623 |
+| perspective@0.6 | 0.585/0.508 | 0.600/0.432 |
+| rotation@0.3 | 0.740/0.681 | 0.843/0.762 |
+| rotation@0.6 | 0.729/0.665 | 0.846/0.734 |
+| translate@0.3 | 0.716/0.654 | 0.817/0.727 |
+| translate@0.6 | 0.683/0.642 | 0.653/0.626 |
+
+Findings:
+- The finalist is better in **11/13 conditions**. The baseline wins under **heavy blur** (`gaussian_blur@0.6`: 0.866 vs 0.686 AUROC) and slightly under `translate@0.6` (0.683 vs 0.653). This matches §3f: the `industrial` profile buys blur robustness for objects, but at the cost of clean performance.
+- **Perspective is the hardest** for both (≈0.60 AUROC at 0.6); rotation is benign.
+- **FPR@95 under corruption is high** (clean 0.275 baseline / 0.315 finalist; `gaussian_blur@0.6` 0.663/1.000; `gaussian_noise@0.6` 0.256/1.000; `perspective@0.6` 0.784/0.989). The clean-validation threshold is too low under degradation: a deployment would recalibrate per operating condition. Report observed FPR; do not hide it.
+- **Reduced scope** (1 seed, 4 dev cats) → directional, not significant (clean comparison: ΔAUROC +0.1071 [+0.0181, +0.2416], 4/0, p=0.125). A 3-seed run is future work.
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
@@ -308,7 +334,7 @@ Everything below runs with `bash scripts/phase2_pending.sh` (or one step at a ti
 | Review the threshold-percentile calibration | done (§3h) | `results/preprocessing/p1c_thresholds/review/` |
 | Held-out confirmation for the shortlisted configs | ✅ **done** (§3l): 11 held-out cats × 3 seeds × {baseline, control, finalist} | `results/preprocessing/p2_heldout/` |
 | Confirm the finalist with deep features | ✅ **done** (§3m): 4 dev cats × 3 seeds × {baseline, finalist}, WRN-50 + kNN | `results/preprocessing/p2_deep_dev/` |
-| Clean vs corrupted, non-geometric + geometric with mask pairs | `corrupted`: 4 dev cats × 3 seeds × {baseline, finalist}; blur, noise, brightness, perspective, rotation, translate at 0.3/0.6 | `results/preprocessing/p3_corrupted_geometric/` |
+| Clean vs corrupted, non-geometric + geometric with mask pairs | ✅ **done** (§3n, reduced to 1 seed): 4 dev cats × {baseline, finalist}; blur, noise, brightness, perspective, rotation, translate at 0.3/0.6 | `results/preprocessing/p3_corrupted_geometric/` |
 | Statistics and decision | `analyze` | `summary*.json/csv`, `summary_compare_*.json`, `threshold_review_finalist/` |
 | Freeze the default and justify it | manual, after G2 (below) | `configs/default.json` + this doc |
 
