@@ -20,7 +20,7 @@ Industrial visual inspection must detect and localise defects while defective sa
 \end{abstract}
 
 \begin{IEEEkeywords}
-one-class anomaly detection, MVTec AD, patch memory bank, classical texture features, robustness, reproducibility
+anomaly localisation, classical texture features, one-class anomaly detection, patch memory bank, reproducibility, robustness
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -112,35 +112,26 @@ std+global & 0.813$\pm$0.122 & 0.707$\pm$0.134 & 0.889 & 0.672 & 0.727 \\
 \subsection{Full benchmark}
 \textbf{[TODO: fill Table~\ref{tab:full15} from \texttt{results/full15/metrics\_summary.json} once the 15-category run completes: classical, deep (1536D) and PCA 128/64 image AUROC, pixel AUROC, AUPRO and F1, macro over categories.]}
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\caption{Full 15-category benchmark (macro over categories; image AUROC / pixel AUROC / AUPRO).}
+\caption{Full 15-category benchmark (macro over categories, $n=15$). Per-category values are in Appendix Table~\ref{tab:percat}.}
 \label{tab:full15}
-\small
-\begin{tabular}{lcccc}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Category & Classical & Deep (1536D) & PCA 128D & PCA 64D \\
+Metric (group) & Classical & Deep 1536D & PCA 128 & PCA 64 \\
 \midrule
-carpet & -- & -- & -- & -- \\
-grid & -- & -- & -- & -- \\
-leather & -- & -- & -- & -- \\
-tile & -- & -- & -- & -- \\
-wood & -- & -- & -- & -- \\
-bottle & -- & -- & -- & -- \\
-cable & -- & -- & -- & -- \\
-capsule & -- & -- & -- & -- \\
-hazelnut & -- & -- & -- & -- \\
-metal\_nut & -- & -- & -- & -- \\
-pill & -- & -- & -- & -- \\
-screw & -- & -- & -- & -- \\
-toothbrush & -- & -- & -- & -- \\
-transistor & -- & -- & -- & -- \\
-zipper & -- & -- & -- & -- \\
-\midrule
-\textbf{macro} & -- & -- & -- & -- \\
+AUROC (all) & -- & -- & -- & -- \\
+AUROC (texture) & -- & -- & -- & -- \\
+AUROC (object) & -- & -- & -- & -- \\
+Pixel AUROC (all) & -- & -- & -- & -- \\
+AUPRO (all) & -- & -- & -- & -- \\
+F1 (all) & -- & -- & -- & -- \\
+Memory (MB) & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \subsection{Compression and cost}
 Memory is the main cost of the patch-memory design. On \emph{carpet}, the 1536-D deep bank occupies 1286 MB and reaches 0.9988 image AUROC; PCA to 128 and 64 dimensions reduces the bank to 107 MB and 54 MB with AUROC 0.9916 and 0.9767, while the 112-D classical bank occupies 27 MB at 0.8210 AUROC. The cost therefore spans two orders of magnitude for a few AUROC points, and the full fifteen-category PCA means are reported in Table~\ref{tab:full15}. A k-center coreset (2,000 centres) reduces the deep bank from 960 MB to 12 MB on \emph{bottle} with a 0.0016 AUROC drop, and from 1286 MB to 12 MB on \emph{carpet} with a 0.0032 drop; this exploratory comparison covers three categories and is reported as such.
@@ -149,7 +140,36 @@ Memory is the main cost of the patch-memory design. On \emph{carpet}, the 1536-D
 On the four development categories, frozen WideResNet-50-2 features reach macro AUROC/AUPRO 0.998/0.949 for the finalist versus 0.992/0.935 for the baseline. The differences are directionally consistent but not statistically significant: the detector is near saturation and only four categories are available, so the smallest attainable two-sided Wilcoxon $p$-value is 0.125.
 
 \subsection{Robustness}
-Under controlled corruptions, the finalist is better than the baseline in 11 of 13 conditions (clean plus six corruption types at two severities). The industrial baseline retains an advantage under heavy blur (image AUROC 0.866 versus 0.686 at severity 0.6), consistent with its domain-randomised training, while perspective is the hardest corruption for both families (about 0.60 AUROC). The observed false-positive rate under corruption is high (up to 1.0 for heavy blur or noise), showing that a threshold calibrated on clean validation images does not transfer to degraded acquisition; deployments should recalibrate per operating condition.
+On the four development categories, with one seed per condition, we evaluate the finalist and the industrial baseline under six corruption types at two severities, giving thirteen conditions including clean (Table~\ref{tab:robust}). The finalist is better in eleven of thirteen. Because the comparison rests on four paired units and one seed, it is descriptive: with $n=4$ the exact two-sided Wilcoxon test cannot reach $p<0.05$. The industrial baseline retains an advantage under heavy blur (image AUROC 0.866 versus 0.686 at severity 0.6), consistent with its domain-randomised training, while perspective is the hardest corruption for both families (about 0.60 AUROC). The observed false-positive rate under corruption is high (up to 1.0 for heavy blur or noise), so a threshold calibrated on clean validation images does not transfer to degraded acquisition; deployment would need recalibration per operating condition.
+
+\begin{table}[t]
+\centering
+\caption{Robustness on four development categories, one seed per condition. AUROC and AUPRO macro over categories; ``base'' is the industrial baseline and ``final'' the standard+per\_type finalist.}
+\label{tab:robust}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & \multicolumn{2}{c}{AUROC} & \multicolumn{2}{c}{AUPRO} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & base & final & base & final \\
+\midrule
+clean & 0.786 & 0.893 & 0.737 & 0.809 \\
+brightness 0.3 & 0.759 & 0.874 & 0.723 & 0.798 \\
+brightness 0.6 & 0.750 & 0.865 & 0.693 & 0.778 \\
+Gaussian blur 0.3 & 0.818 & 0.840 & 0.696 & 0.683 \\
+Gaussian blur 0.6 & 0.866 & 0.686 & 0.659 & 0.400 \\
+Gaussian noise 0.3 & 0.727 & 0.784 & 0.600 & 0.669 \\
+Gaussian noise 0.6 & 0.722 & 0.752 & 0.604 & 0.498 \\
+perspective 0.3 & 0.610 & 0.733 & 0.558 & 0.623 \\
+perspective 0.6 & 0.585 & 0.600 & 0.508 & 0.432 \\
+rotation 0.3 & 0.740 & 0.843 & 0.681 & 0.762 \\
+rotation 0.6 & 0.729 & 0.846 & 0.665 & 0.734 \\
+translate 0.3 & 0.716 & 0.817 & 0.654 & 0.727 \\
+translate 0.6 & 0.683 & 0.653 & 0.642 & 0.626 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Feature and error analysis}
 \textbf{[TODO: layer/pooling/multi-scale ablations; PCA/ICA/t-SNE clustering (R4); decision-tree/XGBoost feature importance and top-$k$ retraining (R5); cross-validation over the normal training split (R1); isolated-distortion training (R3); per-defect-type and defect-size error analysis.]}
@@ -192,6 +212,35 @@ test-tuned F1 & any & 0.932 & not a headline (uses test labels) \\
 
 \section{Reproducibility}
 The repository provides \texttt{requirements.txt}, \texttt{requirements-dev.txt}, \texttt{setup\_env.sh}, \texttt{configs/default.json} and \texttt{configs/preprocessing\_finalist.json}. Tests run with \texttt{pytest tests/} (72 tests). The EDA is generated with \texttt{python -m scripts.run\_eda}; the preprocessing study with \texttt{bash scripts/phase2\_pending.sh}; the main benchmark with \texttt{python -m scripts.run\_experiments}; detector comparisons with \texttt{python -m scripts.run\_phase3}. All result files are stored under \texttt{results/}, and every run records the configuration hash and git commit. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad} (private during development; access on request).
+
+\section{Per-category benchmark}
+\begin{table*}[t]
+\centering
+\caption{Per-category image AUROC (classical / deep 1536D / PCA 128 / PCA 64). Macro values are in Table~\ref{tab:full15}.}
+\label{tab:percat}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Category & Classical & Deep & PCA 128 & PCA 64 \\
+\midrule
+carpet & -- & -- & -- & -- \\
+grid & -- & -- & -- & -- \\
+leather & -- & -- & -- & -- \\
+tile & -- & -- & -- & -- \\
+wood & -- & -- & -- & -- \\
+bottle & -- & -- & -- & -- \\
+cable & -- & -- & -- & -- \\
+capsule & -- & -- & -- & -- \\
+hazelnut & -- & -- & -- & -- \\
+metal\_nut & -- & -- & -- & -- \\
+pill & -- & -- & -- & -- \\
+screw & -- & -- & -- & -- \\
+toothbrush & -- & -- & -- & -- \\
+transistor & -- & -- & -- & -- \\
+zipper & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \begin{thebibliography}{17}
 \bibitem{bergmann2019mvtec} P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger, ``MVTec AD -- A comprehensive real-world dataset for unsupervised anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2019, pp. 9584--9592. doi:10.1109/CVPR.2019.00982.
