@@ -223,6 +223,7 @@ def main() -> None:
         augment=config.get("augment", False),
         augment_profile=config.get("augment_profile", "standard"),
         augment_strength=config.get("augment_strength", 0.5),
+        augmentation_policy=config.get("augmentation_policy", "global"),
         preprocess_steps=preprocess_steps,
         seed=args.seed,
     )

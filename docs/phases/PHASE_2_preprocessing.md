@@ -1,6 +1,6 @@
 # Phase 2 — Preprocessing (P0: correctness & leakage)
 
-- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟢 **deep confirmation done** (§3m) · 🟢 **clean-vs-corrupted with geometric corruptions done** (§3n, 1 seed) · 🟡 default not frozen yet (wire `augmentation_policy` into the canonical runners first)
+- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟢 **deep confirmation done** (§3m) · 🟢 **clean-vs-corrupted with geometric corruptions done** (§3n, 1 seed) · 🟢 **default frozen: `standard + per_type`** (wired into the canonical runners; post-freeze regression recorded below)
 - **Issue:** #1 `[Phase 2][P1] Preprocessing — finalize validation and select the configuration`
 - **Branch:** `feat/preprocessing` (stacked on `docs/phase2-plan`)
 - **Plan:** `docs/plans/PHASE_2_preprocessing_plan.md`
@@ -25,8 +25,10 @@
 |---|---|
 | `py_compile scripts/ src/ tests/` | OK |
 | `pytest tests/` | **13 passed** |
-| Regression (defaults preserved): classic `carpet` | **AUROC 0.7829, F1 0.8842, 26.9 MB** — exact match |
-| Regression (defaults preserved): deep `carpet` | **AUROC 0.9992, F1 0.9944, 1286.2 MB** — exact match |
+| Regression (pre-freeze `industrial+global`): classic `carpet` | **AUROC 0.7829, F1 0.8842, 26.9 MB** |
+| Regression (pre-freeze `industrial+global`): deep `carpet` | **AUROC 0.9992, F1 0.9944, 1286.2 MB** |
+| **Post-freeze default (`standard+per_type`)**: classic `carpet` | **AUROC 0.8210, F1 0.8842, 26.9 MB** |
+| **Post-freeze default (`standard+per_type`)**: deep `carpet` | **AUROC 0.9988, F1 0.9889, 1286.2 MB** |
 | Sweep smoke (`carpet`, classic, 1 seed, per_type) | runs; **AUROC 0.7568**, F1 operational 0.7417 vs oracle 0.8725 (shows threshold optimism) |
 | `analyze_preprocessing` | summary JSON/CSV written |
 
@@ -344,7 +346,7 @@ If the background P2 run mentioned in issue #1 already finished on your machine,
 
 **Outcome: PASSED** (see §3l) — lower 95% bootstrap CI of (finalist − baseline) = **+0.0328 AUROC** and **+0.0561 AUPRO**, both above −0.01. The finalist is also significantly better than the `standard+global` control on AUROC/AUPRO/pixel AUROC.
 
-**Freeze procedure.** If G2 passes: copy `augment_profile: "standard"` and `augmentation_policy: "per_type"` from `configs/preprocessing_finalist.json` into `configs/default.json`, re-run the regression gate (`carpet` classic and deep) and record the new reference numbers here, because changing the default profile changes them on purpose. Report the clean-vs-corrupted trade-off next to the decision: `industrial` stays the robustness baseline for RQ2. **Precondition (not yet done):** the canonical runners (`src/evaluate.py`, `scripts/run_pipeline.py`, and the other `run_*`) do not pass `augmentation_policy` to `MVTecDataset`; wire it from the config first, otherwise `per_type` only affects the sweep.
+**Freeze procedure.** If G2 passes: copy `augment_profile: "standard"` and `augmentation_policy: "per_type"` from `configs/preprocessing_finalist.json` into `configs/default.json`, re-run the regression gate (`carpet` classic and deep) and record the new reference numbers here, because changing the default profile changes them on purpose. Report the clean-vs-corrupted trade-off next to the decision: `industrial` stays the robustness baseline for RQ2. **Freeze applied.** `configs/default.json` now uses `augment_profile: standard` and `augmentation_policy: per_type`; `augmentation_policy` is wired into `src/evaluate.py` and all runners. Post-freeze regression on `carpet` (`python -m scripts.run_experiments --categories carpet --no-pixel`): classic **0.8210**, deep **0.9988**, PCA128 0.9916, PCA64 0.9767; 72 tests pass. The pre-freeze (industrial) reference numbers are kept in §2 for history.
 
 **To fill after the runs:** a §3l held-out table (per category and macro, three configs), a §3m deep confirmation table, a §3n clean-vs-corrupted table with the geometric corruptions, the G2 outcome, and new rows in §3k.
 

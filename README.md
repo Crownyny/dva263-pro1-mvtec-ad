@@ -84,10 +84,12 @@ bash scripts/phase2_pending.sh
 ## Reproduce headline numbers
 
 ```bash
-# Deep features + 1-NN on carpet     -> image AUROC ~0.9992
+# Default preprocessing is `standard` augmentation + `per_type` policy (frozen after held-out confirmation).
+
+# Deep features + 1-NN on carpet     -> image AUROC ~0.9988
 python -m scripts.run_pipeline --category carpet --feature deep --detector knn --no-pixel
 
-# Classic descriptors + kNN on carpet -> image AUROC ~0.7829
+# Classic descriptors + kNN on carpet -> image AUROC ~0.8210
 python -m scripts.run_pipeline --category carpet --feature classic --reducer standardize --detector knn --no-pixel
 ```
 

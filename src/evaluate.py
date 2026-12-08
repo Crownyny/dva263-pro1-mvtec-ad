@@ -96,6 +96,7 @@ def evaluate_category(
     augment: bool = False,
     augment_profile: str = "standard",
     augment_strength: float = 0.5,
+    augmentation_policy: str = "global",
     preprocess_steps: Sequence[str] = (),
     deep_scales: Sequence[float] = (1.0,),
     deep_layers: Sequence[str] = ("layer2", "layer3"),
@@ -122,6 +123,7 @@ def evaluate_category(
         augment=augment,
         augment_profile=augment_profile,
         augment_strength=augment_strength,
+        augmentation_policy=augmentation_policy,
         preprocess_steps=preprocess_steps,
         seed=seed,
     )
@@ -135,6 +137,7 @@ def evaluate_category(
         augment=False,
         augment_profile=augment_profile,
         augment_strength=augment_strength,
+        augmentation_policy=augmentation_policy,
         preprocess_steps=preprocess_steps,
         seed=seed,
     )
