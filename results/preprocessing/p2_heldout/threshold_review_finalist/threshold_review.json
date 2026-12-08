@@ -1,0 +1,881 @@
+{
+  "source": "results/preprocessing/p2_heldout",
+  "n_runs": 33,
+  "categories": [
+    "cable",
+    "capsule",
+    "grid",
+    "hazelnut",
+    "pill",
+    "screw",
+    "tile",
+    "toothbrush",
+    "transistor",
+    "wood",
+    "zipper"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config_hashes": [
+    "577cd6a93096"
+  ],
+  "num_val_per_category": {
+    "cable": [
+      45
+    ],
+    "capsule": [
+      44
+    ],
+    "grid": [
+      53
+    ],
+    "hazelnut": [
+      78
+    ],
+    "pill": [
+      53
+    ],
+    "screw": [
+      64
+    ],
+    "tile": [
+      46
+    ],
+    "toothbrush": [
+      12
+    ],
+    "transistor": [
+      43
+    ],
+    "wood": [
+      49
+    ],
+    "zipper": [
+      48
+    ]
+  },
+  "f1_oracle": {
+    "mean": 0.8889760468561015,
+    "std": 0.07535611669458411,
+    "n": 33
+  },
+  "percentiles": {
+    "90.0": {
+      "f1": {
+        "mean": 0.7499531576505375,
+        "std": 0.18077417233363385,
+        "n": 33
+      },
+      "precision": {
+        "mean": 0.9007043377746001,
+        "std": 0.0878274015528708,
+        "n": 33
+      },
+      "recall": {
+        "mean": 0.6749068060851625,
+        "std": 0.23250586920683095,
+        "n": 33
+      },
+      "balanced_accuracy": {
+        "mean": 0.7523437120723132,
+        "std": 0.12129099314572558,
+        "n": 33
+      },
+      "fpr_test_normals": {
+        "mean": 0.17021938194053587,
+        "std": 0.15125995055913694,
+        "n": 33
+      },
+      "nominal_fpr": 0.1,
+      "per_category": {
+        "cable": {
+          "f1": 0.7061965811965812,
+          "precision": 0.936698717948718,
+          "recall": 0.568840579710145,
+          "balanced_accuracy": 0.7528110944527736,
+          "fpr_test_normals": 0.0632183908045977
+        },
+        "capsule": {
+          "f1": 0.6796792961543919,
+          "precision": 0.9304223989315671,
+          "recall": 0.5382262996941897,
+          "balanced_accuracy": 0.6749102512963702,
+          "fpr_test_normals": 0.18840579710144925
+        },
+        "grid": {
+          "f1": 0.8174136321195146,
+          "precision": 0.8164362519201228,
+          "recall": 0.8245614035087719,
+          "balanced_accuracy": 0.658312447786132,
+          "fpr_test_normals": 0.5079365079365079
+        },
+        "hazelnut": {
+          "f1": 0.9503901927167849,
+          "precision": 0.9898165422885571,
+          "recall": 0.9142857142857143,
+          "balanced_accuracy": 0.9488095238095239,
+          "fpr_test_normals": 0.016666666666666666
+        },
+        "pill": {
+          "f1": 0.5781320142270107,
+          "precision": 0.9780367642307941,
+          "recall": 0.41134751773049644,
+          "balanced_accuracy": 0.6800327332242225,
+          "fpr_test_normals": 0.05128205128205129
+        },
+        "screw": {
+          "f1": 0.3706515811241026,
+          "precision": 0.7893772893772893,
+          "recall": 0.24369747899159666,
+          "balanced_accuracy": 0.5324178451868552,
+          "fpr_test_normals": 0.17886178861788618
+        },
+        "tile": {
+          "f1": 0.891324721324847,
+          "precision": 0.9642642642642643,
+          "recall": 0.8293650793650794,
+          "balanced_accuracy": 0.8742784992784993,
+          "fpr_test_normals": 0.08080808080808081
+        },
+        "toothbrush": {
+          "f1": 0.8055442866801892,
+          "precision": 0.9004761904761905,
+          "recall": 0.7333333333333334,
+          "balanced_accuracy": 0.7555555555555555,
+          "fpr_test_normals": 0.22222222222222224
+        },
+        "transistor": {
+          "f1": 0.5789837726406586,
+          "precision": 0.7302957894355743,
+          "recall": 0.48333333333333334,
+          "balanced_accuracy": 0.6805555555555555,
+          "fpr_test_normals": 0.12222222222222222
+        },
+        "wood": {
+          "f1": 0.938442536213028,
+          "precision": 0.9072436524049428,
+          "recall": 0.9722222222222222,
+          "balanced_accuracy": 0.8282163742690057,
+          "fpr_test_normals": 0.31578947368421056
+        },
+        "zipper": {
+          "f1": 0.9327261197588034,
+          "precision": 0.9646798542425818,
+          "recall": 0.9047619047619048,
+          "balanced_accuracy": 0.8898809523809524,
+          "fpr_test_normals": 0.125
+        }
+      }
+    },
+    "95.0": {
+      "f1": {
+        "mean": 0.7078885679868129,
+        "std": 0.21039768193208558,
+        "n": 33
+      },
+      "precision": {
+        "mean": 0.9117779566423374,
+        "std": 0.09173677114239048,
+        "n": 33
+      },
+      "recall": {
+        "mean": 0.6165957090183,
+        "std": 0.2491452885745215,
+        "n": 33
+      },
+      "balanced_accuracy": {
+        "mean": 0.7443144206987291,
+        "std": 0.1268680043671514,
+        "n": 33
+      },
+      "fpr_test_normals": {
+        "mean": 0.12796686762084153,
+        "std": 0.13549632860906313,
+        "n": 33
+      },
+      "nominal_fpr": 0.05,
+      "per_category": {
+        "cable": {
+          "f1": 0.6928373214087499,
+          "precision": 0.9687462863933453,
+          "recall": 0.5398550724637681,
+          "balanced_accuracy": 0.7555597201399301,
+          "fpr_test_normals": 0.02873563218390805
+        },
+        "capsule": {
+          "f1": 0.5910968198041027,
+          "precision": 0.9287270700314179,
+          "recall": 0.43425076452599387,
+          "balanced_accuracy": 0.6374152373354608,
+          "fpr_test_normals": 0.15942028985507248
+        },
+        "grid": {
+          "f1": 0.7909907139782302,
+          "precision": 0.8304075235109719,
+          "recall": 0.7602339181286549,
+          "balanced_accuracy": 0.6658312447786131,
+          "fpr_test_normals": 0.42857142857142855
+        },
+        "hazelnut": {
+          "f1": 0.9312561907981755,
+          "precision": 1.0,
+          "recall": 0.8714285714285714,
+          "balanced_accuracy": 0.9357142857142856,
+          "fpr_test_normals": 0.0
+        },
+        "pill": {
+          "f1": 0.4927345170858944,
+          "precision": 0.9930555555555555,
+          "recall": 0.32860520094562645,
+          "balanced_accuracy": 0.6578923440625569,
+          "fpr_test_normals": 0.012820512820512822
+        },
+        "screw": {
+          "f1": 0.26415462811611834,
+          "precision": 0.7741690408357075,
+          "recall": 0.1596638655462185,
+          "balanced_accuracy": 0.5147912823666052,
+          "fpr_test_normals": 0.13008130081300814
+        },
+        "tile": {
+          "f1": 0.8869522274350302,
+          "precision": 0.9810865191146881,
+          "recall": 0.8095238095238096,
+          "balanced_accuracy": 0.8845598845598847,
+          "fpr_test_normals": 0.04040404040404041
+        },
+        "toothbrush": {
+          "f1": 0.7998234580161094,
+          "precision": 0.9216317767042405,
+          "recall": 0.7111111111111111,
+          "balanced_accuracy": 0.7722222222222221,
+          "fpr_test_normals": 0.16666666666666666
+        },
+        "transistor": {
+          "f1": 0.5153573082265782,
+          "precision": 0.7385849444672973,
+          "recall": 0.39999999999999997,
+          "balanced_accuracy": 0.6527777777777778,
+          "fpr_test_normals": 0.09444444444444444
+        },
+        "wood": {
+          "f1": 0.9374862513894291,
+          "precision": 0.9202665036136083,
+          "recall": 0.9555555555555554,
+          "balanced_accuracy": 0.8461988304093566,
+          "fpr_test_normals": 0.2631578947368421
+        },
+        "zipper": {
+          "f1": 0.8840848115965242,
+          "precision": 0.9728823028388786,
+          "recall": 0.8123249299719889,
+          "balanced_accuracy": 0.8644957983193278,
+          "fpr_test_normals": 0.08333333333333333
+        }
+      }
+    },
+    "97.0": {
+      "f1": {
+        "mean": 0.6742214724833377,
+        "std": 0.23149739787518783,
+        "n": 33
+      },
+      "precision": {
+        "mean": 0.9298905502966764,
+        "std": 0.07786812990158218,
+        "n": 33
+      },
+      "recall": {
+        "mean": 0.5714750776044768,
+        "std": 0.260803841546698,
+        "n": 33
+      },
+      "balanced_accuracy": {
+        "mean": 0.7408649928070228,
+        "std": 0.13192526312273886,
+        "n": 33
+      },
+      "fpr_test_normals": {
+        "mean": 0.08974509199043114,
+        "std": 0.1057659305862854,
+        "n": 33
+      },
+      "nominal_fpr": 0.03,
+      "per_category": {
+        "cable": {
+          "f1": 0.6741648321940293,
+          "precision": 0.9797720797720798,
+          "recall": 0.5144927536231884,
+          "balanced_accuracy": 0.7486256871564217,
+          "fpr_test_normals": 0.017241379310344827
+        },
+        "capsule": {
+          "f1": 0.5389291918972284,
+          "precision": 0.9267116172776552,
+          "recall": 0.382262996941896,
+          "balanced_accuracy": 0.618667730355006,
+          "fpr_test_normals": 0.14492753623188406
+        },
+        "grid": {
+          "f1": 0.7441931727646013,
+          "precision": 0.8656278229448962,
+          "recall": 0.6608187134502924,
+          "balanced_accuracy": 0.6875522138680034,
+          "fpr_test_normals": 0.2857142857142857
+        },
+        "hazelnut": {
+          "f1": 0.9145547291232657,
+          "precision": 1.0,
+          "recall": 0.8428571428571429,
+          "balanced_accuracy": 0.9214285714285714,
+          "fpr_test_normals": 0.0
+        },
+        "pill": {
+          "f1": 0.4118932773427155,
+          "precision": 0.9914529914529915,
+          "recall": 0.26004728132387706,
+          "balanced_accuracy": 0.6236133842516821,
+          "fpr_test_normals": 0.012820512820512822
+        },
+        "screw": {
+          "f1": 0.2048167092924126,
+          "precision": 0.7925696594427244,
+          "recall": 0.1176470588235294,
+          "balanced_accuracy": 0.5141080822572931,
+          "fpr_test_normals": 0.08943089430894309
+        },
+        "tile": {
+          "f1": 0.8528623233521978,
+          "precision": 1.0,
+          "recall": 0.746031746031746,
+          "balanced_accuracy": 0.8730158730158729,
+          "fpr_test_normals": 0.0
+        },
+        "toothbrush": {
+          "f1": 0.7998234580161094,
+          "precision": 0.9216317767042405,
+          "recall": 0.7111111111111111,
+          "balanced_accuracy": 0.7722222222222221,
+          "fpr_test_normals": 0.16666666666666666
+        },
+        "transistor": {
+          "f1": 0.46137631600050416,
+          "precision": 0.8217338217338218,
+          "recall": 0.325,
+          "balanced_accuracy": 0.6375000000000001,
+          "fpr_test_normals": 0.049999999999999996
+        },
+        "wood": {
+          "f1": 0.9472303955910513,
+          "precision": 0.9506036596868515,
+          "recall": 0.9444444444444443,
+          "balanced_accuracy": 0.8932748538011696,
+          "fpr_test_normals": 0.15789473684210525
+        },
+        "zipper": {
+          "f1": 0.8665917917425995,
+          "precision": 0.9786926242481798,
+          "recall": 0.7815126050420168,
+          "balanced_accuracy": 0.8595063025210085,
+          "fpr_test_normals": 0.0625
+        }
+      }
+    },
+    "99.0": {
+      "f1": {
+        "mean": 0.6167635880372048,
+        "std": 0.2691305536202007,
+        "n": 33
+      },
+      "precision": {
+        "mean": 0.9443258989760742,
+        "std": 0.07579747785304922,
+        "n": 33
+      },
+      "recall": {
+        "mean": 0.5101740860842174,
+        "std": 0.27922936523403413,
+        "n": 33
+      },
+      "balanced_accuracy": {
+        "mean": 0.7257993641574736,
+        "std": 0.14204966435136934,
+        "n": 33
+      },
+      "fpr_test_normals": {
+        "mean": 0.05857535776927012,
+        "std": 0.08518922291068518,
+        "n": 33
+      },
+      "nominal_fpr": 0.01,
+      "per_category": {
+        "cable": {
+          "f1": 0.6429072367799783,
+          "precision": 0.9869281045751634,
+          "recall": 0.47826086956521746,
+          "balanced_accuracy": 0.7333833083458271,
+          "fpr_test_normals": 0.011494252873563218
+        },
+        "capsule": {
+          "f1": 0.48028171537685765,
+          "precision": 0.9448409516172146,
+          "recall": 0.32415902140672787,
+          "balanced_accuracy": 0.6186012498337986,
+          "fpr_test_normals": 0.08695652173913043
+        },
+        "grid": {
+          "f1": 0.6317210232872884,
+          "precision": 0.8753308682386697,
+          "recall": 0.5087719298245613,
+          "balanced_accuracy": 0.6512113617376775,
+          "fpr_test_normals": 0.2063492063492063
+        },
+        "hazelnut": {
+          "f1": 0.8732866724992708,
+          "precision": 1.0,
+          "recall": 0.7761904761904761,
+          "balanced_accuracy": 0.888095238095238,
+          "fpr_test_normals": 0.0
+        },
+        "pill": {
+          "f1": 0.2639200940617688,
+          "precision": 1.0,
+          "recall": 0.1536643026004728,
+          "balanced_accuracy": 0.5768321513002365,
+          "fpr_test_normals": 0.0
+        },
+        "screw": {
+          "f1": 0.15649550663612535,
+          "precision": 0.7942612942612942,
+          "recall": 0.08683473389355743,
+          "balanced_accuracy": 0.5108970417435267,
+          "fpr_test_normals": 0.06504065040650407
+        },
+        "tile": {
+          "f1": 0.8152091424489978,
+          "precision": 1.0,
+          "recall": 0.6944444444444443,
+          "balanced_accuracy": 0.8472222222222222,
+          "fpr_test_normals": 0.0
+        },
+        "toothbrush": {
+          "f1": 0.7998234580161094,
+          "precision": 0.9216317767042405,
+          "recall": 0.7111111111111111,
+          "balanced_accuracy": 0.7722222222222221,
+          "fpr_test_normals": 0.16666666666666666
+        },
+        "transistor": {
+          "f1": 0.3248466907456716,
+          "precision": 0.8927875243664717,
+          "recall": 0.21666666666666665,
+          "balanced_accuracy": 0.5944444444444444,
+          "fpr_test_normals": 0.027777777777777776
+        },
+        "wood": {
+          "f1": 0.9506132645801749,
+          "precision": 0.9941520467836257,
+          "recall": 0.9111111111111111,
+          "balanced_accuracy": 0.9467836257309941,
+          "fpr_test_normals": 0.017543859649122806
+        },
+        "zipper": {
+          "f1": 0.845294663977009,
+          "precision": 0.9776523221901373,
+          "recall": 0.7507002801120448,
+          "balanced_accuracy": 0.8441001400560225,
+          "fpr_test_normals": 0.0625
+        }
+      }
+    }
+  },
+  "paired_vs_chosen": {
+    "90.0": {
+      "f1": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.7078885679868129,
+        "candidate_mean": 0.7499531576505373,
+        "mean_diff": 0.04206458966372455,
+        "median_diff": 0.02642291814128439,
+        "ci95": {
+          "low": 0.02134554419561553,
+          "high": 0.06392854441293463,
+          "n": 11
+        },
+        "wins": 11,
+        "losses": 0,
+        "ties": 0,
+        "wilcoxon_p": 0.0009765625,
+        "per_category_diff": {
+          "cable": 0.013359259787831368,
+          "capsule": 0.08858247635028926,
+          "grid": 0.02642291814128439,
+          "hazelnut": 0.019134001918609478,
+          "pill": 0.08539749714111627,
+          "screw": 0.10649695300798429,
+          "tile": 0.004372493889816753,
+          "toothbrush": 0.005720828664079747,
+          "transistor": 0.06362646441408037,
+          "wood": 0.0009562848235988852,
+          "zipper": 0.048641308162279184
+        }
+      },
+      "balanced_accuracy": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.7443144206987291,
+        "candidate_mean": 0.7523437120723131,
+        "mean_diff": 0.008029291373584102,
+        "median_diff": 0.01309523809523827,
+        "ci95": {
+          "low": -0.0030303536376280146,
+          "high": 0.019125501431251475,
+          "n": 11
+        },
+        "wins": 6,
+        "losses": 5,
+        "ties": 0,
+        "wilcoxon_p": 0.2060546875,
+        "per_category_diff": {
+          "cable": -0.002748625687156503,
+          "capsule": 0.037495013960909374,
+          "grid": -0.007518796992481147,
+          "hazelnut": 0.01309523809523827,
+          "pill": 0.022140389161665608,
+          "screw": 0.01762656282024999,
+          "tile": -0.010281385281385336,
+          "toothbrush": -0.016666666666666607,
+          "transistor": 0.02777777777777768,
+          "wood": -0.017982456140350878,
+          "zipper": 0.02538515406162467
+        }
+      },
+      "fpr_test_normals": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.12796686762084153,
+        "candidate_mean": 0.1702193819405359,
+        "mean_diff": 0.04225251431969435,
+        "median_diff": 0.04040404040404041,
+        "ci95": {
+          "low": 0.03317491418172089,
+          "high": 0.05233602893019079,
+          "n": 11
+        },
+        "wins": 11,
+        "losses": 0,
+        "ties": 0,
+        "wilcoxon_p": 0.0009765625,
+        "per_category_diff": {
+          "cable": 0.03448275862068964,
+          "capsule": 0.028985507246376774,
+          "grid": 0.07936507936507936,
+          "hazelnut": 0.016666666666666666,
+          "pill": 0.038461538461538464,
+          "screw": 0.04878048780487804,
+          "tile": 0.04040404040404041,
+          "toothbrush": 0.05555555555555558,
+          "transistor": 0.027777777777777776,
+          "wood": 0.052631578947368474,
+          "zipper": 0.04166666666666667
+        }
+      }
+    },
+    "97.0": {
+      "f1": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.7078885679868129,
+        "candidate_mean": 0.6742214724833379,
+        "mean_diff": -0.03366709550347518,
+        "median_diff": -0.03408990408283241,
+        "ci95": {
+          "low": -0.04923133487255487,
+          "high": -0.018288636089287016,
+          "n": 11
+        },
+        "wins": 1,
+        "losses": 9,
+        "ties": 1,
+        "wilcoxon_p": 0.00390625,
+        "per_category_diff": {
+          "cable": -0.018672489214720533,
+          "capsule": -0.05216762790687424,
+          "grid": -0.04679754121362889,
+          "hazelnut": -0.016701461674909712,
+          "pill": -0.08084123974317886,
+          "screw": -0.05933791882370573,
+          "tile": -0.03408990408283241,
+          "toothbrush": 0.0,
+          "transistor": -0.053980992226074054,
+          "wood": 0.009744144201622174,
+          "zipper": -0.017493019853924707
+        }
+      },
+      "balanced_accuracy": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.7443144206987291,
+        "candidate_mean": 0.7408649928070227,
+        "mean_diff": -0.003449427891706355,
+        "median_diff": -0.006934032983508365,
+        "ci95": {
+          "low": -0.014586415636954626,
+          "high": 0.009643235473463407,
+          "n": 11
+        },
+        "wins": 2,
+        "losses": 8,
+        "ties": 1,
+        "wilcoxon_p": 0.375,
+        "per_category_diff": {
+          "cable": -0.006934032983508365,
+          "capsule": -0.018747506980454798,
+          "grid": 0.021720969089390252,
+          "hazelnut": -0.014285714285714235,
+          "pill": -0.03427895981087481,
+          "screw": -0.0006832001093121098,
+          "tile": -0.011544011544011745,
+          "toothbrush": 0.0,
+          "transistor": -0.015277777777777724,
+          "wood": 0.04707602339181294,
+          "zipper": -0.00498949579831931
+        }
+      },
+      "fpr_test_normals": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.12796686762084153,
+        "candidate_mean": 0.08974509199043114,
+        "mean_diff": -0.03822177563041041,
+        "median_diff": -0.02083333333333333,
+        "ci95": {
+          "low": -0.06676825953140861,
+          "high": -0.014714397309424984,
+          "n": 11
+        },
+        "wins": 0,
+        "losses": 8,
+        "ties": 3,
+        "wilcoxon_p": 0.0078125,
+        "per_category_diff": {
+          "cable": -0.011494252873563222,
+          "capsule": -0.014492753623188415,
+          "grid": -0.14285714285714285,
+          "hazelnut": 0.0,
+          "pill": 0.0,
+          "screw": -0.040650406504065054,
+          "tile": -0.04040404040404041,
+          "toothbrush": 0.0,
+          "transistor": -0.044444444444444446,
+          "wood": -0.10526315789473684,
+          "zipper": -0.02083333333333333
+        }
+      }
+    },
+    "99.0": {
+      "f1": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.7078885679868129,
+        "candidate_mean": 0.6167635880372048,
+        "mean_diff": -0.09112497994960816,
+        "median_diff": -0.07174308498603243,
+        "ci95": {
+          "low": -0.13656674265575264,
+          "high": -0.04929920347653969,
+          "n": 11
+        },
+        "wins": 1,
+        "losses": 9,
+        "ties": 1,
+        "wilcoxon_p": 0.00390625,
+        "per_category_diff": {
+          "cable": -0.049930084628771576,
+          "capsule": -0.11081510442724501,
+          "grid": -0.15926969069094177,
+          "hazelnut": -0.05796951829890462,
+          "pill": -0.22881442302412558,
+          "screw": -0.10765912147999299,
+          "tile": -0.07174308498603243,
+          "toothbrush": 0.0,
+          "transistor": -0.19051061748090664,
+          "wood": 0.013127013190745829,
+          "zipper": -0.03879014761951516
+        }
+      },
+      "balanced_accuracy": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.7443144206987291,
+        "candidate_mean": 0.7257993641574737,
+        "mean_diff": -0.018515056541255546,
+        "median_diff": -0.02039565826330525,
+        "ci95": {
+          "low": -0.0418500985897037,
+          "high": 0.010538467783360848,
+          "n": 11
+        },
+        "wins": 1,
+        "losses": 9,
+        "ties": 1,
+        "wilcoxon_p": 0.083984375,
+        "per_category_diff": {
+          "cable": -0.022176411794103013,
+          "capsule": -0.018813987501662188,
+          "grid": -0.014619883040935644,
+          "hazelnut": -0.04761904761904756,
+          "pill": -0.08106019276232046,
+          "screw": -0.0038942406230785265,
+          "tile": -0.03733766233766245,
+          "toothbrush": 0.0,
+          "transistor": -0.05833333333333335,
+          "wood": 0.10058479532163744,
+          "zipper": -0.02039565826330525
+        }
+      },
+      "fpr_test_normals": {
+        "n_categories": 11,
+        "categories": [
+          "cable",
+          "capsule",
+          "grid",
+          "hazelnut",
+          "pill",
+          "screw",
+          "tile",
+          "toothbrush",
+          "transistor",
+          "wood",
+          "zipper"
+        ],
+        "baseline_mean": 0.12796686762084153,
+        "candidate_mean": 0.058575357769270114,
+        "mean_diff": -0.06939150985157143,
+        "median_diff": -0.04040404040404041,
+        "ci95": {
+          "low": -0.12163925301227609,
+          "high": -0.026405248796686123,
+          "n": 11
+        },
+        "wins": 0,
+        "losses": 9,
+        "ties": 2,
+        "wilcoxon_p": 0.00390625,
+        "per_category_diff": {
+          "cable": -0.01724137931034483,
+          "capsule": -0.07246376811594205,
+          "grid": -0.22222222222222224,
+          "hazelnut": 0.0,
+          "pill": -0.012820512820512822,
+          "screw": -0.06504065040650407,
+          "tile": -0.04040404040404041,
+          "toothbrush": 0.0,
+          "transistor": -0.06666666666666667,
+          "wood": -0.24561403508771928,
+          "zipper": -0.02083333333333333
+        }
+      }
+    }
+  }
+}

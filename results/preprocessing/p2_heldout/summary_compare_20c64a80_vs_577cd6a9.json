@@ -1,0 +1,309 @@
+{
+  "baseline": "20c64a809682",
+  "candidate": "577cd6a93096",
+  "metrics": {
+    "auroc": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.8124807017745534,
+      "candidate_mean": 0.8394321894961404,
+      "mean_diff": 0.026951487721587064,
+      "median_diff": 0.01137955182072814,
+      "ci95": {
+        "low": 0.008941351138029711,
+        "high": 0.04747893961451706,
+        "n": 11
+      },
+      "wins": 7,
+      "losses": 1,
+      "ties": 3,
+      "wilcoxon_p": 0.015625,
+      "per_category_diff": {
+        "cable": 0.03248375812093973,
+        "capsule": 0.07778220981252493,
+        "grid": 0.0,
+        "hazelnut": 0.008095238095238377,
+        "pill": -0.0018185124568104172,
+        "screw": 0.04345152695224441,
+        "tile": 0.0,
+        "toothbrush": 0.025925925925925908,
+        "transistor": 0.09916666666666663,
+        "wood": 0.0,
+        "zipper": 0.01137955182072814
+      },
+      "wilcoxon_p_holm": 0.046875
+    },
+    "aupro": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.7067878072788082,
+      "candidate_mean": 0.7372651828757033,
+      "mean_diff": 0.030477375596895066,
+      "median_diff": 0.012612416813972738,
+      "ci95": {
+        "low": 0.012717222445291533,
+        "high": 0.050679146453518904,
+        "n": 11
+      },
+      "wins": 8,
+      "losses": 0,
+      "ties": 3,
+      "wilcoxon_p": 0.0078125,
+      "per_category_diff": {
+        "cable": 0.03314246088825967,
+        "capsule": 0.009685389940345845,
+        "grid": 0.0,
+        "hazelnut": 0.007531349638802087,
+        "pill": 0.03992681104349194,
+        "screw": 0.059291766415578984,
+        "tile": 0.0,
+        "toothbrush": 0.10262989508288134,
+        "transistor": 0.07043104174251313,
+        "wood": 0.0,
+        "zipper": 0.012612416813972738
+      },
+      "wilcoxon_p_holm": 0.0390625
+    },
+    "pixel_auroc": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.8888642416140192,
+      "candidate_mean": 0.901451458546444,
+      "mean_diff": 0.012587216932424816,
+      "median_diff": 0.004406107529242087,
+      "ci95": {
+        "low": 0.0053123798256343524,
+        "high": 0.020940801050909806,
+        "n": 11
+      },
+      "wins": 8,
+      "losses": 0,
+      "ties": 3,
+      "wilcoxon_p": 0.0078125,
+      "per_category_diff": {
+        "cable": 0.017984192349919548,
+        "capsule": 0.0026867246114736787,
+        "grid": 0.0,
+        "hazelnut": 0.004406107529242087,
+        "pill": 0.0222926583346843,
+        "screw": 0.019345085296310738,
+        "tile": 0.0,
+        "toothbrush": 0.044376168180013664,
+        "transistor": 0.023133018182794007,
+        "wood": 0.0,
+        "zipper": 0.004235431772234954
+      },
+      "wilcoxon_p_holm": 0.0390625
+    },
+    "f1_operational": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.6722639624299508,
+      "candidate_mean": 0.7078885679868129,
+      "mean_diff": 0.03562460555686215,
+      "median_diff": 0.007943289054737845,
+      "ci95": {
+        "low": 0.00812553018592871,
+        "high": 0.07276959082802802,
+        "n": 11
+      },
+      "wins": 7,
+      "losses": 1,
+      "ties": 3,
+      "wilcoxon_p": 0.0390625,
+      "per_category_diff": {
+        "cable": 0.0034312816205718244,
+        "capsule": 0.18826034906521166,
+        "grid": 0.0,
+        "hazelnut": 0.028103736017813685,
+        "pill": 0.06617198080017689,
+        "screw": 0.007943289054737845,
+        "tile": 0.0,
+        "toothbrush": 0.04118666996755671,
+        "transistor": 0.07128722736404453,
+        "wood": 0.0,
+        "zipper": -0.014513872764629454
+      },
+      "wilcoxon_p_holm": 0.078125
+    },
+    "balanced_accuracy": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.7272719339262846,
+      "candidate_mean": 0.7443144206987291,
+      "mean_diff": 0.017042486772444517,
+      "median_diff": 0.014680159920040015,
+      "ci95": {
+        "low": 0.0037502712983677935,
+        "high": 0.03244304071132021,
+        "n": 11
+      },
+      "wins": 7,
+      "losses": 1,
+      "ties": 3,
+      "wilcoxon_p": 0.0546875,
+      "per_category_diff": {
+        "cable": 0.014680159920040015,
+        "capsule": 0.07113415769179632,
+        "grid": 0.0,
+        "hazelnut": 0.023809523809523725,
+        "pill": 0.028368794326241287,
+        "screw": -0.020188563230170042,
+        "tile": 0.0,
+        "toothbrush": 0.04999999999999982,
+        "transistor": 0.019444444444444486,
+        "wood": 0.0,
+        "zipper": 0.00021883753501406034
+      },
+      "wilcoxon_p_holm": 0.078125
+    }
+  },
+  "groups": {
+    "texture": {
+      "auroc": {
+        "n_categories": 3,
+        "baseline_mean": 0.8886163219496553,
+        "candidate_mean": 0.8886163219496553,
+        "mean_diff": 0.0,
+        "wins": 0,
+        "losses": 0
+      },
+      "aupro": {
+        "n_categories": 3,
+        "baseline_mean": 0.7229864225837797,
+        "candidate_mean": 0.7229864225837797,
+        "mean_diff": 0.0,
+        "wins": 0,
+        "losses": 0
+      },
+      "pixel_auroc": {
+        "n_categories": 3,
+        "baseline_mean": 0.8867519653659435,
+        "candidate_mean": 0.8867519653659435,
+        "mean_diff": 0.0,
+        "wins": 0,
+        "losses": 0
+      },
+      "f1_operational": {
+        "n_categories": 3,
+        "baseline_mean": 0.8718097309342299,
+        "candidate_mean": 0.8718097309342299,
+        "mean_diff": 0.0,
+        "wins": 0,
+        "losses": 0
+      },
+      "balanced_accuracy": {
+        "n_categories": 3,
+        "baseline_mean": 0.7988633199159514,
+        "candidate_mean": 0.7988633199159514,
+        "mean_diff": 0.0,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "object": {
+      "auroc": {
+        "n_categories": 8,
+        "baseline_mean": 0.7839298442088901,
+        "candidate_mean": 0.8209881398260723,
+        "mean_diff": 0.03705829561718221,
+        "wins": 7,
+        "losses": 1
+      },
+      "aupro": {
+        "n_categories": 8,
+        "baseline_mean": 0.7007133265394438,
+        "candidate_mean": 0.7426197179851746,
+        "mean_diff": 0.04190639144573072,
+        "wins": 8,
+        "losses": 0
+      },
+      "pixel_auroc": {
+        "n_categories": 8,
+        "baseline_mean": 0.8896563452070475,
+        "candidate_mean": 0.9069637684891316,
+        "mean_diff": 0.017307423282084122,
+        "wins": 8,
+        "losses": 0
+      },
+      "f1_operational": {
+        "n_categories": 8,
+        "baseline_mean": 0.5974342992408461,
+        "candidate_mean": 0.6464181318815316,
+        "mean_diff": 0.04898383264068546,
+        "wins": 7,
+        "losses": 1
+      },
+      "balanced_accuracy": {
+        "n_categories": 8,
+        "baseline_mean": 0.7004251641801595,
+        "candidate_mean": 0.7238585834922708,
+        "mean_diff": 0.02343341931211121,
+        "wins": 7,
+        "losses": 1
+      }
+    }
+  },
+  "baseline_label": "classic/standard/global/res224/rest:-",
+  "candidate_label": "classic/standard/per_type/res224/rest:-"
+}

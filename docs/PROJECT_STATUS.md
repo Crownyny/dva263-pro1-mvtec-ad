@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | 0 | Problem framing | 🟢 Implemented | Problem formulation (15) | — | `docs/PROBLEM_FRAMING.md`, `docs/PRO1 Problem Formulation …docx` |
 | 1 | Data acquisition & exploration | 🟡 Tooling ready, run pending | Data exploration (10) | `src/dataset.py`, `scripts/run_eda.py` | `results/eda/` (after the run), `docs/phases/PHASE_1_data_exploration.md` |
-| 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented · 🟡 held-out/deep/geometric runs pending | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py`, `scripts/run_preprocessing_sweep.py` | `results/preprocessing/`, `results/prep_*`, `results/robustness_*` |
+| 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented · 🟢 held-out G2 confirmed · 🟡 deep/geometric pending | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py`, `scripts/run_preprocessing_sweep.py` | `results/preprocessing/`, `results/prep_*`, `results/robustness_*` |
 | 3 | Feature construction / extraction | 🟢 Implemented | Feature Construction (10) | `src/classic_features.py`, `src/deep_features.py` | `results/standard`, `results/multiscale`, `results/all` |
 | 4 | Feature selection / dimensionality reduction | 🟡 Partial | Feature Construction (10) | `src/memory_bank.py`, `--pca-dims` | PCA 128/64 numbers in summaries |
 | 5 | ML modeling / application | 🟢 Implemented | Developing ML models (15) | `src/detectors.py`, `src/memory_bank.py`, `run_phase3.py` | `results/phase3/*_methods.json` |
@@ -57,7 +57,8 @@
 - **P0 (leakage-free validation) done:** `src/splits.py`, `src/thresholds.py`, `src/dataset.py` (`indices`, `per_type` augmentation policy, `validate_integrity`), `scripts/run_preprocessing_sweep.py` + `scripts/analyze_preprocessing.py`, tests. Threshold now from **normal-only validation**; `oracle_f1` reported only to quantify optimism.
 - **Evidence:** `results/prep_*` (restoration ablations), `results/robustness_*`.
 - **P1-A/B/C done** (dev screen, dev confirmation, threshold percentile 95); **P1-C reviewed**: the validation percentile does not control the test false-alarm rate (observed FPR 0.28 vs 0.05 nominal at p95). Paired statistics on P1-B, geometric test corruptions with aligned masks, two sweep bug fixes and a frozen finalist config (`configs/preprocessing_finalist.json`) — see phase doc §3h–§3k.
-- **Gap:** held-out confirmation (gate G2), deep confirmation, clean-vs-corrupted with geometric corruptions → `bash scripts/phase2_pending.sh`; then freeze the default (phase doc §5).
+- **P2 held-out done, G2 confirmed** (§3l): finalist `standard+per_type` macro AUROC **0.839** / AUPRO **0.737** vs baseline **0.773/0.645**; ΔAUROC **+0.0664** [+0.0328, +0.1044], ΔAUPRO **+0.0919** [+0.0561, +0.1339]; also significantly better than the `standard+global` control on AUROC/AUPRO/pixel AUROC. Held-out FPR@95 = **0.128** observed vs 0.05 nominal.
+- **Gap:** deep confirmation, clean-vs-corrupted with geometric corruptions → `bash scripts/phase2_pending.sh deep|corrupted|analyze`; then freeze the default (phase doc §5) — first wire `augmentation_policy` into the canonical runners.
 - **Plan/doc:** `docs/plans/PHASE_2_preprocessing_plan.md`, `docs/phases/PHASE_2_preprocessing.md`.
 
 ## Phase 3 — Feature construction / extraction 🟢

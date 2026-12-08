@@ -1,6 +1,6 @@
 # Phase 2 — Preprocessing (P0: correctness & leakage)
 
-- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟡 P2 held-out, deep confirmation and geometric clean-vs-corrupted **runs pending** (§5) · 🟡 default not frozen yet (waits for gate G2)
+- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟡 deep confirmation and geometric clean-vs-corrupted pending (§5) · 🟡 default not frozen yet (after deep/corrupted; wire `augmentation_policy` into the canonical runners first)
 - **Issue:** #1 `[Phase 2][P1] Preprocessing — finalize validation and select the configuration`
 - **Branch:** `feat/preprocessing` (stacked on `docs/phase2-plan`)
 - **Plan:** `docs/plans/PHASE_2_preprocessing_plan.md`
@@ -210,14 +210,63 @@ Smoke-tested end to end (sweep with geometric corruptions → analysis → G2 de
 
 | Experiment | Scope | Key numbers | Decision | Why |
 |---|---|---|---|---|
-| standard + per_type | dev 4 × 3 seeds | AUROC 0.901, AUPRO 0.811 | **finalist (frozen)** | best macro AUPRO among eligible configs (§3i) |
+| standard + per_type | dev 4 × 3 seeds; held-out 11 × 3 seeds | dev AUROC 0.901/AUPRO 0.811; **held-out 0.839/0.737** | **finalist — G2 confirmed (§3l)** | best macro AUPRO on dev; superior to baseline and control on held-out |
 | standard + global | dev 4 × 3 seeds | AUROC 0.862, AUPRO 0.797 | keep as **held-out control** | eligible under the rule; isolates the per_type effect |
 | industrial + global | dev 4 × 3 seeds | AUROC 0.778, AUPRO 0.735; metal_nut 0.399 | discard for the clean benchmark; **robustness baseline** | worse in every dev category; helps under blur for objects (§3f) |
 | threshold percentile 99 | dev 4 × 3 seeds | F1 0.796, recall 0.730 | **discarded** | too conservative, highest variance, unstable with ~45 validation images |
 | threshold percentile 97 | same | F1 0.838 | not chosen | within noise of 95 on F1, lower recall |
 | threshold percentile 90 | same | F1 0.850, BA 0.718, test FPR 0.41 | kept as **recall-first** alternative | ties 95 on F1; many more false alarms |
-| threshold percentile 95 | same | F1 0.850, BA 0.772, test FPR 0.28 | **default** | tie-break on balanced accuracy and false alarms (§3h) |
+| threshold percentile 95 | dev + held-out | dev F1 0.850, BA 0.772, FPR 0.28; held-out F1 0.708, FPR 0.128 | **default** | pre-registered tie-break; held-out confirms the FPR gap is smaller; report observed FPR (§3h, §3l) |
 | P3 clean vs corrupted (blur/noise/brightness) | 3 cats, seed 42 | see §3f | preliminary | to be repeated with 4 dev cats × 3 seeds and geometric corruptions (§5) |
+
+## 3l. P2 — held-out confirmation (11 categories × 3 seeds) and G2
+
+Setup: the **11 held-out categories** (never used for selection) × seeds 42/43/44, classic 112-D + StandardScaler + kNN, 224 px, threshold 95 (percentiles 90/95/97/99 recorded). 99 runs. Macro = mean over categories.
+
+| Config | AUROC | AUPRO | Pixel AUROC | F1 op. | Bal. acc. | FPR@95 (obs.) |
+|---|---|---|---|---|---|---|
+| industrial+global (baseline) | 0.773 ±0.130 | 0.645 | 0.859 | 0.565 | 0.684 | — |
+| standard+global (control) | 0.813 ±0.122 | 0.707 | 0.889 | 0.672 | 0.727 | — |
+| **standard+per_type (finalist)** | **0.839 ±0.104** | **0.737** | **0.902** | **0.708** | **0.744** | 0.128 |
+
+Per-category AUROC / AUPRO (mean over 3 seeds):
+
+| Category | industrial+global | standard+global | standard+per_type |
+|---|---|---|---|
+| cable | 0.772/0.630 | 0.782/0.647 | 0.814/0.680 |
+| capsule | 0.626/0.822 | 0.710/0.869 | 0.787/0.879 |
+| grid | 0.738/0.524 | 0.743/0.615 | 0.743/0.615 |
+| hazelnut | 0.964/0.853 | 0.969/0.847 | 0.977/0.854 |
+| pill | 0.734/0.608 | 0.770/0.674 | 0.768/0.714 |
+| screw | 0.624/0.727 | 0.616/0.721 | 0.659/0.781 |
+| tile | 0.877/0.662 | 0.941/0.749 | 0.941/0.749 |
+| toothbrush | 0.740/0.257 | 0.796/0.418 | 0.822/0.520 |
+| transistor | 0.590/0.474 | 0.691/0.570 | 0.790/0.640 |
+| wood | 0.985/0.760 | 0.982/0.805 | 0.982/0.805 |
+| zipper | 0.854/0.780 | 0.939/0.860 | 0.950/0.873 |
+
+Groups: **texture** 0.867/0.649 → 0.889/0.723 → 0.889/0.723; **object** 0.738/0.644 → 0.784/0.701 → **0.821/0.743** (industrial → standard+global → finalist). `per_type` changes textures not at all (by design) and improves **8/8 object categories** (only `pill` −0.002).
+
+Paired comparisons (unit = category, mean over 3 seeds; positive = finalist better):
+
+| Comparison | Metric | Δ | 95% CI | W/L | p (Holm) |
+|---|---|---|---|---|---|
+| finalist − baseline | AUROC | +0.0664 | [+0.0328, +0.1044] | 10/1 | 0.002 (0.008) |
+| | AUPRO | +0.0919 | [+0.0561, +0.1339] | 11/0 | 0.001 (0.005) |
+| | Pixel AUROC | +0.0423 | [+0.0240, +0.0658] | 10/1 | 0.002 (0.008) |
+| | F1 operational | +0.1425 | [+0.0952, +0.1882] | 10/1 | 0.002 (0.008) |
+| | Balanced acc. | +0.0603 | [+0.0194, +0.0993] | 10/1 | 0.024 (0.024) |
+| finalist − control | AUROC | +0.0270 | [+0.0089, +0.0475] | 7/1 | 0.016 (0.047) |
+| | AUPRO | +0.0305 | [+0.0127, +0.0507] | 8/0 | 0.008 (0.039) |
+| | Pixel AUROC | +0.0126 | [+0.0053, +0.0209] | 8/0 | 0.008 (0.039) |
+| | F1 operational | +0.0356 | [+0.0081, +0.0728] | 7/1 | 0.039 (0.078, ns) |
+| | Balanced acc. | +0.0170 | [+0.0038, +0.0324] | 7/1 | 0.055 (0.078, ns) |
+
+**G2 decision (pre-registered, margin 0.01): PASSED.** The lower 95% bootstrap CI of (finalist − baseline) is **+0.0328 AUROC** and **+0.0561 AUPRO**, both above −0.01. The finalist is not merely non-inferior: it is **superior to the industrial baseline** on every metric, and **significantly better than the standard+global control** on the threshold-free detection/localization metrics (AUROC/AUPRO/pixel AUROC). `per_type` generalises across the 8 held-out object categories, so its dev advantage on `metal_nut` was not a single-category artefact.
+
+Threshold calibration on held-out (finalist): p90 F1 0.750 / FPR 0.170; **p95 F1 0.708 / FPR 0.128**; p97 0.674 / 0.090; p99 0.617 / 0.059 (nominal 0.10/0.05/0.03/0.01). The pre-registered p95 remains the default: p90 has higher F1 but more false alarms, p99 fewer false alarms but lower recall. The calibration gap persists (0.128 vs 0.05) but is smaller than on dev (0.278); **report observed FPR** and do not re-tune on held-out.
+
+**Conclusion:** finalist confirmed. Freeze the default only after the deep and geometric clean-vs-corrupted runs; first wire `augmentation_policy` from the config into the canonical runners (`src/evaluate.py`, `scripts/run_pipeline.py` and the other `run_*`), because they currently do not pass it and only the sweep honours it.
 
 ## 4. Future work (P1–P4, how)
 
@@ -237,7 +286,7 @@ Everything below runs with `bash scripts/phase2_pending.sh` (or one step at a ti
 | Issue #1 checklist item | Step | Output |
 |---|---|---|
 | Review the threshold-percentile calibration | done (§3h) | `results/preprocessing/p1c_thresholds/review/` |
-| Held-out confirmation for the shortlisted configs | `heldout`: 11 held-out cats × 3 seeds × {baseline, control, finalist}, classic, threshold 95 + all four percentiles | `results/preprocessing/p2_heldout/` |
+| Held-out confirmation for the shortlisted configs | ✅ **done** (§3l): 11 held-out cats × 3 seeds × {baseline, control, finalist} | `results/preprocessing/p2_heldout/` |
 | Confirm the finalist with deep features | `deep`: 4 dev cats × 3 seeds × {baseline, finalist}, WRN-50 + kNN | `results/preprocessing/p2_deep_dev/` |
 | Clean vs corrupted, non-geometric + geometric with mask pairs | `corrupted`: 4 dev cats × 3 seeds × {baseline, finalist}; blur, noise, brightness, perspective, rotation, translate at 0.3/0.6 | `results/preprocessing/p3_corrupted_geometric/` |
 | Statistics and decision | `analyze` | `summary*.json/csv`, `summary_compare_*.json`, `threshold_review_finalist/` |
@@ -247,7 +296,9 @@ If the background P2 run mentioned in issue #1 already finished on your machine,
 
 **Gate G2 — pre-registered decision (proposed here; agree on it before running `heldout`).** The finalist is **confirmed** if, on the 11 held-out categories (unit = category, mean over 3 seeds), the lower bound of the 95 % bootstrap CI of (finalist − baseline) is above **−0.01** for both image AUROC and AUPRO (non-inferiority with the same 1-point tolerance as the problem formulation). Superiority is reported separately (Wilcoxon + Holm). `analyze_preprocessing --margin 0.01` prints the decision. If G2 fails, report it as a failed confirmation; do not re-tune on held-out.
 
-**Freeze procedure.** If G2 passes: copy `augment_profile: "standard"` and `augmentation_policy: "per_type"` from `configs/preprocessing_finalist.json` into `configs/default.json`, re-run the regression gate (`carpet` classic and deep) and record the new reference numbers here, because changing the default profile changes them on purpose. Report the clean-vs-corrupted trade-off next to the decision: `industrial` stays the robustness baseline for RQ2.
+**Outcome: PASSED** (see §3l) — lower 95% bootstrap CI of (finalist − baseline) = **+0.0328 AUROC** and **+0.0561 AUPRO**, both above −0.01. The finalist is also significantly better than the `standard+global` control on AUROC/AUPRO/pixel AUROC.
+
+**Freeze procedure.** If G2 passes: copy `augment_profile: "standard"` and `augmentation_policy: "per_type"` from `configs/preprocessing_finalist.json` into `configs/default.json`, re-run the regression gate (`carpet` classic and deep) and record the new reference numbers here, because changing the default profile changes them on purpose. Report the clean-vs-corrupted trade-off next to the decision: `industrial` stays the robustness baseline for RQ2. **Precondition (not yet done):** the canonical runners (`src/evaluate.py`, `scripts/run_pipeline.py`, and the other `run_*`) do not pass `augmentation_policy` to `MVTecDataset`; wire it from the config first, otherwise `per_type` only affects the sweep.
 
 **To fill after the runs:** a §3l held-out table (per category and macro, three configs), a §3m deep confirmation table, a §3n clean-vs-corrupted table with the geometric corruptions, the G2 outcome, and new rows in §3k.
 
