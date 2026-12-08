@@ -1,6 +1,6 @@
 # Phase 2 — Preprocessing (P0: correctness & leakage)
 
-- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟡 deep confirmation and geometric clean-vs-corrupted pending (§5) · 🟡 default not frozen yet (after deep/corrupted; wire `augmentation_policy` into the canonical runners first)
+- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟢 **P2 held-out done, G2 confirmed** (§3l) · 🟢 **deep confirmation done** (§3m) · 🟡 geometric clean-vs-corrupted pending (§5) · 🟡 default not frozen yet (after corrupted; wire `augmentation_policy` into the canonical runners first)
 - **Issue:** #1 `[Phase 2][P1] Preprocessing — finalize validation and select the configuration`
 - **Branch:** `feat/preprocessing` (stacked on `docs/phase2-plan`)
 - **Plan:** `docs/plans/PHASE_2_preprocessing_plan.md`
@@ -218,6 +218,7 @@ Smoke-tested end to end (sweep with geometric corruptions → analysis → G2 de
 | threshold percentile 90 | same | F1 0.850, BA 0.718, test FPR 0.41 | kept as **recall-first** alternative | ties 95 on F1; many more false alarms |
 | threshold percentile 95 | dev + held-out | dev F1 0.850, BA 0.772, FPR 0.28; held-out F1 0.708, FPR 0.128 | **default** | pre-registered tie-break; held-out confirms the FPR gap is smaller; report observed FPR (§3h, §3l) |
 | P3 clean vs corrupted (blur/noise/brightness) | 3 cats, seed 42 | see §3f | preliminary | to be repeated with 4 dev cats × 3 seeds and geometric corruptions (§5) |
+| deep confirmation | dev 4 × 3 seeds | finalist 0.998/0.949 vs baseline 0.992/0.935 | finalist (direction, not significant) | saturation + n=4; consistent with §3l |
 
 ## 3l. P2 — held-out confirmation (11 categories × 3 seeds) and G2
 
@@ -268,6 +269,25 @@ Threshold calibration on held-out (finalist): p90 F1 0.750 / FPR 0.170; **p95 F1
 
 **Conclusion:** finalist confirmed. Freeze the default only after the deep and geometric clean-vs-corrupted runs; first wire `augmentation_policy` from the config into the canonical runners (`src/evaluate.py`, `scripts/run_pipeline.py` and the other `run_*`), because they currently do not pass it and only the sweep honours it.
 
+## 3m. Deep confirmation (dev 4 cats × 3 seeds)
+
+Setup: WRN-50 (`layer2+3`), kNN, 224 px, threshold 95; baseline `industrial+global` vs finalist `standard+per_type`; 24 runs.
+
+| Category | baseline AUROC/AUPRO | finalist AUROC/AUPRO |
+|---|---|---|
+| bottle | 1.0000/0.9462 | 1.0000/0.9469 |
+| carpet | 0.9981/0.9484 | 0.9983/0.9485 |
+| leather | 1.0000/0.9650 | 1.0000/0.9639 |
+| metal_nut | 0.9713/0.8820 | **0.9927/0.9376** |
+| **macro** | **0.9924/0.9354** | **0.9977/0.9492** |
+
+Paired comparison (n=4 categories): AUROC +0.0054 [0.0000, 0.0160] (2/0, p=0.500, Holm 1.000); AUPRO +0.0138 [−0.0006, 0.0417] (3/1, p=0.625, Holm 1.000); pixel AUROC +0.0100 [0.0001, 0.0292] (3/1, p=0.250); F1 operational +0.0111 [0.0022, 0.0199] (4/0, p=0.125); balanced accuracy +0.0213 [−0.0006, 0.0591] (3/1, p=0.375).
+
+Findings:
+- Deep **saturates** AUROC (0.992–0.998) and AUPRO (0.935–0.949). The finalist is directionally better, driven by `metal_nut` (AUROC 0.971→0.993; AUPRO 0.882→0.938), consistent with the classic held-out direction (§3l).
+- With **n=4 dev categories and near-ceiling performance**, the differences are **not statistically significant**. Do not claim significance; the classic held-out result is the stronger evidence for `per_type`.
+- Deep threshold on dev: p95 F1 0.978, FPR 0.123; p99 F1 0.987, FPR 0.044. The pre-registered p95 is kept; deep might prefer a higher percentile, but this is not re-tuned.
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
@@ -287,7 +307,7 @@ Everything below runs with `bash scripts/phase2_pending.sh` (or one step at a ti
 |---|---|---|
 | Review the threshold-percentile calibration | done (§3h) | `results/preprocessing/p1c_thresholds/review/` |
 | Held-out confirmation for the shortlisted configs | ✅ **done** (§3l): 11 held-out cats × 3 seeds × {baseline, control, finalist} | `results/preprocessing/p2_heldout/` |
-| Confirm the finalist with deep features | `deep`: 4 dev cats × 3 seeds × {baseline, finalist}, WRN-50 + kNN | `results/preprocessing/p2_deep_dev/` |
+| Confirm the finalist with deep features | ✅ **done** (§3m): 4 dev cats × 3 seeds × {baseline, finalist}, WRN-50 + kNN | `results/preprocessing/p2_deep_dev/` |
 | Clean vs corrupted, non-geometric + geometric with mask pairs | `corrupted`: 4 dev cats × 3 seeds × {baseline, finalist}; blur, noise, brightness, perspective, rotation, translate at 0.3/0.6 | `results/preprocessing/p3_corrupted_geometric/` |
 | Statistics and decision | `analyze` | `summary*.json/csv`, `summary_compare_*.json`, `threshold_review_finalist/` |
 | Freeze the default and justify it | manual, after G2 (below) | `configs/default.json` + this doc |
