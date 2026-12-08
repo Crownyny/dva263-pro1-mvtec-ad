@@ -25,6 +25,7 @@ One-class anomaly **detection and localization** on the [MVTec AD](https://www.m
 ├── MVTecAD/                      # dataset (gitignored; not committed)
 ├── requirements.txt
 ├── requirements-dev.txt
+├── requirements-lock.txt        # exact environment used for the reported results
 ├── setup_env.sh
 └── .gitignore
 ```
@@ -32,7 +33,7 @@ One-class anomaly **detection and localization** on the [MVTec AD](https://www.m
 ## Requirements
 
 - Python 3.10+ (the project virtualenv was built with 3.14).
-- Dependencies are pinned in `requirements.txt` (torch, torchvision, scikit-learn, scikit-image, numpy, scipy, pandas, matplotlib, joblib, tqdm, ipykernel).
+- Minimum versions are listed in `requirements.txt`; `requirements-lock.txt` records the exact environment used for the reported results (torch, torchvision, scikit-learn, scikit-image, numpy, scipy, pandas, matplotlib, joblib, tqdm, ipykernel).
 
 ```bash
 # Option A — automated setup (creates .venv, installs deps, registers Jupyter kernel)

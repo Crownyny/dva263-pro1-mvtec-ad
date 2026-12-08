@@ -26,7 +26,7 @@
 | 6 | Validation of learning | 🟡 Partial | Evaluation & Interpretation (15) | `src/metrics.py`, `src/experiment.py`, `src/evaluate.py` | `results/metrics_*.json` |
 | 7 | Visualization & result analysis | 🟢 Implemented | Evaluation / Discussion | `MVTecAD_*Notebook*.ipynb` | `results/**/*.png` (regenerable) |
 | 8 | Discussion, limitations, ethics, future work | 🟡 Partial | Discussion & Conclusions (15) | — | `docs/PLAN.md` §findings |
-| 9 | Report writing | 🔴 Not started | Research & refs (10) + Presentation (10) | — | `report/` (empty) |
+| 9 | Report writing | 🟡 IEEE draft (LaTeX + PDF + DOCX); results pending | Research & refs (10) + Presentation (10) | `report/DVA263_PRO1_Group_XX.tex`, `report/build_report.py` | `report/*.pdf`, `report/*.docx` |
 | 10 | Packaging & reproducibility | 🟢 Implemented | Report presentation (10) | `requirements*.txt`, `setup_env.sh`, `configs/`, `scripts/`, `tests/` | `README.md`, `pytest` |
 
 ---
@@ -109,9 +109,11 @@
 - **Implemented:** findings/conclusions drafted in `docs/PLAN.md` (coreset memory savings, Mahalanobis domain dependence, fusion behaviour, robustness breakpoints).
 - **Gap:** move into the report with **limitations**, **ethical aspects** (industrial deployment, false negatives) and **future work**.
 
-## Phase 9 — Report 🔴
+## Phase 9 — Report 🟡
 
-- **Not started.** `report/` is empty. Required sections: Abstract, Introduction, Background & related work, Implementation, Evaluation, Discussion & Future work, Conclusion, References (≥5 peer-reviewed ML papers; no web pages). Word target 2750–4450.
+- **IEEE draft built:** `report/DVA263_PRO1_Group_XX.tex` (IEEEtran, conference), compiled to PDF with `tectonic` (7 pages, ~3,600 words) and converted to DOCX with pandoc. 17 verified references (Crossref DOIs); figures/tables/equations included. Build: `python report/build_report.py`.
+- **Gap:** fill the 15-category benchmark table and the feature/error analysis (CV, ablations, R4/R5); final copy-edit; replace `Group XX` with the real group ID; decide repository visibility for submission.
+- Required sections covered: Abstract, Introduction, Background & related work, Implementation/Methodology, Evaluation, Discussion & Future work, Conclusion, References.
 
 ## Phase 10 — Packaging & reproducibility 🟢
 
