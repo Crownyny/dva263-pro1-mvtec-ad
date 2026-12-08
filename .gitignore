@@ -19,3 +19,9 @@ results*/**/*.png
 results*/**/*.npz
 results*/**/*.npy
 results*/**/*.pt
+
+# EDA figures are small and referenced by the report: keep them in git
+!results/eda/figures/
+!results/eda/figures/*.png
+# Phase 2 review figure (threshold calibration)
+!results/preprocessing/p1c_thresholds/review/*.png

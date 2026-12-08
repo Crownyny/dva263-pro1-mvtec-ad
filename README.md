@@ -73,6 +73,12 @@ python -m scripts.run_phase3 --category bottle
 # Robustness under acquisition corruptions and combined scenarios
 python -m scripts.run_robustness --category bottle
 python -m scripts.run_scenarios --category carpet
+
+# Phase 1 — exploratory data analysis (tables + figures under results/eda/)
+python -m scripts.run_eda
+
+# Phase 2 — preprocessing study: pending held-out / deep / corrupted runs + analysis
+bash scripts/phase2_pending.sh
 ```
 
 ## Reproduce headline numbers
