@@ -50,7 +50,7 @@ def main() -> None:
         for cat, entry in data.get("categories", {}).items():
             group = "texture" if cat in TEXTURE else "object"
             for model, metrics in entry.get("models", {}).items():
-                for key in ("auroc", "pixel_auroc", "aupro", "memory_mb", "dim"):
+                for key in ("auroc", "pixel_auroc", "aupro", "memory_mb", "dim", "f1"):
                     value = metrics.get(key)
                     if value is None:
                         continue

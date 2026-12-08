@@ -16,7 +16,7 @@
 \maketitle
 
 \begin{abstract}
-Industrial visual inspection must detect and localise defects while defective samples are rare and expensive to label. We compare classical texture and colour descriptors with frozen WideResNet-50-2 patch features for one-class anomaly detection on MVTec AD, holding the detector, splits and preprocessing fixed, and we measure detection, localisation, robustness and memory cost. Preprocessing is selected on four development categories and confirmed once on the remaining eleven. A standard augmentation profile with an orientation-preserving policy for object categories raises macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over an industrial-augmentation baseline, with lower 95\% bootstrap bounds of +0.033 and +0.056 against a pre-registered non-inferiority margin of 0.01. On the four development categories, frozen CNN features outperform the classical descriptors in every category (image AUROC 0.993--1.000 versus 0.814--0.996), disconfirming the hypothesis that hand-crafted features are competitive on textures; the classical branch is cheaper (27 MB versus 1.3 GB of memory bank) and PCA compression reduces the deep bank to 107 MB (128-D) at a small AUROC cost. Robustness is evaluated on the development categories at one seed: the finalist is better in 11 of 13 clean/corrupted conditions, but the industrial baseline retains a 0.18 AUROC advantage under heavy blur, and a threshold calibrated on clean validation images flags 12.8\% of normal test images at a nominal 5\%. We report these negative results, the threshold-calibration limitation and the failure modes, and release reproducible code, configurations and result files.
+Industrial visual inspection must detect and localise defects while defective samples are rare and expensive to label. We compare classical texture and colour descriptors with frozen WideResNet-50-2 patch features for one-class anomaly detection on MVTec AD, holding the detector, splits and preprocessing fixed, and we measure detection, localisation, robustness and memory cost. Preprocessing is selected on four development categories and confirmed once on the remaining eleven. A standard augmentation profile with an orientation-preserving policy for object categories raises macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over an industrial-augmentation baseline, with lower 95\% bootstrap bounds of +0.033 and +0.056 against a pre-registered non-inferiority margin of 0.01. In the full fifteen-category benchmark (one seed), frozen CNN features reach image AUROC 0.967 versus 0.860 for the classical descriptors, including textures (0.979 versus 0.906), disconfirming the hypothesis that hand-crafted features are competitive on textures; the classical branch is cheaper (23 MB versus 1111 MB of memory bank) and PCA compression reduces the deep bank to 93 MB (128-D) at a small AUROC cost (0.959). Robustness is evaluated on the development categories at one seed: the finalist is better in 11 of 13 clean/corrupted conditions, but the industrial baseline retains a 0.18 AUROC advantage under heavy blur, and a threshold calibrated on clean validation images flags 12.8\% of normal test images at a nominal 5\%. We report these negative results, the threshold-calibration limitation and the failure modes, and release reproducible code, configurations and result files.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -110,7 +110,7 @@ std+global & 0.813$\pm$0.122 & 0.707$\pm$0.134 & 0.889 & 0.672 & 0.727 \\
 \end{table}
 
 \subsection{Full benchmark}
-\textbf{[TODO: fill Table~\ref{tab:full15} from \texttt{results/full15/metrics\_summary.json} once the 15-category run completes: classical, deep (1536D) and PCA 128/64 image AUROC, pixel AUROC, AUPRO and F1, macro over categories.]}
+Table~\ref{tab:full15} reports the full fifteen-category benchmark (one seed; per-category values in Appendix Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860 for the classical descriptors, pixel AUROC 0.976 versus 0.921, and AUPRO 0.915 versus 0.764. The gap holds on textures (AUROC 0.979 versus 0.906) and objects (0.960 versus 0.837), so H1 is again disconfirmed. PCA compression retains most of the accuracy at a fraction of the memory: PCA-128 reaches 0.959 AUROC with a 93 MB bank and PCA-64 reaches 0.950 with 46 MB, versus 1111 MB for the 1536-D bank; the classical bank is the cheapest at 23 MB but also the weakest. The fifteen-category run uses one seed; the held-out three-seed estimate for the classical finalist (0.839) and the development deep estimate (0.998) are reported separately and should not be conflated with these numbers.
 
 \begin{table}[t]
 \centering
@@ -122,13 +122,13 @@ std+global & 0.813$\pm$0.122 & 0.707$\pm$0.134 & 0.889 & 0.672 & 0.727 \\
 \toprule
 Metric (group) & Classical & Deep 1536D & PCA 128 & PCA 64 \\
 \midrule
-AUROC (all) & -- & -- & -- & -- \\
-AUROC (texture) & -- & -- & -- & -- \\
-AUROC (object) & -- & -- & -- & -- \\
-Pixel AUROC (all) & -- & -- & -- & -- \\
-AUPRO (all) & -- & -- & -- & -- \\
-F1 (all) & -- & -- & -- & -- \\
-Memory (MB) & -- & -- & -- & -- \\
+AUROC (all) & 0.860 & 0.967 & 0.959 & 0.950 \\
+AUROC (texture) & 0.906 & 0.979 & 0.972 & 0.956 \\
+AUROC (object) & 0.837 & 0.960 & 0.953 & 0.946 \\
+Pixel AUROC (all) & 0.921 & 0.976 & 0.970 & 0.966 \\
+AUPRO (all) & 0.764 & 0.915 & 0.901 & 0.893 \\
+F1 (all) & 0.900 & 0.966 & 0.963 & 0.958 \\
+Memory (MB) & 23.3 & 1111.4 & 92.6 & 46.3 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -177,7 +177,7 @@ translate 0.6 & 0.683 & 0.653 & 0.642 & 0.626 \\
 \section{Discussion}
 The held-out result is the strongest evidence in the study. On eleven categories not used for selection, the full configuration raises macro image AUROC from 0.773 (industrial augmentation) to 0.839 and AUPRO from 0.645 to 0.737; the lower 95\% bootstrap bounds, +0.033 and +0.056, clear the pre-registered $-0.01$ margin. Against the augmentation-only control (standard augmentation with the global policy), the improvement is smaller but still significant on the threshold-free metrics (AUROC $+0.027$, 95\% CI $[0.009,0.048]$, Holm $p=0.047$; AUPRO $+0.031$ $[0.013,0.051]$, $p=0.039$). The full configuration improves ten of eleven held-out categories on AUROC and all eleven on AUPRO; the policy alone improves seven of eleven on AUROC and eight of eleven on AUPRO. The policy is therefore not cosmetic: it changes which normal patches enter the bank and generalises beyond the development category where its dev gain originated.
 
-Our hypothesis that hand-crafted features would remain competitive on textures was not supported. On the four development categories where both families were run, frozen WideResNet-50-2 features outperform the 112-D classical descriptors in every category: carpet 0.998 versus 0.830 image AUROC, leather 1.000 versus 0.964, bottle 1.000 versus 0.996, and metal\_nut 0.993 versus 0.814. The largest gaps are on a texture and on the hardest object, so the practical argument for classical descriptors is cost, not parity: their memory bank is about 27 MB versus 1.3 GB for the uncompressed deep bank, and PCA reduces the deep bank to 107 MB (128-D) or 54 MB (64-D) at a small AUROC cost. We report the disconfirmation of H1 rather than reframing it post hoc.
+Our hypothesis that hand-crafted features would remain competitive on textures was not supported. In the full fifteen-category benchmark (one seed), frozen WideResNet-50-2 features reach macro image AUROC 0.967 versus 0.860 for the 112-D classical descriptors, and the gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837). On the four development categories the per-category gaps are equally one-sided: carpet 0.999 versus 0.821, leather 1.000 versus 0.967, bottle 1.000 versus 0.998, and metal\_nut 0.991 versus 0.785. The largest gaps are on a texture and on the hardest object, so the practical argument for classical descriptors is cost, not parity: their memory bank is about 23 MB versus 1111 MB for the uncompressed deep bank, and PCA reduces the deep bank to 93 MB (128-D) or 46 MB (64-D) at a small AUROC cost (0.959 and 0.950). We report the disconfirmation of H1 rather than reframing it post hoc.
 
 Preprocessing is not cosmetic either. Aggressive restoration (CLAHE plus unsharp masking) lowered development AUROC to 0.805 and broke bottle detection (operational F1 0.25), so it is rejected for the clean benchmark. The industrial augmentation profile costs clean AUROC (0.839 to 0.773 on held-out categories) but buys robustness to heavy blur (0.866 versus 0.686 under Gaussian blur at severity 0.6). No profile dominates both axes, which is why the standard profile is selected for the clean benchmark and the industrial profile is retained as the robustness baseline.
 
@@ -186,7 +186,7 @@ Threshold calibration is a first-class limitation. A percentile of normal valida
 Limitations include a single dataset; synthetic corruptions that approximate rather than reproduce real acquisition drift; a robustness study on four development categories at one seed, which cannot reach significance by construction; no held-out deep run; one seed for the fifteen-category benchmark; a frozen ImageNet backbone that may encode dataset biases; and the assumption that the category is known at test time. Ethical considerations follow from the deployment setting: false negatives carry safety and quality costs, while false positives cause rework; the 12.8\% observed false-alarm rate at a nominal 5\% is an operational cost, not an abstraction. Future work includes real degraded images, generalist backbones, domain adaptation, a two-stage category router, and a proper k-fold study of the normal training split.
 
 \section{Conclusion}
-We compared classical and frozen-CNN patch-memory detectors for one-class defect detection and localisation on MVTec AD, holding the detector and splits fixed. On eleven held-out categories, an orientation-preserving augmentation policy raised macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, significantly better than both the industrial baseline and the augmentation-only control. The result does not extend to acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, and a threshold calibrated on clean validation images flags 12.8\% of normal test images at a nominal 5\%. Deep features outperform classical descriptors in every development category; the classical branch remains cheaper and is the better cost compromise under PCA compression.
+We compared classical and frozen-CNN patch-memory detectors for one-class defect detection and localisation on MVTec AD, holding the detector and splits fixed. On eleven held-out categories, an orientation-preserving augmentation policy raised macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, significantly better than both the industrial baseline and the augmentation-only control. The result does not extend to acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, and a threshold calibrated on clean validation images flags 12.8\% of normal test images at a nominal 5\%. Deep features outperform classical descriptors in the full fifteen-category benchmark (0.967 versus 0.860 image AUROC), and the classical branch remains cheaper; PCA compression offers the better cost compromise for the deep branch (0.959 AUROC at 93 MB).
 
 \appendices
 \section{Experiments Tried and Discarded}
@@ -223,21 +223,21 @@ The repository provides \texttt{requirements.txt}, \texttt{requirements-dev.txt}
 \toprule
 Category & Classical & Deep & PCA 128 & PCA 64 \\
 \midrule
-carpet & -- & -- & -- & -- \\
-grid & -- & -- & -- & -- \\
-leather & -- & -- & -- & -- \\
-tile & -- & -- & -- & -- \\
-wood & -- & -- & -- & -- \\
-bottle & -- & -- & -- & -- \\
-cable & -- & -- & -- & -- \\
-capsule & -- & -- & -- & -- \\
-hazelnut & -- & -- & -- & -- \\
-metal\_nut & -- & -- & -- & -- \\
-pill & -- & -- & -- & -- \\
-screw & -- & -- & -- & -- \\
-toothbrush & -- & -- & -- & -- \\
-transistor & -- & -- & -- & -- \\
-zipper & -- & -- & -- & -- \\
+carpet & 0.821 & 0.999 & 0.992 & 0.977 \\
+grid & 0.801 & 0.913 & 0.896 & 0.873 \\
+leather & 0.967 & 1.000 & 1.000 & 1.000 \\
+tile & 0.961 & 0.997 & 0.995 & 0.979 \\
+wood & 0.979 & 0.988 & 0.976 & 0.952 \\
+bottle & 0.998 & 1.000 & 1.000 & 1.000 \\
+cable & 0.821 & 0.977 & 0.974 & 0.989 \\
+capsule & 0.732 & 0.946 & 0.943 & 0.942 \\
+hazelnut & 0.972 & 1.000 & 1.000 & 0.999 \\
+metal\_nut & 0.785 & 0.991 & 0.981 & 0.982 \\
+pill & 0.800 & 0.936 & 0.927 & 0.901 \\
+screw & 0.704 & 0.899 & 0.839 & 0.803 \\
+toothbrush & 0.808 & 0.900 & 0.883 & 0.867 \\
+transistor & 0.791 & 0.988 & 0.996 & 0.998 \\
+zipper & 0.955 & 0.967 & 0.980 & 0.980 \\
 \bottomrule
 \end{tabular}
 \end{table*}

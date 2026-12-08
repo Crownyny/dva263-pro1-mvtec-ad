@@ -1,0 +1,358 @@
+{
+  "config": {
+    "dataset_root": "./MVTecAD",
+    "categories": [
+      "cable"
+    ],
+    "pca_dims": [
+      128,
+      64
+    ],
+    "n_jobs": 8,
+    "seed": 42,
+    "val_ratio": 0.2,
+    "threshold_percentile": 95.0,
+    "augmentation_policy": "per_type",
+    "n_splits": 5,
+    "compute_pixel_metrics": true,
+    "aupro_fpr_limit": 0.3,
+    "aupro_thresholds": 50,
+    "output_dir": "results/full15/cable",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox_objects": true,
+    "augment": true,
+    "augment_profile": "standard",
+    "augment_strength": 0.5,
+    "preprocess_steps": [],
+    "deep_scales": [
+      1.0
+    ],
+    "deep_layers": [
+      "layer2",
+      "layer3"
+    ],
+    "classic": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    }
+  },
+  "global": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "auroc": {
+        "mean": 0.8206521739130436,
+        "std": 0.0,
+        "min": 0.8206521739130436,
+        "max": 0.8206521739130436,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9057722332758519,
+        "std": 0.0,
+        "min": 0.9057722332758519,
+        "max": 0.9057722332758519,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.6907534287674921,
+        "std": 0.0,
+        "min": 0.6907534287674921,
+        "max": 0.6907534287674921,
+        "n": 1
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": {
+        "mean": 0.9765742128935532,
+        "std": 0.0,
+        "min": 0.9765742128935532,
+        "max": 0.9765742128935532,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9782009282343926,
+        "std": 0.0,
+        "min": 0.9782009282343926,
+        "max": 0.9782009282343926,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9210183347295552,
+        "std": 0.0,
+        "min": 0.9210183347295552,
+        "max": 0.9210183347295552,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": {
+        "mean": 0.9743253373313344,
+        "std": 0.0,
+        "min": 0.9743253373313344,
+        "max": 0.9743253373313344,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9800264045818552,
+        "std": 0.0,
+        "min": 0.9800264045818552,
+        "max": 0.9800264045818552,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9283908201138288,
+        "std": 0.0,
+        "min": 0.9283908201138288,
+        "max": 0.9283908201138288,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "auroc": {
+        "mean": 0.9887556221889056,
+        "std": 0.0,
+        "min": 0.9887556221889056,
+        "max": 0.9887556221889056,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9798723061813328,
+        "std": 0.0,
+        "min": 0.9798723061813328,
+        "max": 0.9798723061813328,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9268009669448903,
+        "std": 0.0,
+        "min": 0.9268009669448903,
+        "max": 0.9268009669448903,
+        "n": 1
+      }
+    }
+  },
+  "texture": {},
+  "object": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "auroc": {
+        "mean": 0.8206521739130436,
+        "std": 0.0,
+        "min": 0.8206521739130436,
+        "max": 0.8206521739130436,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9057722332758519,
+        "std": 0.0,
+        "min": 0.9057722332758519,
+        "max": 0.9057722332758519,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.6907534287674921,
+        "std": 0.0,
+        "min": 0.6907534287674921,
+        "max": 0.6907534287674921,
+        "n": 1
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": {
+        "mean": 0.9765742128935532,
+        "std": 0.0,
+        "min": 0.9765742128935532,
+        "max": 0.9765742128935532,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9782009282343926,
+        "std": 0.0,
+        "min": 0.9782009282343926,
+        "max": 0.9782009282343926,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9210183347295552,
+        "std": 0.0,
+        "min": 0.9210183347295552,
+        "max": 0.9210183347295552,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": {
+        "mean": 0.9743253373313344,
+        "std": 0.0,
+        "min": 0.9743253373313344,
+        "max": 0.9743253373313344,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9800264045818552,
+        "std": 0.0,
+        "min": 0.9800264045818552,
+        "max": 0.9800264045818552,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9283908201138288,
+        "std": 0.0,
+        "min": 0.9283908201138288,
+        "max": 0.9283908201138288,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "auroc": {
+        "mean": 0.9887556221889056,
+        "std": 0.0,
+        "min": 0.9887556221889056,
+        "max": 0.9887556221889056,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9798723061813328,
+        "std": 0.0,
+        "min": 0.9798723061813328,
+        "max": 0.9798723061813328,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9268009669448903,
+        "std": 0.0,
+        "min": 0.9268009669448903,
+        "max": 0.9268009669448903,
+        "n": 1
+      }
+    }
+  },
+  "categories": {
+    "cable": {
+      "num_train": 224,
+      "num_test": 150,
+      "num_normal_test": 58,
+      "num_anomaly_test": 92,
+      "defect_types": [
+        "bent_wire",
+        "cable_swap",
+        "combined",
+        "cut_inner_insulation",
+        "cut_outer_insulation",
+        "missing_cable",
+        "missing_wire",
+        "poke_insulation"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "auroc": 0.8206521739130436,
+          "dim": 112,
+          "memory_mb": 21.533203125,
+          "extract_time": 48.5765540599823,
+          "score_time": 0.8326659202575684,
+          "f1": {
+            "f1": 0.7878787878783085,
+            "precision": 0.6546762589928058,
+            "recall": 0.9891304347826086,
+            "threshold": 6.82834529876709
+          },
+          "pixel_auroc": 0.9057722332758519,
+          "aupro": 0.6907534287674921,
+          "per_defect_auroc": {
+            "bent_wire": 0.8925729442970822,
+            "cable_swap": 0.6077586206896551,
+            "combined": 0.9686520376175549,
+            "cut_inner_insulation": 0.7056650246305418,
+            "cut_outer_insulation": 0.9103448275862069,
+            "missing_cable": 1.0,
+            "missing_wire": 0.9379310344827586,
+            "poke_insulation": 0.5586206896551724
+          }
+        },
+        "WideResNet-50 (1536D)": {
+          "auroc": 0.9765742128935532,
+          "dim": 1536,
+          "memory_mb": 1029.0,
+          "extract_time": 11.775830030441284,
+          "score_time": 16.678261280059814,
+          "f1": {
+            "f1": 0.9565217391299348,
+            "precision": 0.9565217391304348,
+            "recall": 0.9565217391304348,
+            "threshold": 2.8011081218719482
+          },
+          "pixel_auroc": 0.9782009282343926,
+          "aupro": 0.9210183347295552,
+          "per_defect_auroc": {
+            "bent_wire": 1.0,
+            "cable_swap": 0.8836206896551724,
+            "combined": 1.0,
+            "cut_inner_insulation": 0.9975369458128079,
+            "cut_outer_insulation": 1.0,
+            "missing_cable": 1.0,
+            "missing_wire": 0.993103448275862,
+            "poke_insulation": 0.9344827586206896
+          }
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "auroc": 0.9743253373313344,
+          "dim": 128,
+          "memory_mb": 85.75,
+          "extract_time": 11.775830030441284,
+          "score_time": 4.827704668045044,
+          "f1": {
+            "f1": 0.9405405405400403,
+            "precision": 0.9354838709677419,
+            "recall": 0.9456521739130435,
+            "threshold": 1.8461257219314575
+          },
+          "pixel_auroc": 0.9800264045818552,
+          "aupro": 0.9283908201138288,
+          "per_defect_auroc": {
+            "bent_wire": 1.0,
+            "cable_swap": 0.882183908045977,
+            "combined": 1.0,
+            "cut_inner_insulation": 0.9913793103448276,
+            "cut_outer_insulation": 0.9948275862068966,
+            "missing_cable": 1.0,
+            "missing_wire": 0.9862068965517241,
+            "poke_insulation": 0.9362068965517242
+          }
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "auroc": 0.9887556221889056,
+          "dim": 64,
+          "memory_mb": 42.875,
+          "extract_time": 11.775830030441284,
+          "score_time": 4.537505865097046,
+          "f1": {
+            "f1": 0.9565217391299348,
+            "precision": 0.9565217391304348,
+            "recall": 0.9565217391304348,
+            "threshold": 1.4500272274017334
+          },
+          "pixel_auroc": 0.9798723061813328,
+          "aupro": 0.9268009669448903,
+          "per_defect_auroc": {
+            "bent_wire": 1.0,
+            "cable_swap": 0.9482758620689655,
+            "combined": 1.0,
+            "cut_inner_insulation": 0.9975369458128078,
+            "cut_outer_insulation": 1.0,
+            "missing_cable": 1.0,
+            "missing_wire": 0.9948275862068966,
+            "poke_insulation": 0.9672413793103449
+          }
+        }
+      }
+    }
+  }
+}
