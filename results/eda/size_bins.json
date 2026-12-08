@@ -1,0 +1,18 @@
+{
+  "method": "global terciles of mask area fraction over all anomalous test images",
+  "edges": [
+    0.007294654846191406,
+    0.0278765625
+  ],
+  "labels": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "rule": "small: area <= edges[0]; medium: edges[0] < area <= edges[1]; large: area > edges[1]",
+  "counts": {
+    "small": 420,
+    "medium": 419,
+    "large": 419
+  }
+}

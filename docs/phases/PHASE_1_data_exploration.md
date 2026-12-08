@@ -1,6 +1,6 @@
 # Phase 1 — Data exploration (EDA)
 
-- **Status:** 🟢 tooling implemented and tested · 🟡 full run on the real dataset pending (numbers below are filled in from that run)
+- **Status:** 🟢 implemented, tested and **run on the full dataset** (15 categories); findings below come from `results/eda/eda_summary.md`
 - **Issue:** #2 `[Phase 1][P1] Data exploration — EDA and visualizations`
 - **Rubric:** Data exploration & processing (10)
 - **Entry point:** `python -m scripts.run_eda` → `results/eda/`
@@ -47,16 +47,14 @@ python -m scripts.run_eda --no-projections
 
 Tested with `pytest tests/test_eda.py` on a synthetic dataset with the MVTec folder layout (counts, size bins, window/mask alignment, classic and deep projection paths).
 
-## 5. Findings (fill in from `results/eda/eda_summary.md` after the run)
+## 5. Findings (from `results/eda/eda_summary.md`)
 
-> Do not write numbers here that are not in `eda_summary.md` / `eda_summary.json`. Each bullet should cite the figure or table it comes from.
-
-- [ ] **Class balance:** training is normal-only; anomalous share of each test set (table *Counts*). Consequence for metrics: AUROC/AUPRO are threshold-free; F1 depends on the test prevalence → report balanced accuracy too (R2).
-- [ ] **Defect types:** number of types per category and the most frequent ones (`fig_defect_types.png`); categories with many rare types are harder to summarise with one AUROC → per-defect-type breakdown in Phase 6/7.
-- [ ] **Defect sizes:** median and spread per category; tercile edges (`size_bins.json`); which categories are dominated by small defects (`fig_defect_sizes.png`). Expectation to check: small defects are where the classic 28-px windows and the 8-px deep grid lose localisation.
-- [ ] **Resolution:** native sizes per category (table *Native resolution*); all images are resized to 256 → 224 (or letterboxed for objects), so the downscale factor per category tells how much detail is lost before feature extraction.
-- [ ] **Texture vs object:** do textures cluster at low non-stationarity / low mean-image structure and objects at high values (`fig_characterization.png`)? This is the data-level justification of the texture/object split used in RQ1/H1 and of the `per_type` augmentation policy (objects keep orientation).
-- [ ] **Separability (R4):** in which categories defective patches leave the normal cloud in PCA/t-SNE and which overlap (`fig_projection_*`); patch 1-NN AUROC per category, classic vs deep.
+- **Class balance.** 3,629 normal training images; test = 467 normal + 1,258 anomalous (**72.9%** anomalous). The anomalous share varies from **40.0%** (`transistor`) to **84.4%** (`pill`), so F1 depends on prevalence; AUROC/AUPRO remain threshold-free and balanced accuracy is reported alongside F1 (R2). (Table *Counts*.)
+- **Defect types.** 1 type (`toothbrush`) to 8 (`cable`); `pill` and `zipper` have 7. Rare types make a single AUROC optimistic; per-defect-type breakdown is reported in Phase 6/7. (`fig_defect_types.png`.)
+- **Defect sizes.** Median mask area spans **0.29%** (`screw`) to **7.93%** (`tile`). Global terciles: small ≤0.73%, medium ≤2.79%, large >2.79% (`size_bins.json`). `screw` is 98.3% small; `tile` 77.4% large; `capsule` 72.5% small. Small defects are where the 28-px classical window and the 8-px deep grid lose localisation — checked in the Phase 7 size-stratified error analysis. (`fig_defect_sizes.png`.)
+- **Resolution.** Native images are 700² (`metal_nut`) to 1024²; most are 1024²; `grid`, `screw`, `zipper` are grayscale. Resizing to 256→224 (letterbox for objects) downscales by ~4×, so fine defects lose detail before feature extraction. (Table *Native resolution*.)
+- **Texture vs object.** Texture categories have low non-stationarity (mean **0.041**) and low mean-image structure (**0.405**); objects have **0.398** and **0.902**. This is the data-level justification for the texture/object split (RQ1/H1) and for the orientation-preserving `per_type` augmentation policy. (`fig_characterization.png`.)
+- **Separability (R4).** PCA/t-SNE projections separate normal and defective patches clearly in `leather` and `bottle`, and partially in `carpet` and `metal_nut`. Descriptive patch 1-NN AUROC (classic): carpet **0.848**, leather **0.993**, bottle **0.992**, metal_nut **0.942**; PC1+PC2 variance 25.5–48.9%. These are separability indicators, not detector results. (`fig_projection_classic_*.png`, `projection_stats_classic.json`.)
 
 ## 6. Design decisions (no experiments run yet)
 

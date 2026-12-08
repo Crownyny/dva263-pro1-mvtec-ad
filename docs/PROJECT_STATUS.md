@@ -18,7 +18,7 @@
 | Phase | Lifecycle stage | Status | Rubric pts | Core code | Evidence on disk |
 |---|---|---|---|---|---|
 | 0 | Problem framing | 🟢 Implemented | Problem formulation (15) | — | `docs/PROBLEM_FRAMING.md`, `docs/PRO1 Problem Formulation …docx` |
-| 1 | Data acquisition & exploration | 🟡 Tooling ready, run pending | Data exploration (10) | `src/dataset.py`, `scripts/run_eda.py` | `results/eda/` (after the run), `docs/phases/PHASE_1_data_exploration.md` |
+| 1 | Data acquisition & exploration | 🟢 Done | Data exploration (10) | `src/dataset.py`, `scripts/run_eda.py` | `results/eda/` (tables, `eda_summary.md`, figures), `docs/phases/PHASE_1_data_exploration.md` |
 | 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented · 🟢 held-out G2 + deep + corrupted confirmed · 🟢 default frozen (`standard+per_type`) | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py`, `scripts/run_preprocessing_sweep.py` | `results/preprocessing/`, `results/prep_*`, `results/robustness_*` |
 | 3 | Feature construction / extraction | 🟢 Implemented | Feature Construction (10) | `src/classic_features.py`, `src/deep_features.py` | `results/standard`, `results/multiscale`, `results/all` |
 | 4 | Feature selection / dimensionality reduction | 🟡 Partial | Feature Construction (10) | `src/memory_bank.py`, `--pca-dims` | PCA 128/64 numbers in summaries |
@@ -43,7 +43,7 @@
 
 - **Implemented:** 15 categories present (5 texture / 10 object); loader `src/dataset.py:MVTecDataset`.
 - **Implemented (issue #2):** `scripts/run_eda.py` — counts, defect types, defect sizes (mask area, connected regions, global size bins for the Phase 7 error analysis), native resolution, texture-vs-object image statistics, PCA/t-SNE patch-feature projections (PCA fitted on normal train patches; classic or deep; supports R4). Writes `results/eda/` (tables, `eda_summary.md`, figures). Tested on a synthetic dataset (`tests/test_eda.py`).
-- **Gap:** run it on the real dataset (`python -m scripts.run_eda`, optionally `--feature deep`) and fill §5 of the phase doc.
+- **Run done (15 categories):** 3,629 normal train; 467 normal + 1,258 anomalous test (**72.9%** anomalous); median mask area 0.29–7.93%; textures non-stationarity 0.041 vs objects 0.398; classic patch 1-NN AUROC 0.848–0.993 on the dev categories. Evidence: `results/eda/` (`eda_summary.md`, tables, figures).
 - **Phase doc:** `docs/phases/PHASE_1_data_exploration.md`.
 
 ## Phase 2 — Preprocessing / cleaning / noise handling 🟢

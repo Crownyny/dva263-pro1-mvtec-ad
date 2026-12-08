@@ -1,0 +1,16 @@
+category,group,sizes,modes,n_images
+carpet,texture,"{""1024x1024"": 397}","{""RGB"": 397}",397
+grid,texture,"{""1024x1024"": 342}","{""L"": 342}",342
+leather,texture,"{""1024x1024"": 369}","{""RGB"": 369}",369
+tile,texture,"{""840x840"": 347}","{""RGB"": 347}",347
+wood,texture,"{""1024x1024"": 326}","{""RGB"": 326}",326
+bottle,object,"{""900x900"": 292}","{""RGB"": 292}",292
+cable,object,"{""1024x1024"": 374}","{""RGB"": 374}",374
+capsule,object,"{""1000x1000"": 351}","{""RGB"": 351}",351
+hazelnut,object,"{""1024x1024"": 501}","{""RGB"": 501}",501
+metal_nut,object,"{""700x700"": 335}","{""RGB"": 335}",335
+pill,object,"{""800x800"": 434}","{""RGB"": 434}",434
+screw,object,"{""1024x1024"": 480}","{""L"": 480}",480
+toothbrush,object,"{""1024x1024"": 102}","{""RGB"": 102}",102
+transistor,object,"{""1024x1024"": 313}","{""RGB"": 313}",313
+zipper,object,"{""1024x1024"": 391}","{""L"": 391}",391
