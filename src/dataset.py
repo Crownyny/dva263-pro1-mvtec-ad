@@ -8,7 +8,7 @@ import torch
 from torch.utils.data import Dataset
 import torchvision.transforms as T
 
-from src.corruption import random_acquisition_augment
+from src.corruption import apply_corruption, random_acquisition_augment
 from src.enhancement import apply_preprocess_steps
 
 
@@ -69,6 +69,7 @@ class MVTecDataset(Dataset):
         indices: Optional[Sequence[int]] = None,
         augmentation_policy: str = "global",
         letterbox_fill: int = 0,
+        single_corruption: Optional[str] = None,
     ):
         super().__init__()
         self.dataset_root = Path(dataset_root)
@@ -85,6 +86,7 @@ class MVTecDataset(Dataset):
         self.augmentation_policy = str(augmentation_policy)
         self.letterbox_fill = int(letterbox_fill)
         self.indices = list(indices) if indices is not None else None
+        self.single_corruption = single_corruption
 
         self.cat_dir = self.dataset_root / category / split
         if not self.cat_dir.exists():
@@ -149,6 +151,10 @@ class MVTecDataset(Dataset):
         reproducible experiments.
         """
         rng = np.random.RandomState(self.seed + idx)
+
+        if getattr(self, "single_corruption", None):
+            # R3: train with exactly one acquisition distortion (isolated-noise study).
+            return apply_corruption(img, self.single_corruption, self.augment_strength, rng)
 
         per_type_objects = (
             self.augmentation_policy == "per_type" and self.category in OBJECT_CATEGORIES
