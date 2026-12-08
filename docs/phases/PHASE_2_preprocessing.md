@@ -1,6 +1,7 @@
 # Phase 2 — Preprocessing (P0: correctness & leakage)
 
-- **Status:** 🟢 P0 done · P1–P4 pending
+- **Status:** 🟢 P0, P1-A/B/C done · 🟢 P1-C reviewed (§3h) · 🟢 P2/P3 tooling ready (§3j) · 🟡 P2 held-out, deep confirmation and geometric clean-vs-corrupted **runs pending** (§5) · 🟡 default not frozen yet (waits for gate G2)
+- **Issue:** #1 `[Phase 2][P1] Preprocessing — finalize validation and select the configuration`
 - **Branch:** `feat/preprocessing` (stacked on `docs/phase2-plan`)
 - **Plan:** `docs/plans/PHASE_2_preprocessing_plan.md`
 
@@ -155,19 +156,104 @@ Findings:
 - **Balanced accuracy increases with the percentile** (fewer false positives) while recall drops → F1 and balanced accuracy disagree; the choice encodes the **cost of FP vs FN**.
 - **Decision (provisional): default `threshold_percentile = 95`** — same mean F1 as 90, higher balanced accuracy (0.772 vs 0.718), better `bottle` (0.979). `90` is the *recall-first* alternative; `99` is rejected (too conservative). Confirm on held-out (P2) and with deep features.
 
+## 3h. Review of the threshold calibration (P1-C)
+
+Reproducible with `python -m scripts.review_thresholds --results-dir results/preprocessing/p1c_thresholds --output-dir results/preprocessing/p1c_thresholds/review` (outputs: `threshold_review.json/.csv/.png`). Same 12 runs as §3g (`b233ac23563a`, standard+per_type, 4 dev categories × seeds 42/43/44). The F1 and balanced-accuracy means in §3g are reproduced exactly.
+
+| Percentile | F1 | Precision | Recall | Balanced acc. | **FPR on test normals (observed)** | FPR targeted (nominal) |
+|---|---|---|---|---|---|---|
+| 90 | 0.850 | 0.877 | 0.849 | 0.718 | **0.412** | 0.10 |
+| 95 | 0.850 | 0.912 | 0.823 | 0.772 | **0.278** | 0.05 |
+| 97 | 0.838 | 0.931 | 0.794 | 0.794 | **0.207** | 0.03 |
+| 99 | 0.796 | 0.950 | 0.730 | 0.798 | **0.134** | 0.01 |
+
+Per category, observed FPR at the 95th percentile: bottle 0.067, metal_nut 0.106, carpet 0.262, **leather 0.677**. Oracle F1 (test-tuned, optimistic) = 0.932.
+
+Findings:
+- **The 95th-percentile choice is confirmed for dev, as a tie-break, not a clear win.** F1 at 90 and 95 is identical (paired per-category difference −0.0003, 2 wins / 2 losses); 95 has higher balanced accuracy in all 4 categories (+0.054 on average) and fewer false alarms. 99 loses F1 in 3/4 categories (−0.054) and has the largest spread. 97 is within noise of 95 on F1 (−0.012) and trades recall for precision.
+- **New finding: the validation percentile does not control the false-alarm rate on test.** A percentile *p* of the normal validation scores should flag about (100 − *p*) % of normal images; on test it flags 4–13× more (28 % instead of 5 % at *p* = 95), with large category differences (leather 68 %, bottle 7 %). Test normals score systematically higher than the held-out *training* normals, i.e. the normal validation split (drawn from `train/good`) does not represent `test/good` well. Possible causes, not yet tested: a shift between the train and test normal images, or validation images that are near-duplicates of images in the memory bank. Consequence: the percentile behaves as a tuning knob, not as a calibrated FPR, and operational F1 must be reported together with the observed FPR.
+- **Small validation sets.** With 20 % of the normals, validation has 42 (bottle) to 56 (carpet) images; the 99th percentile of 42 values is essentially the maximum, which explains its instability.
+- The selection used test labels **of the dev categories only**, which the dev/held-out protocol allows; the held-out run (§5) records all four percentiles (`--threshold-percentiles 90 95 97 99`) to confirm the choice once, without re-tuning.
+
+## 3i. Paired statistics on the dev confirmation (P1-B)
+
+Reproducible with `python -m scripts.analyze_preprocessing --results-dir results/preprocessing/p1b_dev_confirm --output results/preprocessing/p1b_dev_confirm/stats/summary --select --compare <baseline> <candidate>` (outputs in `results/preprocessing/p1b_dev_confirm/stats/`). Unit = category (mean over 3 seeds), n = 4.
+
+| Comparison (candidate − baseline) | Δ AUROC [95% bootstrap CI] | Δ AUPRO [CI] | W/L/T (AUROC) | Wilcoxon p (Holm) |
+|---|---|---|---|---|
+| standard+per_type − industrial+global | **+0.123** [+0.017, +0.319] | **+0.076** [+0.018, +0.180] | 4/0/0 | 0.125 (0.625) |
+| standard+per_type − standard+global | +0.039 [−0.001, +0.117] | +0.014 [0.000, +0.040] | 1/1/2 | 1.000 (1.000) |
+
+- **Pre-registered rule (plan §8) applied programmatically:** eligible = {standard+per_type, standard+global} (AUROC within one std, 0.081, of the best); highest macro AUPRO → **standard+per_type (`b233ac23563a`)**. Same decision as §3e.
+- **No dev test can be significant by construction:** with 4 categories the smallest two-sided Wilcoxon p is 0.125. Dev evidence is directional (4/4 wins and a CI excluding 0 against `industrial`); significance can only come from the 11 held-out categories.
+- **The `per_type` advantage rests on one category.** Against `standard+global` the gain is entirely `metal_nut` (+0.156 AUROC, +0.053 AUPRO); textures are identical by design and `bottle` changes by −0.002 AUROC. The held-out set has 8 object categories, so the `standard+global` control is kept in the held-out run to test whether `per_type` generalises.
+
+## 3j. Tooling added for P2/P3 (code changes)
+
+| Change | Where | Why |
+|---|---|---|
+| `apply_corruption_pair` + `GEOMETRIC_CORRUPTIONS`: geometric test corruptions (perspective, rotation, translate, zoom_crop) now transform the mask with the same parameters; image output identical to `apply_corruption` | `src/corruption.py` | the issue asks for geometric clean-vs-corrupted *with mask pairs*; before, geometric corruptions had to run with `--no-pixel` |
+| **Bug fix:** the sweep's geometric guard listed `small_rotation`, but the registry name is `rotation`, so `--test-corruptions rotation` passed the guard and pixel metrics were computed against **unrotated** masks. No stored result used `rotation` (P3 used blur/noise/brightness), so nothing has to be re-run | `scripts/run_preprocessing_sweep.py` | silent mask misalignment |
+| Test corruptions are applied **before** the restoration chain (acquisition → restoration), not after it. Identical results for configs without restoration (all stored runs) | sweep `_corrupt_sample` | realistic order when CLAHE/unsharp are evaluated under corruption |
+| **Bug fix:** `--threshold-percentile` and `--augmentation-policy` now default to the config (`threshold_percentile`, `augmentation_policy`). Before, the sweep hard-coded 99 and `global`, so setting `threshold_percentile: 95` in `configs/default.json` (issue #22) had no effect on sweeps run without the flag | sweep | the config is the source of truth; runs record the value used (`study.threshold_percentile`) |
+| `fpr_test_normals` stored (main threshold, each percentile, each corruption) | sweep | makes the calibration gap of §3h visible in every future run |
+| `--resume`, `elapsed_s`, commit recorded as `<hash>-dirty` when the working tree has uncommitted changes | sweep | long held-out runs; cost indicator; honest provenance |
+| `--select` (plan §8 rule), `--compare A B` (per-category paired Δ, bootstrap CI, W/L, Wilcoxon + Holm, texture/object split), `--margin` (G2 decision), clean-vs-corrupted macro table (`summary_corrupted.csv`) | `scripts/analyze_preprocessing.py`, `src/stats.py` | plan §6 statistics were listed as future work |
+| Threshold review | `scripts/review_thresholds.py` | §3h |
+| Frozen finalist config | `configs/preprocessing_finalist.json` (same hash as the CLI flags: standard + per_type + 95) | freeze before held-out, without touching the default yet |
+| One-command pending runs | `scripts/phase2_pending.sh` | §5 |
+| Tests: `tests/test_corruption_pair.py`, `tests/test_stats.py` (+ synthetic-dataset fixture in `tests/conftest.py`) | `tests/` | 72 tests pass |
+
+Smoke-tested end to end (sweep with geometric corruptions → analysis → G2 decision → threshold review) on a synthetic dataset with the MVTec layout. Those synthetic numbers are meaningless and are not stored in `results/`.
+
+## 3k. Experiments tried & discarded (P1-B, P1-C, P3 — consolidated)
+
+| Experiment | Scope | Key numbers | Decision | Why |
+|---|---|---|---|---|
+| standard + per_type | dev 4 × 3 seeds | AUROC 0.901, AUPRO 0.811 | **finalist (frozen)** | best macro AUPRO among eligible configs (§3i) |
+| standard + global | dev 4 × 3 seeds | AUROC 0.862, AUPRO 0.797 | keep as **held-out control** | eligible under the rule; isolates the per_type effect |
+| industrial + global | dev 4 × 3 seeds | AUROC 0.778, AUPRO 0.735; metal_nut 0.399 | discard for the clean benchmark; **robustness baseline** | worse in every dev category; helps under blur for objects (§3f) |
+| threshold percentile 99 | dev 4 × 3 seeds | F1 0.796, recall 0.730 | **discarded** | too conservative, highest variance, unstable with ~45 validation images |
+| threshold percentile 97 | same | F1 0.838 | not chosen | within noise of 95 on F1, lower recall |
+| threshold percentile 90 | same | F1 0.850, BA 0.718, test FPR 0.41 | kept as **recall-first** alternative | ties 95 on F1; many more false alarms |
+| threshold percentile 95 | same | F1 0.850, BA 0.772, test FPR 0.28 | **default** | tie-break on balanced accuracy and false alarms (§3h) |
+| P3 clean vs corrupted (blur/noise/brightness) | 3 cats, seed 42 | see §3f | preliminary | to be repeated with 4 dev cats × 3 seeds and geometric corruptions (§5) |
+
 ## 4. Future work (P1–P4, how)
 
 - **P1 — dev OFAT sweep:** factor levels (resolution 224/384/512, geometry, padding fill, profile none/standard/industrial, policy global/per_type, restoration none/CLAHE/unsharp/combos) × dev categories × ≥3 seeds. *How:* `run_preprocessing_sweep` per factor. *Gate:* mean±std + detector-stability.
 - **P2 — held-out confirmation:** shortlist ≤3 configs, freeze, run on 11 held-out categories. *Gate:* one-shot confirmation (no re-tuning).
 - **P3 — interactions & robustness:** `resolution × geometry`, `profile × policy`; clean vs corrupted test. *Gate:* stability under corruption.
 - **P4 — synthesis:** full-15 descriptive table for the chosen config; decide new defaults; phase doc + report section.
-- **Analysis:** add paired Wilcoxon + Holm + bootstrap CI (scipy available) and plots (factor curves, Pareto).
+- ~~**Analysis:** add paired Wilcoxon + Holm + bootstrap CI~~ — **done** (§3j). Plots of factor curves / Pareto still open.
 - **Geometry levels:** add full-resize / letterbox-all to `MVTecDataset` (currently center-crop + letterbox).
 - **Normalization registry:** backbone-specific normalization for future DINOv2/CLIP.
 - ~~Deep regression confirmation~~ — **confirmed**: deep `carpet` = **0.9992** (F1 0.9944, 1286.2 MB).
 
+## 5. Pending runs (need the real dataset) and how to close issue #1
+
+Everything below runs with `bash scripts/phase2_pending.sh` (or one step at a time: `heldout`, `deep`, `corrupted`, `analyze`). Configs: **baseline** industrial+global, **control** standard+global, **finalist** standard+per_type (`configs/preprocessing_finalist.json`).
+
+| Issue #1 checklist item | Step | Output |
+|---|---|---|
+| Review the threshold-percentile calibration | done (§3h) | `results/preprocessing/p1c_thresholds/review/` |
+| Held-out confirmation for the shortlisted configs | `heldout`: 11 held-out cats × 3 seeds × {baseline, control, finalist}, classic, threshold 95 + all four percentiles | `results/preprocessing/p2_heldout/` |
+| Confirm the finalist with deep features | `deep`: 4 dev cats × 3 seeds × {baseline, finalist}, WRN-50 + kNN | `results/preprocessing/p2_deep_dev/` |
+| Clean vs corrupted, non-geometric + geometric with mask pairs | `corrupted`: 4 dev cats × 3 seeds × {baseline, finalist}; blur, noise, brightness, perspective, rotation, translate at 0.3/0.6 | `results/preprocessing/p3_corrupted_geometric/` |
+| Statistics and decision | `analyze` | `summary*.json/csv`, `summary_compare_*.json`, `threshold_review_finalist/` |
+| Freeze the default and justify it | manual, after G2 (below) | `configs/default.json` + this doc |
+
+If the background P2 run mentioned in issue #1 already finished on your machine, its AUROC/AUPRO can be reused (they do not depend on the threshold); only the threshold-dependent columns need the run above (it also stores `fpr_test_normals`).
+
+**Gate G2 — pre-registered decision (proposed here; agree on it before running `heldout`).** The finalist is **confirmed** if, on the 11 held-out categories (unit = category, mean over 3 seeds), the lower bound of the 95 % bootstrap CI of (finalist − baseline) is above **−0.01** for both image AUROC and AUPRO (non-inferiority with the same 1-point tolerance as the problem formulation). Superiority is reported separately (Wilcoxon + Holm). `analyze_preprocessing --margin 0.01` prints the decision. If G2 fails, report it as a failed confirmation; do not re-tune on held-out.
+
+**Freeze procedure.** If G2 passes: copy `augment_profile: "standard"` and `augmentation_policy: "per_type"` from `configs/preprocessing_finalist.json` into `configs/default.json`, re-run the regression gate (`carpet` classic and deep) and record the new reference numbers here, because changing the default profile changes them on purpose. Report the clean-vs-corrupted trade-off next to the decision: `industrial` stays the robustness baseline for RQ2.
+
+**To fill after the runs:** a §3l held-out table (per category and macro, three configs), a §3m deep confirmation table, a §3n clean-vs-corrupted table with the geometric corruptions, the G2 outcome, and new rows in §3k.
+
 ## Links
 
 - `docs/plans/PHASE_2_preprocessing_plan.md`
+- `docs/phases/PHASE_1_data_exploration.md` (EDA, issue #2)
 - `docs/PROJECT_STATUS.md` (Phase 2)
 - `docs/PROBLEM_FRAMING.md` (RQ2 robustness)

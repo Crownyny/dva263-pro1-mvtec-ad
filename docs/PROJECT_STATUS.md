@@ -18,8 +18,8 @@
 | Phase | Lifecycle stage | Status | Rubric pts | Core code | Evidence on disk |
 |---|---|---|---|---|---|
 | 0 | Problem framing | 🟢 Implemented | Problem formulation (15) | — | `docs/PROBLEM_FRAMING.md`, `docs/PRO1 Problem Formulation …docx` |
-| 1 | Data acquisition & exploration | 🟡 Partial | Data exploration (10) | `src/dataset.py` | `MVTecAD/` (15 cats), notebook visuals |
-| 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py` | `results/prep_*`, `results/robustness_*` |
+| 1 | Data acquisition & exploration | 🟡 Tooling ready, run pending | Data exploration (10) | `src/dataset.py`, `scripts/run_eda.py` | `results/eda/` (after the run), `docs/phases/PHASE_1_data_exploration.md` |
+| 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented · 🟡 held-out/deep/geometric runs pending | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py`, `scripts/run_preprocessing_sweep.py` | `results/preprocessing/`, `results/prep_*`, `results/robustness_*` |
 | 3 | Feature construction / extraction | 🟢 Implemented | Feature Construction (10) | `src/classic_features.py`, `src/deep_features.py` | `results/standard`, `results/multiscale`, `results/all` |
 | 4 | Feature selection / dimensionality reduction | 🟡 Partial | Feature Construction (10) | `src/memory_bank.py`, `--pca-dims` | PCA 128/64 numbers in summaries |
 | 5 | ML modeling / application | 🟢 Implemented | Developing ML models (15) | `src/detectors.py`, `src/memory_bank.py`, `run_phase3.py` | `results/phase3/*_methods.json` |
@@ -42,8 +42,9 @@
 ## Phase 1 — Data acquisition & exploration 🟡
 
 - **Implemented:** 15 categories present (5 texture / 10 object); loader `src/dataset.py:MVTecDataset`.
-- **Gap:** systematic EDA (class balance, defect-type distribution, resolution stats, texture-vs-object characterisation). Current exploration is mostly counts + notebook visuals.
-- **Next:** add an EDA section/plot set; feeds both "Data exploration" rubric and the report.
+- **Implemented (issue #2):** `scripts/run_eda.py` — counts, defect types, defect sizes (mask area, connected regions, global size bins for the Phase 7 error analysis), native resolution, texture-vs-object image statistics, PCA/t-SNE patch-feature projections (PCA fitted on normal train patches; classic or deep; supports R4). Writes `results/eda/` (tables, `eda_summary.md`, figures). Tested on a synthetic dataset (`tests/test_eda.py`).
+- **Gap:** run it on the real dataset (`python -m scripts.run_eda`, optionally `--feature deep`) and fill §5 of the phase doc.
+- **Phase doc:** `docs/phases/PHASE_1_data_exploration.md`.
 
 ## Phase 2 — Preprocessing / cleaning / noise handling 🟢
 
@@ -55,7 +56,8 @@
 - **Leakage control:** scaler/PCA fitted on train only; augmentation applied to train only.
 - **P0 (leakage-free validation) done:** `src/splits.py`, `src/thresholds.py`, `src/dataset.py` (`indices`, `per_type` augmentation policy, `validate_integrity`), `scripts/run_preprocessing_sweep.py` + `scripts/analyze_preprocessing.py`, tests. Threshold now from **normal-only validation**; `oracle_f1` reported only to quantify optimism.
 - **Evidence:** `results/prep_*` (restoration ablations), `results/robustness_*`.
-- **Gap:** P1–P4 ablation sweep (dev → held-out) pending — see the plan.
+- **P1-A/B/C done** (dev screen, dev confirmation, threshold percentile 95); **P1-C reviewed**: the validation percentile does not control the test false-alarm rate (observed FPR 0.28 vs 0.05 nominal at p95). Paired statistics on P1-B, geometric test corruptions with aligned masks, two sweep bug fixes and a frozen finalist config (`configs/preprocessing_finalist.json`) — see phase doc §3h–§3k.
+- **Gap:** held-out confirmation (gate G2), deep confirmation, clean-vs-corrupted with geometric corruptions → `bash scripts/phase2_pending.sh`; then freeze the default (phase doc §5).
 - **Plan/doc:** `docs/plans/PHASE_2_preprocessing_plan.md`, `docs/phases/PHASE_2_preprocessing.md`.
 
 ## Phase 3 — Feature construction / extraction 🟢
@@ -124,7 +126,7 @@
 | R1 | Cross-validation on hybrid + AD models | 🟡 Utilities exist, `--folds` not wired | Phase 6 · `feat/evaluation` |
 | R2 | Balance classes + balanced accuracy | 🔴 Not implemented | Phase 6 · `feat/evaluation` |
 | R3 | Isolated distortion-type experiments | 🟡 Test-side per-corruption done; train-side isolated pending | Phase 6 · `feat/evaluation` |
-| R4 | Unsupervised PCA/ICA clustering | 🔴 Not implemented | Phase 4/7 · `feat/clustering` |
+| R4 | Unsupervised PCA/ICA clustering | 🟡 PCA/t-SNE patch projections in the EDA (`scripts/run_eda.py`); ICA/clustering pending | Phase 4/7 · `feat/clustering` |
 | R5 | Automated feature selection (DT/XGBoost) | 🔴 Not implemented | Phase 4 · `feat/feature-selection` |
 | R6 | Two-stage pipeline (router → detector) | 🟡 Initial add-on `scripts/run_two_stage.py` (weak: router 0.708 / AUROC 0.56 on 3 cats) | Phase 5 · `feat/two-stage` |
 
@@ -152,7 +154,7 @@ python -m scripts.run_cross_category --held-out bottle --feature classic --reduc
 python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --no-pixel
 ```
 
-Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (5 passed); **CUDA available** (torch 2.15.0+cu132).
+Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (72 passed, CPU); **CUDA available** on the main workstation (torch 2.15.0+cu132).
 
 ## Git state
 

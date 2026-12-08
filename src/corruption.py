@@ -331,6 +331,63 @@ def apply_corruption(
     raise ValueError(f"Unknown corruption: {name}")
 
 
+# Registry names of the corruptions that move pixels. For these, a ground-truth
+# mask must be transformed with exactly the same parameters (see
+# ``apply_corruption_pair``); all other corruptions keep masks valid as they are.
+GEOMETRIC_CORRUPTIONS = frozenset({"perspective", "rotation", "translate", "zoom_crop"})
+
+
+def apply_corruption_pair(
+    img: Image.Image,
+    mask: np.ndarray,
+    name: str,
+    severity: float = 0.5,
+    rng: Optional[np.random.RandomState] = None,
+):
+    """Apply a named corruption to an image *and* its ground-truth mask.
+
+    The image output is identical to ``apply_corruption(img, name, severity, rng)``
+    for an ``rng`` in the same state: the random parameters are drawn in the same
+    order. Geometric corruptions transform the mask with the same parameters
+    (nearest-neighbour, zero fill), so pixel-level metrics stay valid. For
+    non-geometric corruptions the mask is returned unchanged.
+
+    Returns ``(corrupted_image, mask)`` with the mask as a float32 {0, 1} array.
+    """
+    rng = rng or np.random.RandomState(0)
+    s = float(np.clip(severity, 0.0, 1.0))
+    mask = (np.asarray(mask) > 0.5).astype(np.float32)
+
+    if name not in GEOMETRIC_CORRUPTIONS:
+        return apply_corruption(img, name, severity, rng), mask
+
+    if name == "perspective":
+        width, height = img.size
+        d = 0.02 + 0.12 * s
+        destination = [
+            (rng.uniform(0, d) * width, rng.uniform(0, d) * height),
+            (width - rng.uniform(0, d) * width, rng.uniform(0, d) * height),
+            (width - rng.uniform(0, d) * width, height - rng.uniform(0, d) * height),
+            (rng.uniform(0, d) * width, height - rng.uniform(0, d) * height),
+        ]
+        source = [(0, 0), (width, 0), (width, height), (0, height)]
+        try:
+            coeffs = _perspective_coeffs(destination, source)
+        except np.linalg.LinAlgError:
+            return img, mask
+        return perspective_pair(img, mask, coeffs)
+    if name == "rotation":
+        return rotate_pair(img, mask, float(rng.uniform(-12 * s, 12 * s)))
+    if name == "translate":
+        width, height = img.size
+        max_shift = 0.02 + 0.12 * s
+        dx = int(rng.uniform(-max_shift, max_shift) * width)
+        dy = int(rng.uniform(-max_shift, max_shift) * height)
+        return translate_pair(img, mask, dx, dy)
+    # zoom_crop
+    return zoom_crop_pair(img, mask, 1.0 + 0.35 * s)
+
+
 def random_acquisition_augment(
     img: Image.Image,
     rng: np.random.RandomState,

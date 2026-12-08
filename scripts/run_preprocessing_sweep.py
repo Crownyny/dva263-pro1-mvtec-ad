@@ -11,6 +11,15 @@ Example (fast, classic):
 Example (deep):
     python -m scripts.run_preprocessing_sweep --split dev --feature deep \
         --detector knn --seeds 42 43 44 --no-pixel
+
+Example (clean vs corrupted, geometric included; masks follow the image):
+    python -m scripts.run_preprocessing_sweep --split dev --seeds 42 \
+        --test-corruptions gaussian_blur gaussian_noise perspective rotation
+
+``--threshold-percentile`` and ``--augmentation-policy`` default to the values in
+``--config`` (``threshold_percentile`` / ``augmentation_policy``). Note that runs
+before this change used a hard-coded 99th percentile and the ``global`` policy
+unless the flags were passed explicitly (their JSONs record the value used).
 """
 from __future__ import annotations
 
@@ -18,6 +27,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -25,7 +35,8 @@ import numpy as np
 import torch
 from PIL import Image
 
-from src.corruption import AVAILABLE_CORRUPTIONS, apply_corruption
+from src.corruption import AVAILABLE_CORRUPTIONS, GEOMETRIC_CORRUPTIONS, apply_corruption_pair
+from src.enhancement import apply_preprocess_steps
 from src.dataset import MVTecDataset
 from src.experiment import configure_determinism, load_config, save_json, set_seed
 from src.metrics import aupro, image_auroc, pixel_auroc, upsample_score_map
@@ -42,9 +53,8 @@ OBJECT_CATEGORIES = {
     "bottle", "cable", "capsule", "hazelnut", "metal_nut",
     "pill", "screw", "toothbrush", "transistor", "zipper",
 }
-# Corruptions that move pixels; masks would need the *_pair variants, so they are
-# rejected for pixel-metric evaluation. Photometric/blur/noise ones keep masks valid.
-GEOMETRIC_CORRUPTIONS = {"perspective", "small_rotation", "translate", "zoom_crop"}
+# Geometric corruptions (``GEOMETRIC_CORRUPTIONS``, imported) move pixels; the test
+# masks are transformed with the same parameters via ``apply_corruption_pair``.
 
 DEV_CATEGORIES = ["carpet", "leather", "bottle", "metal_nut"]
 HELDOUT_CATEGORIES = [
@@ -68,10 +78,13 @@ def _jsonable(obj: Any) -> Any:
 
 
 def _git_commit() -> str:
+    """Short HEAD hash, suffixed with ``-dirty`` when tracked files have uncommitted changes."""
     try:
-        return subprocess.check_output(
+        commit = subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"], text=True
         ).strip()
+        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD"], check=False).returncode != 0
+        return f"{commit}-dirty" if dirty else commit
     except Exception:
         return "unknown"
 
@@ -81,6 +94,42 @@ def _grid_from_len(num_patches: int):
     if side * side != num_patches:
         raise ValueError(f"Patch score count {num_patches} is not a perfect square")
     return side, side
+
+
+def _test_normal_fpr(y_true: List[int], scores: List[float], threshold: float) -> float:
+    """False-positive rate on the *test normals* at a fixed threshold.
+
+    A validation percentile ``p`` targets an FPR of ``(100 - p) / 100``; comparing
+    with this observed value measures how well the threshold transfers to test.
+    """
+    y = np.asarray(y_true, dtype=int)
+    s = np.asarray(scores, dtype=np.float64)
+    normals = y == 0
+    if not normals.any():
+        return float("nan")
+    return float((s[normals] >= float(threshold)).mean())
+
+
+def _corrupt_sample(test_ds: MVTecDataset, sample: Dict[str, Any], mask: np.ndarray,
+                    name: str, severity: float, rng: np.random.RandomState):
+    """Corrupt one test sample at acquisition time.
+
+    The corruption is applied to the spatially transformed image *before* the
+    restoration chain (``preprocess_steps``), mirroring a real camera: the photo
+    is degraded first and restored afterwards. Test samples are never augmented,
+    so for configs without restoration this equals corrupting ``classic_rgb``.
+    Returns ``(corrupted_sample, aligned_mask)``.
+    """
+    img = test_ds.base_transform(Image.open(sample["path"]).convert("RGB"))
+    img, mask = apply_corruption_pair(img, mask, name, severity, rng)
+    if test_ds.preprocess_steps:
+        img = apply_preprocess_steps(img, test_ds.preprocess_steps)
+    cs = dict(sample)
+    cs["classic_rgb"] = np.asarray(img, dtype=np.uint8)
+    cs["classic_gray"] = np.asarray(img.convert("L"), dtype=np.uint8)
+    if "deep_tensor" in sample:
+        cs["deep_tensor"] = test_ds.deep_transform(img)
+    return cs, mask
 
 
 def _categories(args, config) -> List[str]:
@@ -109,31 +158,36 @@ def main() -> None:
     p.add_argument("--letterbox", choices=["auto", "on", "off"], default="auto")
     p.add_argument("--letterbox-fill", type=int, default=0)
     p.add_argument("--augment-profile", choices=["config", "none", "standard", "industrial"], default="config")
-    p.add_argument("--augmentation-policy", choices=["global", "per_type"], default="global")
+    p.add_argument("--augmentation-policy", choices=["global", "per_type"], default=None,
+                   help="default: config 'augmentation_policy' (global if absent)")
     p.add_argument("--restoration", nargs="*", default=None)
     p.add_argument("--val-ratio", type=float, default=0.2)
-    p.add_argument("--threshold-percentile", type=float, default=99.0)
+    p.add_argument("--threshold-percentile", type=float, default=None,
+                   help="validation percentile for the operational threshold "
+                        "(default: config 'threshold_percentile', 99 if absent)")
     p.add_argument("--threshold-percentiles", nargs="*", type=float, default=None,
                    help="evaluate several validation percentiles in one pass (e.g. 90 95 97 99)")
     p.add_argument("--no-pixel", action="store_true")
     p.add_argument("--validate", action="store_true", help="run dataset integrity checks first")
     p.add_argument("--test-corruptions", nargs="*", default=[],
-                   help="apply corruptions to the test set (non-geometric; masks stay valid)")
+                   help="apply corruptions to the test set; geometric ones also "
+                        "transform the masks (perspective, rotation, translate, zoom_crop)")
     p.add_argument("--corruption-severities", nargs="*", type=float, default=[0.3, 0.6])
     p.add_argument("--n-jobs", type=int, default=8)
     p.add_argument("--output-dir", default="./results/preprocessing")
+    p.add_argument("--resume", action="store_true",
+                   help="skip (category, seed) runs whose JSON already exists")
     args = p.parse_args()
 
     for corr in args.test_corruptions:
         if corr not in AVAILABLE_CORRUPTIONS:
             raise SystemExit(f"Unknown corruption {corr!r}; available: {sorted(AVAILABLE_CORRUPTIONS)}")
-        if corr in GEOMETRIC_CORRUPTIONS and not args.no_pixel:
-            raise SystemExit(
-                f"Corruption {corr!r} is geometric; masks would misalign. "
-                "Use --no-pixel or a non-geometric corruption."
-            )
 
     config = load_config(args.config)
+    if args.threshold_percentile is None:
+        args.threshold_percentile = float(config.get("threshold_percentile", 99.0))
+    if args.augmentation_policy is None:
+        args.augmentation_policy = str(config.get("augmentation_policy", "global"))
     root = config.get("dataset_root", "./MVTecAD")
     resize = args.resize_size or int(config.get("resize_size", 256))
     crop = args.crop_size or int(config.get("crop_size", 224))
@@ -182,8 +236,15 @@ def main() -> None:
     print(f"[sweep] out={out_dir} commit={commit}")
 
     n_runs = 0
+    n_skipped = 0
     for seed in args.seeds:
         for cat in cats:
+            run_path = out_dir / f"{cat}_seed{seed}.json"
+            if args.resume and run_path.exists():
+                n_skipped += 1
+                print(f"  {cat} seed={seed}: exists, skipped (--resume)")
+                continue
+            t_start = time.perf_counter()
             set_seed(seed)
             configure_determinism()
             letterbox = (
@@ -228,8 +289,12 @@ def main() -> None:
                 "f1_operational": f1_op,
                 "f1_oracle": oracle_f1(y_true, scores),
                 "balanced_accuracy": balanced_accuracy_at_threshold(y_true, scores, threshold),
+                "fpr_test_normals": _test_normal_fpr(y_true, scores, threshold),
                 "threshold": threshold,
+                "threshold_percentile": float(args.threshold_percentile),
                 "val_score_mean": float(np.mean(val_scores)),
+                # Legacy key name: holds the operational threshold at
+                # ``threshold_percentile`` (not necessarily the 99th percentile).
                 "val_score_p99": threshold,
                 "num_train": len(train_ds), "num_val": len(val_ds), "num_test": len(test_ds),
                 "memory_mb": pipe.memory_bytes() / (1024 * 1024),
@@ -242,7 +307,9 @@ def main() -> None:
                     "threshold": thr_pct,
                     "f1_operational": f1_at_threshold(y_true, scores, thr_pct),
                     "balanced_accuracy": balanced_accuracy_at_threshold(y_true, scores, thr_pct),
+                    "fpr_test_normals": _test_normal_fpr(y_true, scores, thr_pct),
                 }
+            masks = None
             if not args.no_pixel:
                 masks = [test_ds.get_mask(i) for i in range(len(test_ds))]
                 score_maps = [upsample_score_map(ps, _grid_from_len(len(ps)), (crop, crop)) for ps in patch_scores]
@@ -253,17 +320,13 @@ def main() -> None:
                 entry["corrupted"] = {}
                 for corr in args.test_corruptions:
                     for sev in args.corruption_severities:
-                        corrupted = []
+                        corrupted, c_masks = [], []
                         for i, sample in enumerate(test_samples):
-                            img = Image.fromarray(sample["classic_rgb"])
                             rng = np.random.RandomState(seed * 100000 + i)
-                            img = apply_corruption(img, corr, float(sev), rng)
-                            cs = dict(sample)
-                            cs["classic_rgb"] = np.asarray(img, dtype=np.uint8)
-                            cs["classic_gray"] = np.asarray(img.convert("L"), dtype=np.uint8)
-                            if "deep_tensor" in sample:
-                                cs["deep_tensor"] = test_ds.deep_transform(img)
+                            base_mask = masks[i] if masks is not None else np.zeros((crop, crop), np.float32)
+                            cs, c_mask = _corrupt_sample(test_ds, sample, base_mask, corr, float(sev), rng)
                             corrupted.append(cs)
+                            c_masks.append(c_mask)
                         c_scored = pipe.score_many(corrupted, n_jobs=args.n_jobs)
                         c_y = [int(s["label"]) for s in corrupted]
                         c_scores = [float(sc) for sc, _ in c_scored]
@@ -272,23 +335,30 @@ def main() -> None:
                             "auroc": float(image_auroc(c_y, c_scores)),
                             "f1_operational": f1_at_threshold(c_y, c_scores, threshold),
                             "f1_oracle": oracle_f1(c_y, c_scores),
+                            "balanced_accuracy": balanced_accuracy_at_threshold(c_y, c_scores, threshold),
+                            "fpr_test_normals": _test_normal_fpr(c_y, c_scores, threshold),
+                            "geometric": corr in GEOMETRIC_CORRUPTIONS,
                         }
                         if not args.no_pixel:
                             c_maps = [upsample_score_map(ps, _grid_from_len(len(ps)), (crop, crop)) for ps in c_patch]
-                            c_entry["pixel_auroc"] = float(pixel_auroc(c_maps, masks))
-                            c_entry["aupro"] = float(aupro(c_maps, masks, fpr_limit=0.3, n_thresholds=50))
+                            c_entry["pixel_auroc"] = float(pixel_auroc(c_maps, c_masks))
+                            c_entry["aupro"] = float(aupro(c_maps, c_masks, fpr_limit=0.3, n_thresholds=50))
                         entry["corrupted"][f"{corr}@{sev}"] = c_entry
 
+            elapsed = time.perf_counter() - t_start
+            # Wall time of the whole run (fit + validation + test + corruptions);
+            # a coarse cost indicator, not a per-image latency measurement.
+            entry["elapsed_s"] = float(elapsed)
             payload = {
                 "config_hash": config_hash, "commit": commit, "study": _jsonable(study_cfg),
                 "category": cat, "seed": seed, "split": args.split, "result": entry,
             }
-            save_json(payload, str(out_dir / f"{cat}_seed{seed}.json"))
+            save_json(payload, str(run_path))
             n_runs += 1
             print(f"  {cat} seed={seed}: AUROC={entry['auroc']:.4f} F1op={f1_op['f1']:.4f} "
                   f"F1or={entry['f1_oracle']['f1']:.4f} thr={threshold:.4f}")
 
-    print(f"[sweep] done: {n_runs} runs -> {out_dir}")
+    print(f"[sweep] done: {n_runs} runs, {n_skipped} skipped -> {out_dir}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,62 @@
+{
+  "_comment": "Phase 2 finalist, frozen on dev after P1-B/P1-C; NOT yet the default. Identical to configs/default.json except augment_profile=standard and augmentation_policy=per_type (threshold_percentile=95 is already the default). Copy those two keys into default.json only if the held-out confirmation (gate G2) passes; see docs/phases/PHASE_2_preprocessing.md section 5.",
+  "dataset_root": "./MVTecAD",
+  "categories": [
+    "carpet",
+    "grid",
+    "leather",
+    "tile",
+    "wood",
+    "bottle",
+    "cable",
+    "capsule",
+    "hazelnut",
+    "metal_nut",
+    "pill",
+    "screw",
+    "toothbrush",
+    "transistor",
+    "zipper"
+  ],
+  "pca_dims": [
+    128,
+    64
+  ],
+  "n_jobs": 8,
+  "seed": 42,
+  "val_ratio": 0.2,
+  "threshold_percentile": 95.0,
+  "augmentation_policy": "per_type",
+  "n_splits": 5,
+  "compute_pixel_metrics": true,
+  "aupro_fpr_limit": 0.3,
+  "aupro_thresholds": 50,
+  "output_dir": "./results",
+  "resize_size": 256,
+  "crop_size": 224,
+  "letterbox_objects": true,
+  "augment": true,
+  "augment_profile": "standard",
+  "augment_strength": 0.5,
+  "preprocess_steps": [],
+  "deep_scales": [
+    1.0
+  ],
+  "deep_layers": [
+    "layer2",
+    "layer3"
+  ],
+  "classic": {
+    "window_size": 28,
+    "stride": 14,
+    "glcm_levels": 64,
+    "lbp_radii": [
+      1,
+      2,
+      3
+    ],
+    "lbp_points": 8,
+    "use_hog": true,
+    "use_gabor": true
+  }
+}
