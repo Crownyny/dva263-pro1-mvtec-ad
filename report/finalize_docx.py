@@ -7,11 +7,13 @@ author/institute under the title.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parent
 DOCX = ROOT / "DVA263_PRO1_Group_3.docx"
@@ -35,6 +37,48 @@ REFERENCES = [
     "F. T. Liu, K. M. Ting, and Z.-H. Zhou, “Isolation forest,” in Proc. IEEE ICDM, 2008, pp. 413–422. doi:10.1109/ICDM.2008.17.",
     "D. Hendrycks and T. Dietterich, “Benchmarking neural network robustness to common corruptions and perturbations,” in Proc. ICLR, 2019.",
 ]
+
+
+def _resolve_refs(doc, tex_path: Path) -> int:
+    """Replace pandoc's unresolved ``[tab:label]`` / ``[fig:label]`` with numbers.
+
+    Numbers are derived from the order of the float environments in the LaTeX
+    source, which matches LaTeX's own table/figure numbering.
+    """
+    if not tex_path.exists():
+        return 0
+    tex = tex_path.read_text()
+    order = re.findall(
+        r"\\begin\{(table\*?|figure\*?)\}.*?\\label\{((?:tab|fig):[^}]+)\}",
+        tex,
+        flags=re.S,
+    )
+    counters = {"table": 0, "figure": 0}
+    mapping = {}
+    for env, label in order:
+        kind = "table" if env.startswith("table") else "figure"
+        counters[kind] += 1
+        mapping[label] = str(counters[kind])
+
+    pattern = re.compile(r"\[((?:tab|fig):[^\]]+)\]")
+    replaced = 0
+
+    def sub(match):
+        nonlocal replaced
+        key = match.group(1)
+        if key in mapping:
+            replaced += 1
+            return mapping[key]
+        return match.group(0)
+
+    # Pandoc may place the unresolved label inside a hyperlink, so walk every
+    # text node of the document body instead of only paragraph-level runs.
+    for node in doc.element.body.iter(qn("w:t")):
+        if node.text and "[" in node.text:
+            new = pattern.sub(sub, node.text)
+            if new != node.text:
+                node.text = new
+    return replaced
 
 
 def _insert_after(paragraph, text: str, bold: bool = False, italic: bool = False):
@@ -70,6 +114,9 @@ def main() -> int:
                 target.add_run("Group 3")
                 target.alignment = WD_ALIGN_PARAGRAPH.CENTER
             _insert_after(target, "DVA263 Applied Machine Learning, Mälardalen University", italic=True)
+
+    # Resolve cross-references that pandoc leaves as "[tab:percat]" / "[fig:counts]".
+    _resolve_refs(doc, ROOT / "DVA263_PRO1_Group_3.tex")
 
     # Remove the pandoc bibliography paragraph(s): they start with the entry count
     # ("12 ...") or with the first author after the Reproducibility section.
