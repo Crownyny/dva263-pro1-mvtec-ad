@@ -6,6 +6,7 @@
 \usepackage{url}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{caption}
 \graphicspath{{../results/eda/figures/}{../results/}{../results/full15/}{../results/phase3/}}
 
 \begin{document}
@@ -66,7 +67,7 @@ Metrics are image AUROC, pixel AUROC, AUPRO (PRO integrated over $\mathrm{FPR}\l
 
 \section{Results}
 \subsection{Exploratory data analysis}
-The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area ranges from 0.29\% (\emph{screw}) to 7.93\% (\emph{tile}); global terciles define small ($\le0.73\%$), medium and large defects. Textures have low non-stationarity (0.041) and low mean-image structure (0.405), whereas objects score 0.398 and 0.902, which justifies the texture/object split and the orientation-preserving policy (Fig.~\ref{fig:char}). Descriptive patch 1-NN AUROC with classical features is 0.848 (\emph{carpet}), 0.993 (\emph{leather}), 0.992 (\emph{bottle}) and 0.942 (\emph{metal\_nut}); these are separability indicators, not detector results. Fig.~\ref{fig:sizes} shows the defect-size distribution and Fig.~\ref{fig:examples} qualitative examples.
+The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area ranges from 0.29\% (\emph{screw}) to 7.93\% (\emph{tile}); global terciles define small ($\le0.73\%$), medium and large defects. Textures have low non-stationarity (0.041) and low mean-image structure (0.405), whereas objects score 0.398 and 0.902, which justifies the texture/object split and the orientation-preserving policy (Fig.~\ref{fig:char}). Descriptive patch 1-NN AUROC with classical features is 0.848 (\emph{carpet}), 0.993 (\emph{leather}), 0.992 (\emph{bottle}) and 0.942 (\emph{metal\_nut}); these are separability indicators, not detector results. Fig.~\ref{fig:sizes} shows the defect-size distribution and Fig.~\ref{fig:qual} the predicted score maps.
 
 \begin{figure}[t]
 \centering
@@ -82,12 +83,12 @@ The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area range
 \label{fig:sizes}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_examples.png}
-\caption{One normal (left) and one defective (right) test image per category, with the ground-truth mask contour.}
-\label{fig:examples}
-\end{figure*}
+\includegraphics[width=\linewidth]{fig_qualitative.png}
+\caption{Qualitative localisation (four categories). Left: defective image with ground-truth contour (orange). Right: predicted score, normalised per image, mask overlaid (white dashed); top rows deep, bottom rows classical.}
+\label{fig:qual}
+\end{figure}
 
 \subsection{Preprocessing selection}
 Table~\ref{tab:heldout} reports the held-out confirmation (eleven categories, three seeds, classical features). The finalist (\emph{standard} + \emph{per\_type}) improves macro AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over the industrial baseline (AUROC $+0.066$, 95\% CI $[0.033,0.104]$, Holm $p=0.008$; AUPRO $+0.092$ $[0.056,0.134]$, $p=0.005$), and is significantly better than the \emph{standard}+\emph{global} control on the threshold-free metrics (AUROC $+0.027$ $[0.009,0.048]$, $p=0.047$; AUPRO $+0.031$ $[0.013,0.051]$, $p=0.039$). The G2 gate passes with lower bounds $+0.033$ (AUROC) and $+0.056$ (AUPRO). Appendix Table~\ref{tab:tried} lists the development alternatives that were rejected and why.
@@ -110,11 +111,11 @@ std+global & 0.813$\pm$0.122 & 0.707$\pm$0.134 & 0.889 & 0.672 & 0.727 \\
 \end{table}
 
 \subsection{Full benchmark}
-Table~\ref{tab:full15} reports the full fifteen-category benchmark (one seed; per-category values in Appendix Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860, pixel AUROC 0.976 versus 0.921, and AUPRO 0.915 versus 0.764. This magnitude is consistent with PatchCore-style banks on MVTec AD~\cite{roth2022patchcore}, although our simplified pipeline and single seed preclude a direct numerical comparison. The gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837), so H1 is again disconfirmed. PCA compression retains most of the accuracy for a fraction of the memory: PCA-128 reaches 0.959 AUROC with 93 MB and PCA-64 0.950 with 46 MB, versus 1111 MB for the 1536-D bank; the classical bank is cheapest at 23 MB but also weakest. The one-seed estimate should not be conflated with the held-out three-seed classical result (0.839) or the development deep result (0.998).
+Table~\ref{tab:full15} reports the full fifteen-category benchmark (one seed; per-category values in Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860, pixel AUROC 0.976 versus 0.921, and AUPRO 0.915 versus 0.764. This magnitude is consistent with PatchCore-style banks on MVTec AD~\cite{roth2022patchcore}, although our simplified pipeline and single seed preclude a direct numerical comparison. The gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837), so H1 is again disconfirmed. PCA compression retains most of the accuracy for a fraction of the memory: PCA-128 reaches 0.959 AUROC with 93 MB and PCA-64 0.950 with 46 MB, versus 1111 MB for the 1536-D bank; the classical bank is cheapest at 23 MB but also weakest. This one-seed estimate is not comparable with the held-out three-seed result.
 
 \begin{table}[t]
 \centering
-\caption{Full 15-category benchmark (macro over categories). Per-category values are in Appendix Table~\ref{tab:percat}.}
+\caption{Full 15-category benchmark (macro over categories). Per-category values are in Table~\ref{tab:percat}.}
 \label{tab:full15}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -129,6 +130,36 @@ Pixel AUROC (all) & 0.921 & 0.976 & 0.970 & 0.966 \\
 AUPRO (all) & 0.764 & 0.915 & 0.901 & 0.893 \\
 F1 (all) & 0.900 & 0.966 & 0.963 & 0.958 \\
 Memory (MB) & 23.3 & 1111.4 & 92.6 & 46.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\caption{Per-category image AUROC (classical / deep 1536D / PCA 128 / PCA 64). Macro values are in Table~\ref{tab:full15}.}
+\label{tab:percat}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Category & Classical & Deep & PCA 128 & PCA 64 \\
+\midrule
+carpet & 0.821 & 0.999 & 0.992 & 0.977 \\
+grid & 0.801 & 0.913 & 0.896 & 0.873 \\
+leather & 0.967 & 1.000 & 1.000 & 1.000 \\
+tile & 0.961 & 0.997 & 0.995 & 0.979 \\
+wood & 0.979 & 0.988 & 0.976 & 0.952 \\
+bottle & 0.998 & 1.000 & 1.000 & 1.000 \\
+cable & 0.821 & 0.977 & 0.974 & 0.989 \\
+capsule & 0.732 & 0.946 & 0.943 & 0.942 \\
+hazelnut & 0.972 & 1.000 & 1.000 & 0.999 \\
+metal\_nut & 0.785 & 0.991 & 0.981 & 0.982 \\
+pill & 0.800 & 0.936 & 0.927 & 0.901 \\
+screw & 0.704 & 0.899 & 0.839 & 0.803 \\
+toothbrush & 0.808 & 0.900 & 0.883 & 0.867 \\
+transistor & 0.791 & 0.988 & 0.996 & 0.998 \\
+zipper & 0.955 & 0.967 & 0.980 & 0.980 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -153,13 +184,13 @@ RQ4 & Fusion is competitive but not uniformly better (three-category exploration
 \end{table}
 
 \subsection{Compression and cost}
-Memory is the main cost of the patch-memory design. A k-center coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{carpet} with a 0.0032 AUROC drop and from 960 MB to 12 MB on \emph{bottle} with 0.0016; PCA is the coarser lever (Table~\ref{tab:full15}). Cost spans two orders of magnitude for a few AUROC points; the coreset result is exploratory.
+Memory is the main cost of the patch-memory design. A k-center coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{carpet} with a 0.0032 AUROC drop and from 960 MB to 12 MB on \emph{bottle} with 0.0016; PCA is the coarser lever (Table~\ref{tab:full15}).
 
 \subsection{Deep confirmation}
-On the four development categories, frozen WideResNet-50-2 features reach macro AUROC/AUPRO 0.998/0.949 for the finalist versus 0.992/0.935 for the baseline. It is directionally consistent but not significant: at saturation with four categories the smallest attainable Wilcoxon $p$-value is 0.125.
+On the four development categories, frozen WideResNet-50-2 features reach macro AUROC/AUPRO 0.998/0.949 for the finalist versus 0.992/0.935 for the baseline. It is directionally consistent but not significant: at saturation with four categories the smallest attainable $p$-value is 0.125.
 
 \subsection{Robustness}
-On the four development categories, with one seed per condition, we evaluate the finalist and the industrial baseline under six corruption types at two severities, giving thirteen conditions including clean (Table~\ref{tab:robust}). The finalist is better in eleven of thirteen. Because the comparison rests on four paired units and one seed, it is descriptive: with $n=4$ the exact two-sided Wilcoxon test cannot reach $p<0.05$. The industrial baseline keeps an advantage under heavy blur (0.866 versus 0.686 at severity 0.6), consistent with its domain-randomised training, while perspective is hardest for both families ($\approx0.60$). Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition; deployment would recalibrate per operating condition.
+On the four development categories, with one seed per condition, we evaluate the finalist and the industrial baseline under six corruption types at two severities, giving thirteen conditions including clean (Table~\ref{tab:robust}). The finalist is better in eleven of thirteen. With $n=4$ and one seed the comparison is descriptive: exact Wilcoxon cannot reach $p<0.05$. The industrial baseline keeps an advantage under heavy blur (0.866 versus 0.686 at severity 0.6), consistent with its domain-randomised training, while perspective is hardest for both families ($\approx0.60$). Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition; deployment would recalibrate per operating condition.
 
 \begin{table}[t]
 \centering
@@ -191,7 +222,7 @@ translate 0.6 & 0.683 & 0.653 & 0.642 & 0.626 \\
 \end{table}
 
 \subsection{Feature and error analysis}
-The fifteen-category comparison is one-sided per category: the deep bank beats the classical bank in all fifteen, so the macro gap is not driven by outliers. The weakest deep categories are \emph{screw} (0.899), \emph{toothbrush} (0.900) and \emph{grid} (0.913), all dominated by small or low-contrast defects; the classical bank fails hardest on \emph{screw} (0.704), \emph{capsule} (0.732) and \emph{metal\_nut} (0.784). Averaging per-defect-type AUROC over the categories in which each type occurs, the classical descriptors lose most on scratches (0.769 versus 0.948) and colour defects (0.769 versus 0.981)---thin high-frequency structures and smooth chromatic shifts that a window aggregate dilutes---and least on holes (0.972 versus 0.995) and combined defects (0.970 versus 0.994). Localisation follows the same pattern: classical AUPRO drops to 0.524 on \emph{toothbrush} and 0.603 on \emph{metal\_nut}, where the defect occupies a small fraction of the image and the $28\times28$ window mixes defect and background, whereas deep AUPRO never falls below 0.822 (\emph{tile}).
+The fifteen-category comparison is one-sided per category: the deep bank beats the classical bank in all fifteen, so the macro gap is not driven by outliers. The weakest deep categories are \emph{screw} (0.899), \emph{toothbrush} (0.900) and \emph{grid} (0.913), all dominated by small or low-contrast defects; the classical bank fails hardest on \emph{screw} (0.704), \emph{capsule} (0.732) and \emph{metal\_nut} (0.784). Averaging per-defect-type AUROC over the categories in which each type occurs, the classical descriptors lose most on scratches (0.769 versus 0.948) and colour defects (0.769 versus 0.981)---thin high-frequency structures and smooth chromatic shifts that a window aggregate dilutes---and least on holes (0.972 versus 0.995) and combined defects (0.970 versus 0.994). Fig.~\ref{fig:qual} shows the same contrast: deep responses concentrate on the defect, classical maps are diffuse. Localisation follows the same pattern: classical AUPRO drops to 0.524 on \emph{toothbrush} and 0.603 on \emph{metal\_nut}, where the defect occupies a small fraction of the image and the $28\times28$ window mixes defect and background, whereas deep AUPRO never falls below 0.822 (\emph{tile}).
 
 Detection also degrades with defect size (Table~\ref{tab:size}). Splitting anomalous test images into per-category mask-area terciles and recomputing image AUROC against all normal test images, the deep bank scores 0.942 on small, 0.975 on medium and 0.983 on large defects, while the classical bank scores 0.800, 0.876 and 0.903. The size effect is therefore monotone for both families, and the classical deficit widens on small defects, where a fixed-window aggregate dilutes the signal most.
 
@@ -243,7 +274,7 @@ The held-out result is the strongest evidence in the study: on eleven categories
 
 Our hypothesis that hand-crafted features would remain competitive on textures was not supported. The deep bank wins in all fifteen categories and on textures specifically, and the per-category gaps are equally one-sided; we report the disconfirmation rather than reframing it post hoc. The practical case for classical descriptors is cost, not parity, and PCA is the better compromise for the deep branch.
 
-Aggressive restoration lowered development AUROC and broke bottle detection, so it is rejected for the clean benchmark. The industrial profile instead trades clean accuracy for robustness to heavy blur; no profile dominates both axes, which is why the standard profile is selected for clean data and the industrial profile retained as the robustness baseline. The size analysis gives the same reading: small defects are the hard regime for both families, and the classical deficit widens there.
+Aggressive restoration lowered development AUROC and broke bottle detection, so it is rejected for the clean benchmark. The industrial profile instead trades clean accuracy for robustness to heavy blur; no profile dominates both axes, which is why the standard profile is selected for clean data and the industrial profile retained as the robustness baseline.
 
 Threshold calibration is a first-class limitation. A percentile of normal validation scores does not control the false-positive rate on test normals: at the 95th percentile we observe 0.278 on the development categories and 0.128 on the held-out categories, against a nominal 0.05. In deployment the operating threshold should be calibrated on data from the target acquisition condition and reported with the observed false-positive rate, not the nominal one.
 
@@ -252,59 +283,35 @@ Limitations include a single dataset; synthetic corruptions that approximate rat
 \section{Conclusion}
 We compared classical and frozen-CNN patch-memory detectors for one-class defect detection and localisation on MVTec AD, holding the detector and splits fixed. On eleven held-out categories, an orientation-preserving augmentation policy raised macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, better than both the industrial baseline and the augmentation-only control. The gain does not extend to acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, and a clean-calibrated threshold flags 12.8\% of normal test images at a nominal 5\%. Deep features beat classical descriptors in the fifteen-category benchmark (0.967 versus 0.860), while PCA keeps the deep branch affordable (0.959 at 93 MB). Distortion-specific training trades clean accuracy for robustness and global clustering does not separate defectives, so patch-level memory banks remain the right design.
 
+\clearpage
 \appendices
 \section{Experiments Tried and Discarded}
-\begin{table}[t]
+Table~\ref{tab:tried} lists the rejected alternatives; negative results are kept.
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
-\caption{Development experiments and the decisions they motivated. ``Dev'' is the four development categories; ``held-out'' the eleven confirmation categories.}
+\captionof{table}{Development experiments and the decisions they motivated; ``held-out'' is the eleven confirmation categories and ``dev'' the four development categories.}
 \label{tab:tried}
-\footnotesize
-\begin{tabular}{@{}p{1.7cm}p{1.3cm}p{2.1cm}p{1.5cm}@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{1.45cm}@{}}
 \toprule
-Experiment & Scope & Result & Decision \\
+Experiment & Result & Decision \\
 \midrule
-industrial augmentation & held-out, 3 seeds & AUROC 0.773 / AUPRO 0.645 & robustness baseline \\
-aggressive restoration & dev, 2 cats, 1 seed & AUROC 0.805; bottle F1 0.25 & reject (clean) \\
-resolution 384 & dev, 2 cats, 1 seed & AUPRO 0.790 & defer \\
-threshold 90 & dev, 4 cats, 3 seeds & F1 0.850, FPR 0.41 & recall-first \\
-threshold 95 & dev, 4 cats, 3 seeds & F1 0.850, FPR 0.28 & chosen \\
-threshold 99 & dev, 4 cats, 3 seeds & F1 0.796 & too conservative \\
-test-tuned F1 & any & 0.932 & not a headline (uses test labels) \\
+industrial augmentation (held-out, 3 seeds) & AUROC 0.773 / AUPRO 0.645 & baseline \\
+aggressive restoration (dev, 2 cats) & AUROC 0.805; bottle F1 0.25 & reject \\
+resolution 384 (dev, 2 cats) & AUPRO 0.790 & defer \\
+threshold 90 (dev, 4 cats) & F1 0.850, FPR 0.41 & recall-first \\
+threshold 95 (dev, 4 cats) & F1 0.850, FPR 0.28 & chosen \\
+threshold 99 (dev, 4 cats) & F1 0.796 & too strict \\
+test-tuned F1 & 0.932 (test labels) & rejected \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\end{center}
 
 \section{Reproducibility}
-The repository provides \texttt{requirements.txt}, \texttt{requirements-lock.txt}, \texttt{requirements-dev.txt}, \texttt{setup\_env.sh}, \texttt{configs/default.json} and \texttt{configs/preprocessing\_finalist.json}. Tests run with \texttt{pytest tests/} (72 tests). The EDA is generated with \texttt{python -m scripts.run\_eda}; the preprocessing study with \texttt{bash scripts/phase2\_pending.sh}; the main benchmark with \texttt{python -m scripts.run\_experiments}; the analyses in Section~IV-G with \texttt{scripts/analyze\_full15.py}, \texttt{scripts/analyze\_defect\_size.py}, \texttt{scripts/run\_cv.py}, \texttt{scripts/run\_feature\_analysis.py}, \texttt{scripts/run\_isolated\_distortion.py} and \texttt{scripts/run\_feature\_ablation.py}; detector comparisons with \texttt{python -m scripts.run\_phase3}. All result files are stored under \texttt{results/}, and every run records the configuration hash and git commit. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad} (private during development; access on request).
-
-\section{Per-category benchmark}
-\begin{table*}[t]
-\centering
-\caption{Per-category image AUROC (classical / deep 1536D / PCA 128 / PCA 64). Macro values are in Table~\ref{tab:full15}.}
-\label{tab:percat}
-\scriptsize
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Category & Classical & Deep & PCA 128 & PCA 64 \\
-\midrule
-carpet & 0.821 & 0.999 & 0.992 & 0.977 \\
-grid & 0.801 & 0.913 & 0.896 & 0.873 \\
-leather & 0.967 & 1.000 & 1.000 & 1.000 \\
-tile & 0.961 & 0.997 & 0.995 & 0.979 \\
-wood & 0.979 & 0.988 & 0.976 & 0.952 \\
-bottle & 0.998 & 1.000 & 1.000 & 1.000 \\
-cable & 0.821 & 0.977 & 0.974 & 0.989 \\
-capsule & 0.732 & 0.946 & 0.943 & 0.942 \\
-hazelnut & 0.972 & 1.000 & 1.000 & 0.999 \\
-metal\_nut & 0.785 & 0.991 & 0.981 & 0.982 \\
-pill & 0.800 & 0.936 & 0.927 & 0.901 \\
-screw & 0.704 & 0.899 & 0.839 & 0.803 \\
-toothbrush & 0.808 & 0.900 & 0.883 & 0.867 \\
-transistor & 0.791 & 0.988 & 0.996 & 0.998 \\
-zipper & 0.955 & 0.967 & 0.980 & 0.980 \\
-\bottomrule
-\end{tabular}
-\end{table*}
+The repository provides \texttt{requirements.txt}, \texttt{requirements-lock.txt}, \texttt{requirements-dev.txt}, \texttt{setup\_env.sh}, \texttt{configs/default.json} and \texttt{configs/preprocessing\_finalist.json}. Tests run with \texttt{pytest tests/} (72 tests). The EDA is generated with \texttt{python -m scripts.run\_eda}; the preprocessing study with \texttt{bash scripts/phase2\_pending.sh}; the main benchmark with \texttt{python -m scripts.run\_experiments}; the analyses in Section~IV-G with \texttt{scripts/analyze\_full15.py}, \texttt{scripts/analyze\_defect\_size.py}, \texttt{scripts/run\_cv.py}, \texttt{scripts/run\_feature\_analysis.py}, \texttt{scripts/run\_isolated\_distortion.py} \texttt{scripts/run\_feature\_ablation.py} and \texttt{scripts/make\_qualitative\_figure.py}; detector comparisons with \texttt{python -m scripts.run\_phase3}. All result files are stored under \texttt{results/}, and every run records the configuration hash and git commit. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad} (private during development; access on request).
 
 \begin{thebibliography}{17}
 \bibitem{bergmann2019mvtec} P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger, ``MVTec AD -- A comprehensive real-world dataset for unsupervised anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2019, pp. 9584--9592. doi:10.1109/CVPR.2019.00982.

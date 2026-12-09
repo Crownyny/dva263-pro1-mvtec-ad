@@ -48,17 +48,24 @@ def _resolve_refs(doc, tex_path: Path) -> int:
     if not tex_path.exists():
         return 0
     tex = tex_path.read_text()
-    order = re.findall(
-        r"\\begin\{(table\*?|figure\*?)\}.*?\\label\{((?:tab|fig):[^}]+)\}",
-        tex,
-        flags=re.S,
-    )
+    # Labels inherit their kind from the closest preceding float or captionof.
+    events = [
+        (m.start(), "table" if "table" in m.group(0) else "figure")
+        for m in re.finditer(r"\\begin\{(table\*?|figure\*?)\}|\\captionof\{table\}", tex)
+    ]
     counters = {"table": 0, "figure": 0}
     mapping = {}
-    for env, label in order:
-        kind = "table" if env.startswith("table") else "figure"
+    for m in re.finditer(r"\\label\{((?:tab|fig):[^}]+)\}", tex):
+        kind = None
+        for pos, event_kind in events:
+            if pos < m.start():
+                kind = event_kind
+            else:
+                break
+        if kind is None:
+            continue
         counters[kind] += 1
-        mapping[label] = str(counters[kind])
+        mapping[m.group(1)] = str(counters[kind])
 
     pattern = re.compile(r"\[((?:tab|fig):[^\]]+)\]")
     replaced = 0

@@ -118,6 +118,15 @@ Layer2 and layer3 carry different information (layer2 better for maps, layer3
 for image scores); multi-scale costs 2x memory for <=0.005 AUPRO; dropping
 pooling improves maps but costs image AUROC.
 
+### 1.7 Qualitative localisation figure
+
+`python -m scripts.make_qualitative_figure` builds the finalist pipeline for four
+categories (deep features on carpet and bottle, classical on screw and
+metal_nut), takes the first anomalous test image, and renders input + ground
+truth versus the predicted score map (`results/eda/figures/fig_qualitative.png`,
+`results/qualitative/panels/` cache). It replaces the earlier 15-category example
+grid, which overflowed the page and was clipped in the PDF.
+
 ## 2. Considerations and decisions
 
 - **Caching in the CV script.** Features are extracted once per
@@ -142,6 +151,7 @@ pooling improves maps but costs image AUROC.
 - **One seed for the 15-category benchmark.** Chosen for runtime; the
   three-seed held-out study and the 40-fold CV bound the variability, and the
   report states the scope explicitly.
+- **Figure and float layout.** Appendices start on a fresh page, the Appendix A table is a non-floating `minipage` + `captionof` block so the caption can never be orphaned from its rows, and the per-category table is a single-column float placed next to its section instead of a page-filling `table*` at the end. The qualitative figure is a single-column figure sized to the IEEE column width.
 - **Word budget.** The report is capped at 4,450 words; prose that duplicated
   numbers already in tables was compressed, and every remaining claim is backed
   by a result file.

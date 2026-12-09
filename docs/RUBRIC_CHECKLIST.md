@@ -44,6 +44,7 @@
 - [x] Full 15-category benchmark: classical 0.860, deep 0.967, PCA-128 0.959, PCA-64 0.950 image AUROC; per-category table in Appendix C (`results/full15/summary_full15.json`).
 - [x] k-fold cross-validation: 40 folds (4 categories x 2 seeds x 5 folds), macro AUROC 0.894, fold SD <=0.020 (`results/evaluation/cv/2440b62f0073/`).
 - [x] Isolated-distortion train/test: 8 conditions; restores robustness but can destroy clean detection (0.378, 0.418) (`results/evaluation/isolated/`).
+- [x] Qualitative localisation figure (Fig. 4): input + ground-truth contour vs predicted score map for four categories, deep vs classical (`scripts/make_qualitative_figure.py`).
 - [x] Per-defect-type and defect-size error analysis: scratch/colour hardest for classical, small defects hardest for both; AUROC 0.942 vs 0.983 by size for deep (`results/full15/size_analysis.json`).
 - Evidence: `docs/phases/PHASE_2_preprocessing.md` §3l–§3n; `results/preprocessing/p2_heldout`, `p2_deep_dev`, `p3_corrupted_geometric`.
 
