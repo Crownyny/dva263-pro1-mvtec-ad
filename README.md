@@ -112,9 +112,9 @@ These are documented extensions (see `docs/ARCHITECTURE.md`), not the main bench
 
 The IEEE conference report is in `report/`:
 
-- `report/DVA263_PRO1_Group_XX.tex` — IEEEtran source (authoritative).
-- `report/DVA263_PRO1_Group_XX.pdf` — compiled with `tectonic`.
-- `report/DVA263_PRO1_Group_XX.docx` — generated with pandoc.
+- `report/DVA263_PRO1_Group_3.tex` — IEEEtran source (authoritative).
+- `report/DVA263_PRO1_Group_3.pdf` — compiled with `tectonic`.
+- `report/DVA263_PRO1_Group_3.docx` — generated with pandoc.
 
 Rebuild all three:
 
@@ -123,7 +123,7 @@ pip install -r requirements-dev.txt   # pypandoc, python-docx
 python report/build_report.py
 ```
 
-The PDF engine is `tectonic` (self-contained LaTeX); install it separately if absent. Replace `Group_XX` with the real group id before submission.
+The PDF engine is `tectonic` (self-contained LaTeX); install it separately if absent. 
 
 ## Tests
 

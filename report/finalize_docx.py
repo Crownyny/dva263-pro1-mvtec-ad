@@ -14,7 +14,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 ROOT = Path(__file__).resolve().parent
-DOCX = ROOT / "DVA263_PRO1_Group_XX.docx"
+DOCX = ROOT / "DVA263_PRO1_Group_3.docx"
 
 REFERENCES = [
     "P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger, “MVTec AD — A comprehensive real-world dataset for unsupervised anomaly detection,” in Proc. IEEE/CVF CVPR, 2019, pp. 9584–9592. doi:10.1109/CVPR.2019.00982.",
@@ -55,8 +55,8 @@ def main() -> int:
 
     # Insert author/institute under the title if not already present.
     if paragraphs and "Robust and Efficient" in paragraphs[0].text:
-        if not (len(paragraphs) > 1 and "Group XX" in paragraphs[1].text):
-            author = _insert_after(paragraphs[0], "Group XX", bold=False)
+        if not (len(paragraphs) > 1 and "Group 3" in paragraphs[1].text):
+            author = _insert_after(paragraphs[0], "Group 3", bold=False)
             _insert_after(author, "DVA263 Applied Machine Learning, Mälardalen University", italic=True)
 
     # Remove the pandoc bibliography paragraph(s): they start with the entry count

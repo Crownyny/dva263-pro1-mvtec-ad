@@ -1,8 +1,8 @@
 """Build the IEEE report from the authoritative LaTeX source.
 
 Pipeline:
-    DVA263_PRO1_Group_XX.tex --(tectonic)--> .pdf
-    DVA263_PRO1_Group_XX.tex --(pandoc)----> .docx --(finalize_docx.py)--> .docx
+    DVA263_PRO1_Group_3.tex --(tectonic)--> .pdf
+    DVA263_PRO1_Group_3.tex --(pandoc)----> .docx --(finalize_docx.py)--> .docx
 
 Run: python report/build_report.py
 """
@@ -17,9 +17,9 @@ from pathlib import Path
 import pypandoc
 
 ROOT = Path(__file__).resolve().parent
-TEX = ROOT / "DVA263_PRO1_Group_XX.tex"
-PDF = ROOT / "DVA263_PRO1_Group_XX.pdf"
-DOCX = ROOT / "DVA263_PRO1_Group_XX.docx"
+TEX = ROOT / "DVA263_PRO1_Group_3.tex"
+PDF = ROOT / "DVA263_PRO1_Group_3.pdf"
+DOCX = ROOT / "DVA263_PRO1_Group_3.docx"
 
 
 def main() -> int:
