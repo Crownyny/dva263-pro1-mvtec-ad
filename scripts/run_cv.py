@@ -97,6 +97,23 @@ def main() -> None:
     rows: List[Dict[str, Any]] = []
     aggregate: Dict[str, Dict[str, List[float]]] = defaultdict(lambda: defaultdict(list))
 
+    # Resume support: reload folds already written by a previous (possibly interrupted) run.
+    previous = out_dir / "cv_summary.json"
+    done = set()
+    if previous.exists():
+        try:
+            prev = json.loads(previous.read_text())
+            for row in prev.get("folds", []):
+                key = (row["category"], row["seed"], row["fold"])
+                done.add(key)
+                rows.append(row)
+                for metric, value in row["result"].items():
+                    if isinstance(value, (int, float)) and np.isfinite(value):
+                        aggregate[row["category"]][metric].append(float(value))
+            print(f"[cv] resuming: {len(done)} folds already complete", flush=True)
+        except json.JSONDecodeError:
+            pass
+
     for seed in args.seeds:
         for cat in args.categories:
             set_seed(seed)
@@ -119,6 +136,8 @@ def main() -> None:
             folds = kfold_indices(len(full_train), n_splits=args.folds, seed=seed)
             all_idx = np.arange(len(full_train))
             for fold_id, val_idx in enumerate(folds):
+                if (cat, seed, fold_id) in done:
+                    continue
                 train_idx = np.setdiff1d(all_idx, val_idx)
                 train_ds = MVTecDataset(root, cat, split="train", augment=True, indices=train_idx, **ds_common)
                 val_ds = MVTecDataset(root, cat, split="train", augment=False, indices=val_idx, **ds_common)
@@ -146,7 +165,14 @@ def main() -> None:
                 for metric, value in entry.items():
                     if isinstance(value, (int, float)) and np.isfinite(value):
                         aggregate[cat][metric].append(float(value))
-                print(f"  {cat} seed={seed} fold={fold_id}: AUROC={entry['auroc']:.4f} F1op={entry['f1_operational']['f1']:.4f}")
+                print(f"  {cat} seed={seed} fold={fold_id}: AUROC={entry['auroc']:.4f} F1op={entry['f1_operational']['f1']:.4f}", flush=True)
+                # Checkpoint after every fold so a restart never loses completed work.
+                save_json(
+                    {"config_hash": config_hash, "study": study, "folds": rows,
+                     "summary": {c: {m: {"mean": float(np.mean(v)), "std": float(np.std(v)), "n": len(v)}
+                                     for m, v in ms.items()} for c, ms in aggregate.items()}},
+                    str(out_dir / "cv_summary.json"),
+                )
 
     summary = {}
     for cat, metrics in aggregate.items():

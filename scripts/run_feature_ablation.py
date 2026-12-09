@@ -66,6 +66,7 @@ def main() -> None:
     p.add_argument("--no-pixel", action="store_true")
     p.add_argument("--n-jobs", type=int, default=8)
     p.add_argument("--output-dir", default="./results/feature_ablation")
+    p.add_argument("--resume", action="store_true", default=True)
     args = p.parse_args()
 
     config = load_config(args.config)
@@ -77,7 +78,17 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     summary: Dict[str, Dict[str, Any]] = {}
+    existing = out_dir / "feature_ablation.json"
+    if existing.exists() and args.resume:
+        try:
+            summary = json.loads(existing.read_text()).get("results", {})
+            print(f"[ablation] resuming from {existing}: {sorted(summary)}", flush=True)
+        except json.JSONDecodeError:
+            summary = {}
     for variant, spec in VARIANTS.items():
+        if variant in summary:
+            print(f"[ablation] skip {variant} (already done)", flush=True)
+            continue
         rows = {}
         for cat in args.categories:
             train_ds = _ds(config, cat, "train", args.seed)
@@ -110,9 +121,9 @@ def main() -> None:
             rows[cat] = entry
             print(f"[ablation] {variant} {cat}: AUROC={entry['auroc']:.4f} dim={entry['dim']} mem={entry['memory_mb']:.1f}MB")
         summary[variant] = rows
+        save_json({"variants": {k: {"layers": list(v["layers"]), "scales": list(v["scales"]), "pooling": v["pooling"]} for k, v in VARIANTS.items()},
+                   "results": summary}, str(out_dir / "feature_ablation.json"))
 
-    save_json({"variants": {k: {"layers": list(v["layers"]), "scales": list(v["scales"]), "pooling": v["pooling"]} for k, v in VARIANTS.items()},
-               "results": summary}, str(out_dir / "feature_ablation.json"))
     print(f"[ablation] wrote {out_dir / 'feature_ablation.json'}")
 
 

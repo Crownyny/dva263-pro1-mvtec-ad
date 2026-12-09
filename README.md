@@ -80,6 +80,28 @@ python -m scripts.run_eda
 
 # Phase 2 — preprocessing study: pending held-out / deep / corrupted runs + analysis
 bash scripts/phase2_pending.sh
+
+# Evaluation analyses used in the report
+# (a) 15-category benchmark, one category at a time (resumable), then aggregate
+for c in carpet grid leather tile wood bottle cable capsule hazelnut metal_nut pill screw toothbrush transistor zipper; do
+  python -m scripts.run_experiments --categories "$c" --output-dir "results/full15/$c"
+done
+python -m scripts.analyze_full15       # -> results/full15/summary_full15.{json,csv}
+python -m scripts.analyze_defect_size  # -> results/full15/size_analysis.json (AUROC by defect-size tercile)
+
+# (b) R1 cross-validation over the normal training split (threshold from the held-out fold)
+python -m scripts.run_cv --categories carpet leather bottle metal_nut --seeds 42 43 --folds 5
+
+# (c) R4/R5 feature analysis (clustering + random-forest importance / top-k retraining)
+python -m scripts.run_feature_analysis --tasks selection clustering \
+    --categories carpet leather bottle metal_nut --max-train 120
+
+# (d) R3 isolated-distortion training (one corruption at a time)
+python -m scripts.run_isolated_distortion --categories carpet bottle \
+    --corruptions gaussian_blur gaussian_noise perspective rotation --severity 0.6
+
+# (e) Deep-feature ablation (layers, multi-scale, neighbourhood pooling); resumable
+python -m scripts.run_feature_ablation --categories carpet bottle
 ```
 
 ## Reproduce headline numbers
