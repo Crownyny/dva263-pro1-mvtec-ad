@@ -111,7 +111,7 @@
 
 ## Phase 9 — Report ✅
 
-- **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,418 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
+- **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,410 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
 - **Content:** Abstract, Introduction (RQ1–RQ4, H1–H4, contributions), Background & related work, Methodology (data/protocol, preprocessing, features, detector, evaluation), Results (EDA, preprocessing selection, full benchmark, compression, deep confirmation, robustness, feature & error analysis), Discussion (incl. limitations, ethics), Conclusion, References, Appendices (tried-and-discarded, reproducibility, per-category table).
 - **Scope notes are explicit in the text:** one seed for the 15-category benchmark; robustness on four development categories at one seed is descriptive; the percentile choice is disclosed as development-selected.
 - **Layout:** appendices start on a fresh page, Appendix A table is non-floating (kept with its heading), and the per-category table is a single-column float next to its section.
