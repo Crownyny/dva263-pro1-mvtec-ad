@@ -111,7 +111,7 @@
 
 ## Phase 9 — Report ✅
 
-- **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,446 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
+- **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,448 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
 - **Content:** Abstract, Introduction (RQ1–RQ4, H1–H4, contributions), Background & related work, Methodology (data/protocol, preprocessing, features, detector, evaluation), Results (EDA, preprocessing selection, full benchmark, compression, deep confirmation, robustness, feature & error analysis), Discussion (incl. limitations, ethics), Conclusion, References, Appendices (tried-and-discarded, reproducibility, per-category table).
 - **Problem-to-solution thread:** the Introduction states the proposed solution and how success is defined, §V assesses O1–O7 (O3 partly met, O4 not met), and the Conclusion is structured as problem → solution → evidence → verdict.
 - **Scope notes are explicit in the text:** one seed for the 15-category benchmark; robustness on four development categories at one seed is descriptive; the percentile choice is disclosed as development-selected.
