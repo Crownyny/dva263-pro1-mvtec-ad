@@ -1,0 +1,135 @@
+{
+  "variants": {
+    "baseline_l2_l3": {
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "scales": [
+        1.0
+      ],
+      "pooling": true
+    },
+    "layer2_only": {
+      "layers": [
+        "layer2"
+      ],
+      "scales": [
+        1.0
+      ],
+      "pooling": true
+    },
+    "layer3_only": {
+      "layers": [
+        "layer3"
+      ],
+      "scales": [
+        1.0
+      ],
+      "pooling": true
+    },
+    "multiscale_1.0_1.5": {
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "scales": [
+        1.0,
+        1.5
+      ],
+      "pooling": true
+    },
+    "no_pooling": {
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "scales": [
+        1.0
+      ],
+      "pooling": false
+    }
+  },
+  "results": {
+    "baseline_l2_l3": {
+      "carpet": {
+        "auroc": 0.9987961476725522,
+        "memory_mb": 1286.25,
+        "dim": 1536,
+        "pixel_auroc": 0.9889690385194883,
+        "aupro": 0.9471561860712882
+      },
+      "bottle": {
+        "auroc": 1.0,
+        "memory_mb": 960.09375,
+        "dim": 1536,
+        "pixel_auroc": 0.9851567227768279,
+        "aupro": 0.9461923142229636
+      }
+    },
+    "layer2_only": {
+      "carpet": {
+        "auroc": 0.9903691813804173,
+        "memory_mb": 428.75,
+        "dim": 512,
+        "pixel_auroc": 0.9895324070604804,
+        "aupro": 0.954251383235973
+      },
+      "bottle": {
+        "auroc": 1.0,
+        "memory_mb": 320.03125,
+        "dim": 512,
+        "pixel_auroc": 0.988656189267844,
+        "aupro": 0.9619107433208179
+      }
+    },
+    "layer3_only": {
+      "carpet": {
+        "auroc": 0.9967897271268058,
+        "memory_mb": 214.375,
+        "dim": 1024,
+        "pixel_auroc": 0.9847279107482779,
+        "aupro": 0.9181436290353328
+      },
+      "bottle": {
+        "auroc": 1.0,
+        "memory_mb": 160.015625,
+        "dim": 1024,
+        "pixel_auroc": 0.9778821566725122,
+        "aupro": 0.9046583695129231
+      }
+    },
+    "multiscale_1.0_1.5": {
+      "carpet": {
+        "auroc": 0.9995987158908507,
+        "memory_mb": 2572.5,
+        "dim": 3072,
+        "pixel_auroc": 0.9900010407978383,
+        "aupro": 0.9529994331695412
+      },
+      "bottle": {
+        "auroc": 1.0,
+        "memory_mb": 1920.1875,
+        "dim": 3072,
+        "pixel_auroc": 0.9864069826692873,
+        "aupro": 0.9510041647646088
+      }
+    },
+    "no_pooling": {
+      "carpet": {
+        "auroc": 0.9947833065810594,
+        "memory_mb": 1286.25,
+        "dim": 1536,
+        "pixel_auroc": 0.9894492211514399,
+        "aupro": 0.9583048772907403
+      },
+      "bottle": {
+        "auroc": 0.9976190476190476,
+        "memory_mb": 960.09375,
+        "dim": 1536,
+        "pixel_auroc": 0.9844784408460638,
+        "aupro": 0.9578142040035686
+      }
+    }
+  }
+}

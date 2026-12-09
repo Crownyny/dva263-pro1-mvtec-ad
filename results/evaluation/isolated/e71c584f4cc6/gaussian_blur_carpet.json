@@ -1,0 +1,42 @@
+{
+  "study": {
+    "feature": "classic",
+    "reducer": "standardize",
+    "detector": "knn",
+    "severity": 0.6,
+    "corruptions": [
+      "gaussian_blur",
+      "gaussian_noise"
+    ]
+  },
+  "result": {
+    "corruption": "gaussian_blur",
+    "category": "carpet",
+    "corrupted_test": {
+      "auroc": 0.8426966292134831,
+      "f1_operational": {
+        "f1": 0.8227848101265822,
+        "precision": 0.9420289855072463,
+        "recall": 0.7303370786516854,
+        "threshold": 13.268707275390625
+      },
+      "balanced_accuracy": 0.7937399678972712,
+      "fpr_test_normals": 0.14285714285714285,
+      "pixel_auroc": 0.8967668566845357,
+      "aupro": 0.7396458316494766
+    },
+    "clean_test": {
+      "auroc": 0.37841091492776885,
+      "f1_operational": {
+        "f1": 0.8640776699029126,
+        "precision": 0.7606837606837606,
+        "recall": 1.0,
+        "threshold": 13.268707275390625
+      },
+      "balanced_accuracy": 0.5,
+      "fpr_test_normals": 1.0,
+      "pixel_auroc": 0.16388165615480207,
+      "aupro": 0.03351445330789357
+    }
+  }
+}

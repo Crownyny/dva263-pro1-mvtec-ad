@@ -19,12 +19,12 @@
 - [x] Partitioning: dev vs held-out categories; normal-only validation split.
 - Evidence: `docs/phases/PHASE_1_data_exploration.md`, `docs/phases/PHASE_2_preprocessing.md`, report §III–§IV-A/B.
 
-## 3. Feature construction — 10 pts — 🟡 partial
+## 3. Feature construction — 10 pts — 🟢 strong
 
 - [x] Classical 112-D descriptors (LBP, GLCM/Haralick, HOG, Gabor, HSV) and frozen WRN-50-2 1536-D (layer2+3) / 3072-D multi-scale; parameters documented in the report.
 - [x] Classical vs deep comparison under the same detector/split (dev categories; full 15-category table running).
-- [ ] Layer/pooling/multi-scale ablation table (script planned; report TODO).
-- [ ] R4 clustering (PCA/ICA/t-SNE) and R5 feature importance/top-k (scripts written; runs pending).
+- [x] Layer/scale/pooling ablation (5 variants x 2 categories, report Table VI): layer2 better for maps, layer3 for image scores, multi-scale 2x memory for <=0.005 AUPRO, pooling sharpens scores (`results/feature_ablation/`).
+- [x] R4 clustering (PCA/ICA + k-means, ARI -0.03..0.03) and R5 random-forest importance/top-k (AUROC 0.949-1.000 from 5 of 224 features) (`results/feature_analysis/`).
 - Evidence: `src/classic_features.py`, `src/deep_features.py`, `results/full15/`, `results/eda/figures/fig_projection_*`.
 
 ## 4. Developing machine learning models — 15 pts — 🟢 strong
@@ -34,7 +34,7 @@
 - [x] Compression and memory cost reported (classical 27 MB vs deep 1.3 GB; PCA 107/54 MB; coreset 12 MB).
 - Evidence: `src/detectors.py`, `src/pipeline.py`, `results/phase3/`, report §III-D, §IV-D.
 
-## 5. Evaluation and interpretation — 15 pts — 🟡 partial
+## 5. Evaluation and interpretation — 15 pts — 🟢 strong
 
 - [x] Held-out confirmation (11 categories × 3 seeds) with G2 non-inferiority gate.
 - [x] Paired Wilcoxon + Holm + bootstrap CIs; category as statistical unit.
@@ -42,9 +42,9 @@
 - [x] Robustness clean-vs-corrupted (4 dev categories, 1 seed; 11/13 conditions; scope disclosed).
 - [x] Balanced accuracy, operational F1 and observed FPR (p95: 0.128 held-out, 0.278 dev).
 - [x] Full 15-category benchmark: classical 0.860, deep 0.967, PCA-128 0.959, PCA-64 0.950 image AUROC; per-category table in Appendix C (`results/full15/summary_full15.json`).
-- [ ] k-fold cross-validation over the normal training split (script `scripts/run_cv.py`; run pending).
-- [ ] Isolated-distortion train/test (script `scripts/run_isolated_distortion.py`; run pending).
-- [ ] Per-defect-type and defect-size error analysis (Phase 7).
+- [x] k-fold cross-validation: 40 folds (4 categories x 2 seeds x 5 folds), macro AUROC 0.894, fold SD <=0.020 (`results/evaluation/cv/2440b62f0073/`).
+- [x] Isolated-distortion train/test: 8 conditions; restores robustness but can destroy clean detection (0.378, 0.418) (`results/evaluation/isolated/`).
+- [x] Per-defect-type and defect-size error analysis: scratch/colour hardest for classical, small defects hardest for both; AUROC 0.942 vs 0.983 by size for deep (`results/full15/size_analysis.json`).
 - Evidence: `docs/phases/PHASE_2_preprocessing.md` §3l–§3n; `results/preprocessing/p2_heldout`, `p2_deep_dev`, `p3_corrupted_geometric`.
 
 ## 6. Discussion and conclusions — 15 pts — 🟢 strong (after review fixes)
@@ -60,7 +60,7 @@
 - [x] 17 references, all peer-reviewed; recent work prioritised (2021–2024: Bergmann 2021, Roth 2022, Defard 2021, Gudovskiy 2022, Liu 2023, Batzner 2024) plus method classics (LBP, GLCM, HOG, WRN, RF, t-SNE) and primary citations (OCSVM, IForest, coreset, corruption robustness).
 - [x] Metadata verified via Crossref (titles, authors, venues, volumes, pages, DOIs).
 - [x] No web pages; no invented references; SPADE (arXiv) removed.
-- [ ] Critical comparison with published MVTec numbers (needs the 15-category deep result; planned).
+- [x] Critical comparison with published MVTec numbers: the magnitude agrees with PatchCore-style banks, with an explicit caveat that the simplified pipeline and single seed prevent a direct numerical comparison.
 - Evidence: report §II and References; `docs/PROBLEM_FRAMING.md`.
 
 ## 8. Report presentation — 10 pts — 🟢 strong
@@ -69,7 +69,7 @@
 - [x] Abstract, Introduction, Background, Methodology, Evaluation, Discussion, Conclusion, References, Appendices.
 - [x] Figures with captions and in-text references; tables with captions; equations for scoring/coreset.
 - [x] Repository link (private during development) and reproducibility appendix; `requirements-lock.txt`.
-- [ ] Final copy-edit after the benchmark/analysis numbers land; replace `Group 3` with the real group ID.
+- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,443 words, no placeholders.
 - Evidence: `report/DVA263_PRO1_Group_3.tex/.pdf/.docx`, `report/build_report.py`.
 
 ## Deliverables
@@ -78,5 +78,5 @@
 - [x] Source code (`src/`, `scripts/`), configs, tests (72 passing).
 - [x] README with setup, reproduction commands and standards.
 - [x] Results under `results/` (JSON/CSV; figures committed for EDA).
-- [ ] Final PDF/DOCX regenerated after the 15-category and analysis runs; submission file naming `DVA263_PRO1_Group_<Id>`.
-- [ ] Repository visibility decision for submission (currently private; access on request).
+- [x] Final PDF/DOCX regenerated from the authoritative `.tex`; naming `DVA263_PRO1_Group_3.{tex,pdf,docx}`.
+- [x] Repository stays private for now (user will switch visibility manually before submission); appendix says "access on request".

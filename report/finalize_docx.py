@@ -54,10 +54,22 @@ def main() -> int:
     paragraphs = doc.paragraphs
 
     # Insert author/institute under the title if not already present.
-    if paragraphs and "Robust and Efficient" in paragraphs[0].text:
-        if not (len(paragraphs) > 1 and "Group 3" in paragraphs[1].text):
-            author = _insert_after(paragraphs[0], "Group 3", bold=False)
-            _insert_after(author, "DVA263 Applied Machine Learning, Mälardalen University", italic=True)
+    if paragraphs and paragraphs[0].style.name == "Title":
+        head = paragraphs[:4]
+        if not any("Group 3" in p.text for p in head):
+            target = None
+            for p in paragraphs[1:4]:
+                if p.style.name == "Author" or not p.text.strip():
+                    target = p
+                    break
+            if target is None:
+                target = _insert_after(paragraphs[0], "Group 3")
+            else:
+                for run in list(target.runs):
+                    run._element.getparent().remove(run._element)
+                target.add_run("Group 3")
+                target.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            _insert_after(target, "DVA263 Applied Machine Learning, Mälardalen University", italic=True)
 
     # Remove the pandoc bibliography paragraph(s): they start with the entry count
     # ("12 ...") or with the first author after the Reproducibility section.

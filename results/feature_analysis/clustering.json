@@ -1,0 +1,43 @@
+{
+  "task": "clustering",
+  "categories": [
+    "carpet",
+    "leather",
+    "bottle",
+    "metal_nut"
+  ],
+  "results": {
+    "carpet": {
+      "n_patches": 2500,
+      "defective_share": 0.0128,
+      "pca_ari": 0.0006326596687359361,
+      "pca_silhouette": 0.3445259630680084,
+      "ica_ari": 0.029126542334685635,
+      "ica_silhouette": 0.3929242789745331
+    },
+    "leather": {
+      "n_patches": 2500,
+      "defective_share": 0.0044,
+      "pca_ari": 0.00189302123130569,
+      "pca_silhouette": 0.4413297474384308,
+      "ica_ari": 0.0021321876367975806,
+      "ica_silhouette": 0.3417501449584961
+    },
+    "bottle": {
+      "n_patches": 2500,
+      "defective_share": 0.0248,
+      "pca_ari": -0.03230924152703357,
+      "pca_silhouette": 0.5197628140449524,
+      "ica_ari": 0.0021747926546775566,
+      "ica_silhouette": 0.41752928495407104
+    },
+    "metal_nut": {
+      "n_patches": 2500,
+      "defective_share": 0.0616,
+      "pca_ari": -0.029416355982569156,
+      "pca_silhouette": 0.5991516709327698,
+      "ica_ari": -0.0321263354081755,
+      "ica_silhouette": 0.43648838996887207
+    }
+  }
+}

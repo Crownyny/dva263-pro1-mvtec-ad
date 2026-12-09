@@ -1,0 +1,44 @@
+{
+  "study": {
+    "feature": "classic",
+    "reducer": "standardize",
+    "detector": "knn",
+    "severity": 0.6,
+    "corruptions": [
+      "gaussian_blur",
+      "gaussian_noise",
+      "perspective",
+      "rotation"
+    ]
+  },
+  "result": {
+    "corruption": "gaussian_noise",
+    "category": "bottle",
+    "corrupted_test": {
+      "auroc": 0.9436507936507935,
+      "f1_operational": {
+        "f1": 0.9193548387096775,
+        "precision": 0.9344262295081968,
+        "recall": 0.9047619047619048,
+        "threshold": 5.795727491378784
+      },
+      "balanced_accuracy": 0.8523809523809525,
+      "fpr_test_normals": 0.2,
+      "pixel_auroc": 0.7073282220878263,
+      "aupro": 0.5542462822261184
+    },
+    "clean_test": {
+      "auroc": 0.4178571428571428,
+      "f1_operational": {
+        "f1": 0.8630136986301369,
+        "precision": 0.7590361445783133,
+        "recall": 1.0,
+        "threshold": 5.795727491378784
+      },
+      "balanced_accuracy": 0.5,
+      "fpr_test_normals": 1.0,
+      "pixel_auroc": 0.32411534022549915,
+      "aupro": 0.0001102904391095811
+    }
+  }
+}
