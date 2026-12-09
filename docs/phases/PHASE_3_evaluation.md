@@ -127,6 +127,14 @@ truth versus the predicted score map (`results/eda/figures/fig_qualitative.png`,
 `results/qualitative/panels/` cache). It replaces the earlier 15-category example
 grid, which overflowed the page and was clipped in the PDF.
 
+### 1.8 Problem-to-solution framing in the report
+
+The report now closes the loop on the framing document: the Introduction states the
+solution and its success criteria, the Discussion assesses the pre-registered
+objectives O1–O7 explicitly (O1, O2, O5, O6, O7 met; O3 partly met, three
+categories instead of ten; O4 not met, macro AUROC 0.73–0.87 under moderate
+corruptions), and the Conclusion follows problem → solution → evidence → verdict.
+
 ## 2. Considerations and decisions
 
 - **Caching in the CV script.** Features are extracted once per
