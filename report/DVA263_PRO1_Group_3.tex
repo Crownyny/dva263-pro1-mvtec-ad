@@ -201,19 +201,19 @@ RQ & Answer (evidence) \\
 RQ1 & Deep wins all fifteen categories (0.967 vs 0.860 AUROC; AUPRO 0.915 vs 0.764), textures included; H1's first clause fails. \\
 RQ2 & Deep wins 11/13 conditions (finalists) and 13/13 (baselines, $p\le0.007$); the profile, not the family, governs rotation; 12.8\% of normals are flagged at a nominal 5\%. \\
 RQ3 & PCA-128/64 keep 0.959/0.950 AUROC at 93/46 MB versus 1111 MB; the coreset uses 12 MB at a 0.003 AUROC cost. \\
-RQ4 & Rank fusion never beats the deep bank in the same run: 0.928/1.000/0.754 against 0.999/1.000/0.986 (\emph{carpet}/\emph{bottle}/\emph{metal\_nut}). \\
+RQ4 & Rank fusion never beats the deep bank in the same run: $-0.07$ on \emph{carpet}, a tie on \emph{bottle}, $-0.23$ on \emph{metal\_nut}. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Compression and cost}
-A coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{carpet} (0.0032 AUROC drop) and from 960 to 12 MB on \emph{bottle} (0.0016); PCA is the coarser lever. Latency does not follow memory: on an AMD Ryzen 7 7735HS (16 threads) with an NVIDIA GeForce RTX 4050 Laptop GPU (6 GB), one \emph{carpet} image takes 874 ms with the classical branch despite its 27 MB \emph{carpet} bank, because handcrafted descriptors are expensive per window; deep needs 138 ms with a 1286 MB bank, and the coreset is cheapest and fastest (23 ms, 12 MB), and PCA compresses by dimension rather than by bank size (46 ms, 107 MB at 128-D; 44 ms, 54 MB at 64-D). On CPU-only edge hardware the ranking would change, since only the deep branch uses the GPU.
+A coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{carpet} (0.0032 AUROC drop) and from 960 to 12 MB on \emph{bottle} (0.0016); PCA is the coarser lever. Latency does not follow memory (all figures are a \emph{carpet} image and its bank): on an AMD Ryzen 7 7735HS (16 threads) with an NVIDIA GeForce RTX 4050 Laptop GPU (6 GB), the classical branch takes 874 ms despite a 27 MB bank, because handcrafted descriptors are expensive per window; deep needs 138 ms with a 1286 MB bank, and the coreset is cheapest and fastest (23 ms, 12 MB); PCA compresses by dimension rather than by bank size (46 ms, 107 MB at 128-D; 44 ms, 54 MB at 64-D). On CPU-only edge hardware the ranking would change, since only the deep branch uses the GPU.
 
 \subsection{Deep confirmation}
 On four development categories the deep finalist reaches 0.998/0.949 AUROC/AUPRO against 0.992/0.935: directionally consistent but not significant, since at saturation with four categories the smallest attainable $p$-value is 0.125.
 
 \subsection{Robustness}
-Across four development categories, three seeds and thirteen conditions (Table~\ref{tab:robust}), deep features beat classical in 13/13 conditions for the baselines and 11/13 for the finalists (Holm-corrected $p\le0.007$). Within the deep branch the finalist is not the robust choice: the industrial baseline is better under heavy blur ($-0.09$), perspective ($-0.28$) and rotation ($-0.29$), all Holm $p\le0.01$, while the finalist gains 0.005 on clean data. The classical branch mirrors this: its finalist wins on rotation ($+0.12$) and loses on heavy blur ($-0.18$). Rotation is the only condition where the classical finalist beats the deep one (0.839 vs 0.680), yet the deep industrial baseline reaches 0.966: the profile, not the representation, governs in-plane shift. Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition.
+Across four development categories, three seeds and thirteen conditions (Table~\ref{tab:robust}), deep features beat classical in 13/13 conditions for the baselines and 11/13 for the finalists (Holm-corrected $p\le0.007$, paired over category$\times$seed). Within the deep branch the finalist is not the robust choice: the industrial baseline is better under heavy blur ($-0.09$), perspective ($-0.28$) and rotation ($-0.29$), all Holm $p\le0.01$, while the finalist gains 0.005 on clean data. The classical branch mirrors this: its finalist wins on rotation ($+0.12$) and loses on heavy blur ($-0.18$). Rotation is the only condition where the classical finalist beats the deep one (0.839 vs 0.680), yet the deep industrial baseline reaches 0.966: the profile, not the representation, governs in-plane shift. Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition.
 
 \begin{table}[t]
 \centering

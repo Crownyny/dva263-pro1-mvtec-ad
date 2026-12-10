@@ -70,7 +70,7 @@
 - [x] Abstract, Introduction, Background, Methodology, Evaluation, Discussion, Conclusion, References, Appendices.
 - [x] Figures with captions and in-text references; tables with captions; equations for scoring/coreset.
 - [x] Repository link (private during development) and reproducibility appendix; `requirements-lock.txt`.
-- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,422 words (`pdftotext -layout`), no placeholders.
+- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,435 words (`pdftotext -layout`), no placeholders.
 - Evidence: `report/DVA263_PRO1_Group_3.tex/.pdf/.docx`, `report/build_report.py`.
 
 ## Deliverables

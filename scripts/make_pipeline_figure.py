@@ -92,7 +92,7 @@ def main() -> int:
 
     # ---------------- inference path (bottom) ----------------
     box(ax, 1, 10, 12, 16, "Test image")
-    box(ax, 15, 10, 13, 16, "Same patch grid\nstandardise\n(train stats)", size=6.9)
+    box(ax, 15, 10, 13, 16, "patch grid +\nstandardise\n(train stats)", size=6.9)
     box(ax, 30, 10, 20, 16,
         "patch score\n$s(p)=\\min_m \\Vert p-m\\Vert_2$")
     box(ax, 52, 10, 19, 16,
