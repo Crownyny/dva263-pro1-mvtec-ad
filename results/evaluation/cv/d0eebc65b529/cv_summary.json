@@ -1,0 +1,907 @@
+{
+  "config_hash": "d0eebc65b529",
+  "study": {
+    "feature": "deep",
+    "reducer": "standardize",
+    "detector": "knn",
+    "folds": 5,
+    "threshold_percentile": 95.0,
+    "resize_size": 256,
+    "crop_size": 224,
+    "augment_profile": "standard",
+    "augmentation_policy": "per_type",
+    "detector_device": "cuda"
+  },
+  "folds": [
+    {
+      "category": "carpet",
+      "seed": 42,
+      "fold": 0,
+      "result": {
+        "auroc": 0.9987961476725522,
+        "f1_operational": {
+          "f1": 0.9888888888888888,
+          "precision": 0.978021978021978,
+          "recall": 1.0,
+          "threshold": 68.41203117370605
+        },
+        "balanced_accuracy": 0.9642857142857143,
+        "fpr_test_normals": 0.07142857142857142,
+        "threshold": 68.41203117370605,
+        "pixel_auroc": 0.9880771205318579,
+        "aupro": 0.9477252818767168
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 42,
+      "fold": 1,
+      "result": {
+        "auroc": 0.9991974317817015,
+        "f1_operational": {
+          "f1": 0.9726775956284154,
+          "precision": 0.9468085106382979,
+          "recall": 1.0,
+          "threshold": 65.4057445526123
+        },
+        "balanced_accuracy": 0.9107142857142857,
+        "fpr_test_normals": 0.17857142857142858,
+        "threshold": 65.4057445526123,
+        "pixel_auroc": 0.9879213102341639,
+        "aupro": 0.9473089864946022
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 42,
+      "fold": 2,
+      "result": {
+        "auroc": 0.9991974317817015,
+        "f1_operational": {
+          "f1": 0.983050847457627,
+          "precision": 0.9886363636363636,
+          "recall": 0.9775280898876404,
+          "threshold": 75.3825626373291
+        },
+        "balanced_accuracy": 0.9709069020866774,
+        "fpr_test_normals": 0.03571428571428571,
+        "threshold": 75.3825626373291,
+        "pixel_auroc": 0.9880066630987785,
+        "aupro": 0.9475500209665108
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 42,
+      "fold": 3,
+      "result": {
+        "auroc": 0.9987961476725522,
+        "f1_operational": {
+          "f1": 0.9944134078212291,
+          "precision": 0.9888888888888889,
+          "recall": 1.0,
+          "threshold": 70.1412582397461
+        },
+        "balanced_accuracy": 0.9821428571428572,
+        "fpr_test_normals": 0.03571428571428571,
+        "threshold": 70.1412582397461,
+        "pixel_auroc": 0.9879349484681303,
+        "aupro": 0.9472057403987688
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 42,
+      "fold": 4,
+      "result": {
+        "auroc": 0.9987961476725522,
+        "f1_operational": {
+          "f1": 0.9888888888888888,
+          "precision": 0.978021978021978,
+          "recall": 1.0,
+          "threshold": 67.42502975463867
+        },
+        "balanced_accuracy": 0.9642857142857143,
+        "fpr_test_normals": 0.07142857142857142,
+        "threshold": 67.42502975463867,
+        "pixel_auroc": 0.9879116061289709,
+        "aupro": 0.9471299771811159
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 42,
+      "fold": 0,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.983957219251337,
+          "precision": 0.968421052631579,
+          "recall": 1.0,
+          "threshold": 68.86591644287108
+        },
+        "balanced_accuracy": 0.953125,
+        "fpr_test_normals": 0.09375,
+        "threshold": 68.86591644287108,
+        "pixel_auroc": 0.9869009336894772,
+        "aupro": 0.9617986788878121
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 42,
+      "fold": 1,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9583333333333334,
+          "precision": 0.92,
+          "recall": 1.0,
+          "threshold": 62.540180969238264
+        },
+        "balanced_accuracy": 0.875,
+        "fpr_test_normals": 0.25,
+        "threshold": 62.540180969238264,
+        "pixel_auroc": 0.9871109723107927,
+        "aupro": 0.9620053821871687
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 42,
+      "fold": 2,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9633507853403142,
+          "precision": 0.9292929292929293,
+          "recall": 1.0,
+          "threshold": 64.48854522705078
+        },
+        "balanced_accuracy": 0.890625,
+        "fpr_test_normals": 0.21875,
+        "threshold": 64.48854522705078,
+        "pixel_auroc": 0.9869164171243203,
+        "aupro": 0.96173964037294
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 42,
+      "fold": 3,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9583333333333334,
+          "precision": 0.92,
+          "recall": 1.0,
+          "threshold": 62.78990631103515
+        },
+        "balanced_accuracy": 0.875,
+        "fpr_test_normals": 0.25,
+        "threshold": 62.78990631103515,
+        "pixel_auroc": 0.9871708323484665,
+        "aupro": 0.9621655892842417
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 42,
+      "fold": 4,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9787234042553191,
+          "precision": 0.9583333333333334,
+          "recall": 1.0,
+          "threshold": 68.71372222900388
+        },
+        "balanced_accuracy": 0.9375,
+        "fpr_test_normals": 0.125,
+        "threshold": 68.71372222900388,
+        "pixel_auroc": 0.9859723743447907,
+        "aupro": 0.9597519545202612
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 42,
+      "fold": 0,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "threshold": 43.586948966979975
+        },
+        "balanced_accuracy": 1.0,
+        "fpr_test_normals": 0.0,
+        "threshold": 43.586948966979975,
+        "pixel_auroc": 0.9754629383344536,
+        "aupro": 0.9214309993798703
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 42,
+      "fold": 1,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9921259842519685,
+          "precision": 0.984375,
+          "recall": 1.0,
+          "threshold": 37.80224685668945
+        },
+        "balanced_accuracy": 0.975,
+        "fpr_test_normals": 0.05,
+        "threshold": 37.80224685668945,
+        "pixel_auroc": 0.9751457280668179,
+        "aupro": 0.9202209741680656
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 42,
+      "fold": 2,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9919999999999999,
+          "precision": 1.0,
+          "recall": 0.9841269841269841,
+          "threshold": 45.49259948730469
+        },
+        "balanced_accuracy": 0.9920634920634921,
+        "fpr_test_normals": 0.0,
+        "threshold": 45.49259948730469,
+        "pixel_auroc": 0.9755170723835491,
+        "aupro": 0.9215269523741264
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 42,
+      "fold": 3,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9921259842519685,
+          "precision": 0.984375,
+          "recall": 1.0,
+          "threshold": 37.57531852722168
+        },
+        "balanced_accuracy": 0.975,
+        "fpr_test_normals": 0.05,
+        "threshold": 37.57531852722168,
+        "pixel_auroc": 0.9754407191957557,
+        "aupro": 0.9213889334565122
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 42,
+      "fold": 4,
+      "result": {
+        "auroc": 0.9992063492063492,
+        "f1_operational": {
+          "f1": 0.9921259842519685,
+          "precision": 0.984375,
+          "recall": 1.0,
+          "threshold": 44.83475112915039
+        },
+        "balanced_accuracy": 0.975,
+        "fpr_test_normals": 0.05,
+        "threshold": 44.83475112915039,
+        "pixel_auroc": 0.9753043261391116,
+        "aupro": 0.9214787300536822
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 42,
+      "fold": 0,
+      "result": {
+        "auroc": 0.9868035190615836,
+        "f1_operational": {
+          "f1": 0.9578947368421052,
+          "precision": 0.9381443298969072,
+          "recall": 0.978494623655914,
+          "threshold": 41.846750831604005
+        },
+        "balanced_accuracy": 0.8528836754643206,
+        "fpr_test_normals": 0.2727272727272727,
+        "threshold": 41.846750831604005,
+        "pixel_auroc": 0.9644612824693872,
+        "aupro": 0.9251681497945297
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 42,
+      "fold": 1,
+      "result": {
+        "auroc": 0.990713587487781,
+        "f1_operational": {
+          "f1": 0.9837837837837837,
+          "precision": 0.9891304347826086,
+          "recall": 0.978494623655914,
+          "threshold": 42.75575504302979
+        },
+        "balanced_accuracy": 0.9665200391006843,
+        "fpr_test_normals": 0.045454545454545456,
+        "threshold": 42.75575504302979,
+        "pixel_auroc": 0.9641199549419017,
+        "aupro": 0.9245233940005382
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 42,
+      "fold": 2,
+      "result": {
+        "auroc": 0.9921798631476051,
+        "f1_operational": {
+          "f1": 0.9666666666666666,
+          "precision": 1.0,
+          "recall": 0.9354838709677419,
+          "threshold": 45.99211807250977
+        },
+        "balanced_accuracy": 0.967741935483871,
+        "fpr_test_normals": 0.0,
+        "threshold": 45.99211807250977,
+        "pixel_auroc": 0.9639231356625959,
+        "aupro": 0.9247608507229405
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 42,
+      "fold": 3,
+      "result": {
+        "auroc": 0.9921798631476051,
+        "f1_operational": {
+          "f1": 0.9666666666666666,
+          "precision": 1.0,
+          "recall": 0.9354838709677419,
+          "threshold": 46.10015373229981
+        },
+        "balanced_accuracy": 0.967741935483871,
+        "fpr_test_normals": 0.0,
+        "threshold": 46.10015373229981,
+        "pixel_auroc": 0.965559405126073,
+        "aupro": 0.9267115614612313
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 42,
+      "fold": 4,
+      "result": {
+        "auroc": 0.9912023460410557,
+        "f1_operational": {
+          "f1": 0.9613259668508287,
+          "precision": 0.9886363636363636,
+          "recall": 0.9354838709677419,
+          "threshold": 45.40050563812256
+        },
+        "balanced_accuracy": 0.9450146627565983,
+        "fpr_test_normals": 0.045454545454545456,
+        "threshold": 45.40050563812256,
+        "pixel_auroc": 0.9648379735251933,
+        "aupro": 0.9253724081564491
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 43,
+      "fold": 0,
+      "result": {
+        "auroc": 0.9975922953451044,
+        "f1_operational": {
+          "f1": 0.956989247311828,
+          "precision": 0.9175257731958762,
+          "recall": 1.0,
+          "threshold": 61.00770950317383
+        },
+        "balanced_accuracy": 0.8571428571428572,
+        "fpr_test_normals": 0.2857142857142857,
+        "threshold": 61.00770950317383,
+        "pixel_auroc": 0.9879296181692954,
+        "aupro": 0.9469833502192304
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 43,
+      "fold": 1,
+      "result": {
+        "auroc": 0.9983948635634029,
+        "f1_operational": {
+          "f1": 0.9834254143646408,
+          "precision": 0.967391304347826,
+          "recall": 1.0,
+          "threshold": 70.9631576538086
+        },
+        "balanced_accuracy": 0.9464285714285714,
+        "fpr_test_normals": 0.10714285714285714,
+        "threshold": 70.9631576538086,
+        "pixel_auroc": 0.9880967538756678,
+        "aupro": 0.9476432337430012
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 43,
+      "fold": 2,
+      "result": {
+        "auroc": 0.9967897271268058,
+        "f1_operational": {
+          "f1": 0.978021978021978,
+          "precision": 0.956989247311828,
+          "recall": 1.0,
+          "threshold": 70.23951148986816
+        },
+        "balanced_accuracy": 0.9285714285714286,
+        "fpr_test_normals": 0.14285714285714285,
+        "threshold": 70.23951148986816,
+        "pixel_auroc": 0.9879255312547492,
+        "aupro": 0.9473057940010101
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 43,
+      "fold": 3,
+      "result": {
+        "auroc": 0.9983948635634029,
+        "f1_operational": {
+          "f1": 0.9777777777777779,
+          "precision": 0.967032967032967,
+          "recall": 0.9887640449438202,
+          "threshold": 71.09685707092285
+        },
+        "balanced_accuracy": 0.9408105939004816,
+        "fpr_test_normals": 0.10714285714285714,
+        "threshold": 71.09685707092285,
+        "pixel_auroc": 0.9881025715979581,
+        "aupro": 0.9473283871160031
+      }
+    },
+    {
+      "category": "carpet",
+      "seed": 43,
+      "fold": 4,
+      "result": {
+        "auroc": 0.9967897271268058,
+        "f1_operational": {
+          "f1": 0.9723756906077348,
+          "precision": 0.9565217391304348,
+          "recall": 0.9887640449438202,
+          "threshold": 72.00708961486816
+        },
+        "balanced_accuracy": 0.9229534510433386,
+        "fpr_test_normals": 0.14285714285714285,
+        "threshold": 72.00708961486816,
+        "pixel_auroc": 0.9877917174983295,
+        "aupro": 0.9470383513621794
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 43,
+      "fold": 0,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9787234042553191,
+          "precision": 0.9583333333333334,
+          "recall": 1.0,
+          "threshold": 69.74402465820313
+        },
+        "balanced_accuracy": 0.9375,
+        "fpr_test_normals": 0.125,
+        "threshold": 69.74402465820313,
+        "pixel_auroc": 0.9873890151884792,
+        "aupro": 0.9627878230707939
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 43,
+      "fold": 1,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9435897435897436,
+          "precision": 0.8932038834951457,
+          "recall": 1.0,
+          "threshold": 62.81854400634765
+        },
+        "balanced_accuracy": 0.828125,
+        "fpr_test_normals": 0.34375,
+        "threshold": 62.81854400634765,
+        "pixel_auroc": 0.9853857367219692,
+        "aupro": 0.9598420100182331
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 43,
+      "fold": 2,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9787234042553191,
+          "precision": 0.9583333333333334,
+          "recall": 1.0,
+          "threshold": 67.06957244873045
+        },
+        "balanced_accuracy": 0.9375,
+        "fpr_test_normals": 0.125,
+        "threshold": 67.06957244873045,
+        "pixel_auroc": 0.9872734584531225,
+        "aupro": 0.962557925490427
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 43,
+      "fold": 3,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9435897435897436,
+          "precision": 0.8932038834951457,
+          "recall": 1.0,
+          "threshold": 61.637525939941405
+        },
+        "balanced_accuracy": 0.828125,
+        "fpr_test_normals": 0.34375,
+        "threshold": 61.637525939941405,
+        "pixel_auroc": 0.9873842912844442,
+        "aupro": 0.9627254634398251
+      }
+    },
+    {
+      "category": "leather",
+      "seed": 43,
+      "fold": 4,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9735449735449735,
+          "precision": 0.9484536082474226,
+          "recall": 1.0,
+          "threshold": 67.35753631591795
+        },
+        "balanced_accuracy": 0.921875,
+        "fpr_test_normals": 0.15625,
+        "threshold": 67.35753631591795,
+        "pixel_auroc": 0.9874461181922455,
+        "aupro": 0.9628449217513063
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 43,
+      "fold": 0,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9843749999999999,
+          "precision": 0.9692307692307692,
+          "recall": 1.0,
+          "threshold": 36.17314357757568
+        },
+        "balanced_accuracy": 0.95,
+        "fpr_test_normals": 0.1,
+        "threshold": 36.17314357757568,
+        "pixel_auroc": 0.9754258263843008,
+        "aupro": 0.9205528644695932
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 43,
+      "fold": 1,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9921259842519685,
+          "precision": 0.984375,
+          "recall": 1.0,
+          "threshold": 42.072035980224605
+        },
+        "balanced_accuracy": 0.975,
+        "fpr_test_normals": 0.05,
+        "threshold": 42.072035980224605,
+        "pixel_auroc": 0.9756064190777523,
+        "aupro": 0.9210712745166241
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 43,
+      "fold": 2,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9919999999999999,
+          "precision": 1.0,
+          "recall": 0.9841269841269841,
+          "threshold": 47.89465751647947
+        },
+        "balanced_accuracy": 0.9920634920634921,
+        "fpr_test_normals": 0.0,
+        "threshold": 47.89465751647947,
+        "pixel_auroc": 0.9755415230401606,
+        "aupro": 0.9218263924422218
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 43,
+      "fold": 3,
+      "result": {
+        "auroc": 0.9992063492063492,
+        "f1_operational": {
+          "f1": 0.9919999999999999,
+          "precision": 1.0,
+          "recall": 0.9841269841269841,
+          "threshold": 47.53968086242674
+        },
+        "balanced_accuracy": 0.9920634920634921,
+        "fpr_test_normals": 0.0,
+        "threshold": 47.53968086242674,
+        "pixel_auroc": 0.9756059852239558,
+        "aupro": 0.9211500572940762
+      }
+    },
+    {
+      "category": "bottle",
+      "seed": 43,
+      "fold": 4,
+      "result": {
+        "auroc": 1.0,
+        "f1_operational": {
+          "f1": 0.9921259842519685,
+          "precision": 0.984375,
+          "recall": 1.0,
+          "threshold": 40.112857818603516
+        },
+        "balanced_accuracy": 0.975,
+        "fpr_test_normals": 0.05,
+        "threshold": 40.112857818603516,
+        "pixel_auroc": 0.9747998803438246,
+        "aupro": 0.91901373444635
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 43,
+      "fold": 0,
+      "result": {
+        "auroc": 0.993646138807429,
+        "f1_operational": {
+          "f1": 0.9726775956284154,
+          "precision": 0.9888888888888889,
+          "recall": 0.956989247311828,
+          "threshold": 44.46348266601563
+        },
+        "balanced_accuracy": 0.9557673509286413,
+        "fpr_test_normals": 0.045454545454545456,
+        "threshold": 44.46348266601563,
+        "pixel_auroc": 0.9651373928061389,
+        "aupro": 0.926143248145897
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 43,
+      "fold": 1,
+      "result": {
+        "auroc": 0.993646138807429,
+        "f1_operational": {
+          "f1": 0.978494623655914,
+          "precision": 0.978494623655914,
+          "recall": 0.978494623655914,
+          "threshold": 41.62714443206787
+        },
+        "balanced_accuracy": 0.9437927663734116,
+        "fpr_test_normals": 0.09090909090909091,
+        "threshold": 41.62714443206787,
+        "pixel_auroc": 0.9648808070816085,
+        "aupro": 0.9257910565721502
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 43,
+      "fold": 2,
+      "result": {
+        "auroc": 0.9921798631476051,
+        "f1_operational": {
+          "f1": 0.978494623655914,
+          "precision": 0.978494623655914,
+          "recall": 0.978494623655914,
+          "threshold": 42.430684089660645
+        },
+        "balanced_accuracy": 0.9437927663734116,
+        "fpr_test_normals": 0.09090909090909091,
+        "threshold": 42.430684089660645,
+        "pixel_auroc": 0.9656035206715184,
+        "aupro": 0.92650601479971
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 43,
+      "fold": 3,
+      "result": {
+        "auroc": 0.9887585532746823,
+        "f1_operational": {
+          "f1": 0.9621621621621621,
+          "precision": 0.967391304347826,
+          "recall": 0.956989247311828,
+          "threshold": 44.43513374328614
+        },
+        "balanced_accuracy": 0.9103128054740959,
+        "fpr_test_normals": 0.13636363636363635,
+        "threshold": 44.43513374328614,
+        "pixel_auroc": 0.9638085190341835,
+        "aupro": 0.9243175096456384
+      }
+    },
+    {
+      "category": "metal_nut",
+      "seed": 43,
+      "fold": 4,
+      "result": {
+        "auroc": 0.9921798631476051,
+        "f1_operational": {
+          "f1": 0.9608938547486032,
+          "precision": 1.0,
+          "recall": 0.9247311827956989,
+          "threshold": 48.02977924346924
+        },
+        "balanced_accuracy": 0.9623655913978495,
+        "fpr_test_normals": 0.0,
+        "threshold": 48.02977924346924,
+        "pixel_auroc": 0.9648505416742903,
+        "aupro": 0.926300605743491
+      }
+    }
+  ],
+  "summary": {
+    "carpet": {
+      "auroc": {
+        "mean": 0.9982744783306583,
+        "std": 0.0008615935214118796,
+        "n": 10
+      },
+      "balanced_accuracy": {
+        "mean": 0.9388242375601926,
+        "std": 0.034760846539363545,
+        "n": 10
+      },
+      "fpr_test_normals": {
+        "mean": 0.11785714285714284,
+        "std": 0.07151780140893138,
+        "n": 10
+      },
+      "threshold": {
+        "mean": 69.20809516906738,
+        "std": 3.742431464322047,
+        "n": 10
+      },
+      "pixel_auroc": {
+        "mean": 0.9879697840857901,
+        "std": 9.426677986679493e-05,
+        "n": 10
+      },
+      "aupro": {
+        "mean": 0.947321912335914,
+        "std": 0.00023744956025008337,
+        "n": 10
+      }
+    },
+    "leather": {
+      "auroc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 10
+      },
+      "balanced_accuracy": {
+        "mean": 0.8984375,
+        "std": 0.043777892894130935,
+        "n": 10
+      },
+      "fpr_test_normals": {
+        "mean": 0.203125,
+        "std": 0.08755578578826187,
+        "n": 10
+      },
+      "threshold": {
+        "mean": 65.60254745483397,
+        "std": 2.91058546967661,
+        "n": 10
+      },
+      "pixel_auroc": {
+        "mean": 0.9868950149658108,
+        "std": 0.0006467421584559559,
+        "n": 10
+      },
+      "aupro": {
+        "mean": 0.961821938902301,
+        "std": 0.001081733507475333,
+        "n": 10
+      }
+    },
+    "bottle": {
+      "auroc": {
+        "mean": 0.9998412698412699,
+        "std": 0.0003174603174603163,
+        "n": 10
+      },
+      "balanced_accuracy": {
+        "mean": 0.9801190476190476,
+        "std": 0.013643466564410251,
+        "n": 10
+      },
+      "fpr_test_normals": {
+        "mean": 0.035,
+        "std": 0.032015621187164243,
+        "n": 10
+      },
+      "threshold": {
+        "mean": 42.30842407226562,
+        "std": 4.024350351645055,
+        "n": 10
+      },
+      "pixel_auroc": {
+        "mean": 0.9753850418189682,
+        "std": 0.00023596050190635682,
+        "n": 10
+      },
+      "aupro": {
+        "mean": 0.9209660912601123,
+        "std": 0.0007934089070150193,
+        "n": 10
+      }
+    },
+    "metal_nut": {
+      "auroc": {
+        "mean": 0.9913489736070382,
+        "std": 0.002027611780321727,
+        "n": 10
+      },
+      "balanced_accuracy": {
+        "mean": 0.9415933528836755,
+        "std": 0.033897616815878544,
+        "n": 10
+      },
+      "fpr_test_normals": {
+        "mean": 0.07272727272727272,
+        "std": 0.07925270806437587,
+        "n": 10
+      },
+      "threshold": {
+        "mean": 44.30815074920655,
+        "std": 2.0077880637246968,
+        "n": 10
+      },
+      "pixel_auroc": {
+        "mean": 0.964718253299289,
+        "std": 0.0006007489444182108,
+        "n": 10
+      },
+      "aupro": {
+        "mean": 0.9255594799042575,
+        "std": 0.0008129457934515897,
+        "n": 10
+      }
+    }
+  }
+}

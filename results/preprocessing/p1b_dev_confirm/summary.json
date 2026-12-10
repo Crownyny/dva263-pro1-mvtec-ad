@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "config_hash": "b233ac23563a",
+      "n_runs": 12,
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "resize_size": 256,
+      "crop_size": 224,
+      "augment_profile": "standard",
+      "augmentation_policy": "per_type",
+      "auroc_mean": 0.9008829525726793,
+      "auroc_std": 0.08053842023517475,
+      "auroc_n": 12,
+      "pixel_auroc_mean": 0.9637100680586812,
+      "pixel_auroc_std": 0.020225471278729243,
+      "pixel_auroc_n": 12,
+      "aupro_mean": 0.810962206746905,
+      "aupro_std": 0.13660770299804115,
+      "aupro_n": 12,
+      "f1_operational_mean": 0.7963077826737214,
+      "f1_operational_std": 0.17972781132909343,
+      "f1_operational_n": 12,
+      "f1_oracle_mean": 0.9315097219838276,
+      "f1_oracle_std": 0.03887087775885263,
+      "f1_oracle_n": 12,
+      "balanced_accuracy_mean": 0.7980510133501529,
+      "balanced_accuracy_std": 0.11572144560257908,
+      "balanced_accuracy_n": 12,
+      "memory_mb_mean": 18.336868286132812,
+      "memory_mb_std": 2.103229488799287,
+      "memory_mb_n": 12
+    },
+    {
+      "config_hash": "1cec54af4fb1",
+      "n_runs": 12,
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "resize_size": 256,
+      "crop_size": 224,
+      "augment_profile": "standard",
+      "augmentation_policy": "global",
+      "auroc_mean": 0.8623420132252887,
+      "auroc_std": 0.13433988889190668,
+      "auroc_n": 12,
+      "pixel_auroc_mean": 0.9607777423333416,
+      "pixel_auroc_std": 0.024043120981535715,
+      "pixel_auroc_n": 12,
+      "aupro_mean": 0.7972875487898091,
+      "aupro_std": 0.15726999882844217,
+      "aupro_n": 12,
+      "f1_operational_mean": 0.7250370878481648,
+      "f1_operational_std": 0.2921601005882032,
+      "f1_operational_n": 12,
+      "f1_oracle_mean": 0.9313200697195376,
+      "f1_oracle_std": 0.04192245005834283,
+      "f1_oracle_n": 12,
+      "balanced_accuracy_mean": 0.7749684209127218,
+      "balanced_accuracy_std": 0.15823011409741522,
+      "balanced_accuracy_n": 12,
+      "memory_mb_mean": 18.336868286132812,
+      "memory_mb_std": 2.103229488799287,
+      "memory_mb_n": 12
+    },
+    {
+      "config_hash": "ab522f3d8d10",
+      "n_runs": 12,
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "resize_size": 256,
+      "crop_size": 224,
+      "augment_profile": "industrial",
+      "augmentation_policy": "global",
+      "auroc_mean": 0.7779123859574746,
+      "auroc_std": 0.23273370351350678,
+      "auroc_n": 12,
+      "pixel_auroc_mean": 0.919622342436043,
+      "pixel_auroc_std": 0.07505220225164089,
+      "pixel_auroc_n": 12,
+      "aupro_mean": 0.7349299317676583,
+      "aupro_std": 0.22408031941314696,
+      "aupro_n": 12,
+      "f1_operational_mean": 0.648690904901383,
+      "f1_operational_std": 0.3797510486653627,
+      "f1_operational_n": 12,
+      "f1_oracle_mean": 0.9193098821182101,
+      "f1_oracle_std": 0.03545527711057334,
+      "f1_oracle_n": 12,
+      "balanced_accuracy_mean": 0.7179904343177307,
+      "balanced_accuracy_std": 0.17593734526822216,
+      "balanced_accuracy_n": 12,
+      "memory_mb_mean": 18.336868286132812,
+      "memory_mb_std": 2.103229488799287,
+      "memory_mb_n": 12
+    }
+  ],
+  "detail": {
+    "1cec54af4fb1": {
+      "study": {
+        "feature": "classic",
+        "reducer": "standardize",
+        "detector": "knn",
+        "resize_size": 256,
+        "crop_size": 224,
+        "letterbox": "auto",
+        "letterbox_fill": 0,
+        "augment_profile": "standard",
+        "augment": true,
+        "augmentation_policy": "global",
+        "restoration": [],
+        "val_ratio": 0.2,
+        "threshold_percentile": 99.0,
+        "feature_kwargs": {
+          "window_size": 28,
+          "stride": 14,
+          "glcm_levels": 64,
+          "lbp_radii": [
+            1,
+            2,
+            3
+          ],
+          "lbp_points": 8,
+          "use_hog": true,
+          "use_gabor": true
+        },
+        "reducer_kwargs": {},
+        "detector_kwargs": {}
+      },
+      "per_category": {
+        "bottle": {
+          "mean": 0.9269263714191109,
+          "n": 3
+        },
+        "carpet": {
+          "mean": 0.7901976428147282,
+          "n": 3
+        },
+        "leather": {
+          "mean": 0.9290637542489039,
+          "n": 3
+        },
+        "metal_nut": {
+          "mean": 0.5429624266764937,
+          "n": 3
+        }
+      }
+    },
+    "ab522f3d8d10": {
+      "study": {
+        "feature": "classic",
+        "reducer": "standardize",
+        "detector": "knn",
+        "resize_size": 256,
+        "crop_size": 224,
+        "letterbox": "auto",
+        "letterbox_fill": 0,
+        "augment_profile": "industrial",
+        "augment": true,
+        "augmentation_policy": "global",
+        "restoration": [],
+        "val_ratio": 0.2,
+        "threshold_percentile": 99.0,
+        "feature_kwargs": {
+          "window_size": 28,
+          "stride": 14,
+          "glcm_levels": 64,
+          "lbp_radii": [
+            1,
+            2,
+            3
+          ],
+          "lbp_points": 8,
+          "use_hog": true,
+          "use_gabor": true
+        },
+        "reducer_kwargs": {},
+        "detector_kwargs": {}
+      },
+      "per_category": {
+        "bottle": {
+          "mean": 0.9133837212426176,
+          "n": 3
+        },
+        "carpet": {
+          "mean": 0.7553779491001643,
+          "n": 3
+        },
+        "leather": {
+          "mean": 0.9081868507195848,
+          "n": 3
+        },
+        "metal_nut": {
+          "mean": 0.3627712060082668,
+          "n": 3
+        }
+      }
+    },
+    "b233ac23563a": {
+      "study": {
+        "feature": "classic",
+        "reducer": "standardize",
+        "detector": "knn",
+        "resize_size": 256,
+        "crop_size": 224,
+        "letterbox": "auto",
+        "letterbox_fill": 0,
+        "augment_profile": "standard",
+        "augment": true,
+        "augmentation_policy": "per_type",
+        "restoration": [],
+        "val_ratio": 0.2,
+        "threshold_percentile": 99.0,
+        "feature_kwargs": {
+          "window_size": 28,
+          "stride": 14,
+          "glcm_levels": 64,
+          "lbp_radii": [
+            1,
+            2,
+            3
+          ],
+          "lbp_points": 8,
+          "use_hog": true,
+          "use_gabor": true
+        },
+        "reducer_kwargs": {},
+        "detector_kwargs": {}
+      },
+      "per_category": {
+        "bottle": {
+          "mean": 0.9288677800293684,
+          "n": 3
+        },
+        "carpet": {
+          "mean": 0.7901976428147282,
+          "n": 3
+        },
+        "leather": {
+          "mean": 0.9290637542489039,
+          "n": 3
+        },
+        "metal_nut": {
+          "mean": 0.5957196498946202,
+          "n": 3
+        }
+      }
+    }
+  }
+}

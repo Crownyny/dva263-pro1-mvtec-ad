@@ -8,8 +8,15 @@ import torch
 from torch.utils.data import Dataset
 import torchvision.transforms as T
 
-from src.corruption import random_acquisition_augment
+from src.corruption import apply_corruption, random_acquisition_augment
 from src.enhancement import apply_preprocess_steps
+
+
+TEXTURE_CATEGORIES = {"carpet", "grid", "leather", "tile", "wood"}
+OBJECT_CATEGORIES = {
+    "bottle", "cable", "capsule", "hazelnut", "metal_nut",
+    "pill", "screw", "toothbrush", "transistor", "zipper",
+}
 
 
 class Letterbox:
@@ -59,6 +66,10 @@ class MVTecDataset(Dataset):
         augment_strength: float = 0.5,
         preprocess_steps: Sequence[str] = (),
         seed: int = 42,
+        indices: Optional[Sequence[int]] = None,
+        augmentation_policy: str = "global",
+        letterbox_fill: int = 0,
+        single_corruption: Optional[str] = None,
     ):
         super().__init__()
         self.dataset_root = Path(dataset_root)
@@ -72,6 +83,10 @@ class MVTecDataset(Dataset):
         self.augment_strength = float(augment_strength)
         self.preprocess_steps = tuple(preprocess_steps)
         self.seed = int(seed)
+        self.augmentation_policy = str(augmentation_policy)
+        self.letterbox_fill = int(letterbox_fill)
+        self.indices = list(indices) if indices is not None else None
+        self.single_corruption = single_corruption
 
         self.cat_dir = self.dataset_root / category / split
         if not self.cat_dir.exists():
@@ -79,10 +94,12 @@ class MVTecDataset(Dataset):
 
         self.samples: List[Dict[str, Any]] = []
         self._load_samples()
+        if self.indices is not None:
+            self.samples = [self.samples[i] for i in self.indices]
 
         if self.letterbox:
             self.base_transform = T.Compose([
-                Letterbox(self.crop_size, fill=0, resample=Image.BILINEAR),
+                Letterbox(self.crop_size, fill=self.letterbox_fill, resample=Image.BILINEAR),
             ])
             self.mask_transform = T.Compose([
                 Letterbox(self.crop_size, fill=0, resample=Image.NEAREST),
@@ -135,14 +152,25 @@ class MVTecDataset(Dataset):
         """
         rng = np.random.RandomState(self.seed + idx)
 
-        angle = int(rng.choice([0, 90, 180, 270]))
-        if angle:
-            img = img.rotate(angle, expand=False)
+        if getattr(self, "single_corruption", None):
+            # R3: train with exactly one acquisition distortion (isolated-noise study).
+            return apply_corruption(img, self.single_corruption, self.augment_strength, rng)
 
-        if rng.rand() < 0.5:
-            img = ImageOps.mirror(img)
-        if rng.rand() < 0.5:
-            img = ImageOps.flip(img)
+        per_type_objects = (
+            self.augmentation_policy == "per_type" and self.category in OBJECT_CATEGORIES
+        )
+        if per_type_objects:
+            # Objects have semantic orientation: no 90/270 rotations, no vertical flip.
+            if rng.rand() < 0.5:
+                img = ImageOps.mirror(img)
+        else:
+            angle = int(rng.choice([0, 90, 180, 270]))
+            if angle:
+                img = img.rotate(angle, expand=False)
+            if rng.rand() < 0.5:
+                img = ImageOps.mirror(img)
+            if rng.rand() < 0.5:
+                img = ImageOps.flip(img)
 
         if rng.rand() < 0.5:
             width, height = img.size
@@ -247,3 +275,31 @@ class MVTecDataset(Dataset):
         mask = self.mask_transform(mask)
         array = np.asarray(mask, dtype=np.float32)
         return (array > 127.0).astype(np.float32)
+
+    def validate_integrity(self, check_masks: bool = True) -> Dict[str, Any]:
+        """Check that images are readable and, for test anomalies, that masks exist.
+
+        Returns a report with ``ok`` and offending paths. Call it explicitly
+        (e.g. in the preprocessing sweep); it is not run on every load.
+        """
+        report: Dict[str, Any] = {
+            "num_samples": len(self.samples),
+            "images_ok": 0,
+            "images_bad": [],
+            "masks_checked": 0,
+            "masks_missing": [],
+        }
+        for item in self.samples:
+            try:
+                with Image.open(item["path"]) as im:
+                    im.verify()
+                report["images_ok"] += 1
+            except Exception as exc:  # noqa: BLE001 - report, do not crash on one file
+                report["images_bad"].append({"path": item["path"], "error": str(exc)})
+            if check_masks and self.split == "test" and int(item["label"]) == 1:
+                report["masks_checked"] += 1
+                mask_path = self.mask_path_for(item["path"])
+                if mask_path is None or not Path(mask_path).exists():
+                    report["masks_missing"].append(item["path"])
+        report["ok"] = not report["images_bad"] and not report["masks_missing"]
+        return report

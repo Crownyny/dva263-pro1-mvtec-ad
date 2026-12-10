@@ -1,6 +1,14 @@
 # Local agent files (not part of the submission)
 AGENTS.md
 
+# Supervision-1 Word draft, superseded by docs/PROBLEM_FRAMING.md
+docs/PRO1 Problem Formulation*.docx
+
+# LaTeX build leftovers (the PDF is rebuilt by report/build_report.py)
+*.log
+*.aux
+*.out
+
 # Environment
 .venv/
 __pycache__/
@@ -19,3 +27,9 @@ results*/**/*.png
 results*/**/*.npz
 results*/**/*.npy
 results*/**/*.pt
+
+# EDA figures are small and referenced by the report: keep them in git
+!results/eda/figures/
+!results/eda/figures/*.png
+# Phase 2 review figure (threshold calibration)
+!results/preprocessing/p1c_thresholds/review/*.png

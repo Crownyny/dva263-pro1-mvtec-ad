@@ -1,0 +1,70 @@
+{
+  "category": "carpet",
+  "device": "cuda",
+  "n_images": 25,
+  "hardware": {
+    "python": "3.14.10",
+    "torch": "2.15.0+cu132",
+    "cpu_threads": 16,
+    "cpu": "AMD Ryzen 7 7735HS with Radeon Graphics",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_mb": 5853
+  },
+  "rows": [
+    {
+      "name": "classical 112-D",
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "median_ms": 873.5242849943461,
+      "p90_ms": 877.759690201492,
+      "mean_ms": 874.496549681644,
+      "bank_mb": 26.91650390625,
+      "n": 25
+    },
+    {
+      "name": "deep 1536-D",
+      "feature": "deep",
+      "reducer": "standardize",
+      "detector": "knn",
+      "median_ms": 138.26092700765003,
+      "p90_ms": 144.38530840270687,
+      "mean_ms": 137.20142288017087,
+      "bank_mb": 1286.25,
+      "n": 25
+    },
+    {
+      "name": "deep + PCA-128",
+      "feature": "deep",
+      "reducer": "pca",
+      "detector": "knn",
+      "median_ms": 46.53224200592376,
+      "p90_ms": 49.623175401939086,
+      "mean_ms": 47.10751311911736,
+      "bank_mb": 107.1875,
+      "n": 25
+    },
+    {
+      "name": "deep + PCA-64",
+      "feature": "deep",
+      "reducer": "pca",
+      "detector": "knn",
+      "median_ms": 43.443125003250316,
+      "p90_ms": 45.93988680571784,
+      "mean_ms": 43.877693121903576,
+      "bank_mb": 53.59375,
+      "n": 25
+    },
+    {
+      "name": "deep + coreset-2000",
+      "feature": "deep",
+      "reducer": "standardize",
+      "detector": "coreset",
+      "median_ms": 23.328098002821207,
+      "p90_ms": 25.888550805393606,
+      "mean_ms": 23.368525600526482,
+      "bank_mb": 11.71875,
+      "n": 25
+    }
+  ]
+}

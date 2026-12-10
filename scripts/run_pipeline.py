@@ -107,6 +107,7 @@ def main() -> None:
         letterbox=letterbox,
         augment_profile=str(config.get("augment_profile", "standard")),
         augment_strength=float(config.get("augment_strength", 0.5)),
+        augmentation_policy=str(config.get("augmentation_policy", "global")),
         preprocess_steps=tuple(config.get("preprocess_steps", ())),
         seed=seed,
     )

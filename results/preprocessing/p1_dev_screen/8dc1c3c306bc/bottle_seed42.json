@@ -1,0 +1,62 @@
+{
+  "config_hash": "8dc1c3c306bc",
+  "commit": "d097683",
+  "study": {
+    "feature": "classic",
+    "reducer": "standardize",
+    "detector": "knn",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox": "auto",
+    "letterbox_fill": 0,
+    "augment_profile": "none",
+    "augment": false,
+    "augmentation_policy": "global",
+    "restoration": [],
+    "val_ratio": 0.2,
+    "threshold_percentile": 99.0,
+    "feature_kwargs": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    },
+    "reducer_kwargs": {},
+    "detector_kwargs": {}
+  },
+  "category": "bottle",
+  "seed": 42,
+  "split": "dev",
+  "result": {
+    "auroc": 0.9976190476190476,
+    "f1_operational": {
+      "f1": 0.9672131147540983,
+      "precision": 1.0,
+      "recall": 0.9365079365079365,
+      "threshold": 6.004178576469416
+    },
+    "f1_oracle": {
+      "f1": 0.9843749999999999,
+      "precision": 0.9692307692307692,
+      "recall": 1.0,
+      "threshold": 4.62943696975708
+    },
+    "balanced_accuracy": 0.9682539682539683,
+    "threshold": 6.004178576469416,
+    "val_score_mean": 3.909464058421907,
+    "val_score_p99": 6.004178576469416,
+    "num_train": 167,
+    "num_val": 42,
+    "num_test": 83,
+    "memory_mb": 16.05377197265625,
+    "pixel_auroc": 0.9815377394123653,
+    "aupro": 0.9274127004901022
+  }
+}

@@ -14,10 +14,12 @@ Example (fast, CPU, classic features):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import subprocess
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import torch
@@ -28,11 +30,34 @@ from src.experiment import configure_determinism, load_config, save_json, set_se
 from src.metrics import f1_at_best_threshold, image_auroc
 from src.pipeline import build_pipeline
 from src.routers import NearestCentroidRouter
+from src.splits import train_val_indices
 
 OBJECT_CATEGORIES = {
     "bottle", "cable", "capsule", "hazelnut", "metal_nut",
     "pill", "screw", "toothbrush", "transistor", "zipper",
 }
+
+
+def _git_commit() -> str:
+    """Short HEAD hash, suffixed with ``-dirty`` when tracked files have uncommitted changes."""
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True
+        ).strip()
+        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD"], check=False).returncode != 0
+        return f"{commit}-dirty" if dirty else commit
+    except Exception:
+        return "unknown"
+
+
+def _score_patches(pipeline, patches: np.ndarray) -> float:
+    """Image score = max patch score, matching the rest of the pipeline."""
+    reduced = pipeline.reducer.transform(np.asarray(patches, dtype=np.float32))
+    _, patch_scores = pipeline.detector.score(
+        torch.from_numpy(np.ascontiguousarray(reduced))
+    )
+    return float(np.max(patch_scores))
+
 
 
 def _ds_kwargs(config: Dict[str, Any], category: str, augment: bool, seed: int) -> Dict[str, Any]:
@@ -43,6 +68,7 @@ def _ds_kwargs(config: Dict[str, Any], category: str, augment: bool, seed: int) 
         augment=augment,
         augment_profile=str(config.get("augment_profile", "standard")),
         augment_strength=float(config.get("augment_strength", 0.5)),
+        augmentation_policy=str(config.get("augmentation_policy", "global")),
         preprocess_steps=tuple(config.get("preprocess_steps", ())),
         seed=seed,
     )
@@ -70,6 +96,10 @@ def main() -> None:
     parser.add_argument("--no-pixel", action="store_true")
     parser.add_argument("--n-jobs", type=int, default=8)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument(
+        "--calib-ratio", type=float, default=0.2,
+        help="Fraction of normal train images held out to calibrate each category's score",
+    )
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -99,20 +129,43 @@ def main() -> None:
     router.fit(images_by_category)
 
     # ---- Stage 2: one detector per category (reuses the Pipeline) ----
+    # Each detector is fitted on a bank subset only; the held-out normal split
+    # calibrates that category's score so routed scores become comparable across
+    # categories. Both subsets are defect-free train images: neither test
+    # information nor defect labels enter the calibration.
     detectors = {}
+    calibration: Dict[str, Tuple[float, float]] = {}
+    calib_summary: Dict[str, Any] = {}
     for cat in cats:
+        samples = images_by_category[cat]
+        bank_idx, calib_idx = train_val_indices(len(samples), val_ratio=args.calib_ratio, seed=seed)
         det = build_pipeline(detector_cfg)
-        det.fit(images_by_category[cat], n_jobs=args.n_jobs)
+        det.fit([samples[i] for i in bank_idx], n_jobs=args.n_jobs)
         detectors[cat] = det
+
+        calib_samples = [samples[i] for i in calib_idx]
+        calib_patches = det.extractor.extract_many(calib_samples, n_jobs=args.n_jobs, stack=False)
+        calib_scores = np.array([_score_patches(det, p) for p in calib_patches], dtype=np.float64)
+        mu = float(calib_scores.mean())
+        sigma = float(calib_scores.std())
+        if not np.isfinite(sigma) or sigma <= 1e-12:
+            sigma = 1.0  # degenerate calibration: fall back to a pure shift
+        calibration[cat] = (mu, sigma)
+        calib_summary[cat] = {
+            "n_bank": int(len(bank_idx)), "n_calib": int(len(calib_idx)),
+            "mu": mu, "sigma": sigma,
+        }
     print(f"[two-stage] router+{len(detectors)} detectors ready | feature={args.feature} detector={args.detector}")
 
     # ---- Evaluate routing + routed anomaly detection on the test split ----
     y_true: List[int] = []
-    scores: List[float] = []
+    scores_raw: List[float] = []
+    scores_calibrated: List[float] = []
     routed_correct = 0
     total = 0
     per_cat_y: Dict[str, List[int]] = defaultdict(list)
     per_cat_s: Dict[str, List[float]] = defaultdict(list)
+    routed_to: Dict[str, int] = defaultdict(int)
 
     for cat in cats:
         test_ds = MVTecDataset(root, cat, split="test", **_ds_kwargs(config, cat, False, seed))
@@ -126,19 +179,22 @@ def main() -> None:
             pooled = arr if arr.ndim == 1 else arr.mean(axis=0)
             routed = router.predict_pooled(pooled)
             routed_correct += int(routed == cat)
+            routed_to[routed] += 1
             total += 1
-            det = detectors[routed]
-            reduced = det.reducer.transform(arr)
-            _, patch_scores = det.detector.score(torch.from_numpy(np.ascontiguousarray(reduced)))
-            image_score = float(np.max(patch_scores))
+
+            image_score = _score_patches(detectors[routed], arr)
+            mu, sigma = calibration[routed]
+
             label = int(sample["label"])
             y_true.append(label)
-            scores.append(image_score)
+            scores_raw.append(image_score)
+            scores_calibrated.append((image_score - mu) / sigma)
             per_cat_y[cat].append(label)
             per_cat_s[cat].append(image_score)
 
     router_acc = routed_correct / max(1, total)
-    overall_auroc = float(image_auroc(y_true, scores))
+    overall_auroc_raw = float(image_auroc(y_true, scores_raw))
+    overall_auroc_calibrated = float(image_auroc(y_true, scores_calibrated))
     per_cat_auroc = {}
     for cat in cats:
         try:
@@ -146,19 +202,37 @@ def main() -> None:
         except Exception:
             per_cat_auroc[cat] = float("nan")
 
+    study = {
+        "categories": cats, "feature": args.feature, "reducer": args.reducer,
+        "detector": args.detector, "calib_ratio": args.calib_ratio, "seed": seed,
+    }
     result = {
         "router_accuracy": router_acc,
-        "overall_auroc": overall_auroc,
-        "f1": f1_at_best_threshold(y_true, scores),
+        "routed_to": dict(routed_to),
+        "overall_auroc": overall_auroc_calibrated,
+        "overall_auroc_calibrated": overall_auroc_calibrated,
+        "overall_auroc_raw": overall_auroc_raw,
+        "f1": f1_at_best_threshold(y_true, scores_calibrated),
         "per_category_auroc": per_cat_auroc,
+        "calibration": calib_summary,
         "num_test": total,
+        "score_scale": "per-category z-score (normal validation holdout)",
     }
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    payload = {"categories": cats, "feature": args.feature, "detector": args.detector, "result": result}
+    config_hash = hashlib.sha256(json.dumps(study, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    payload = {
+        "config_hash": config_hash, "commit": _git_commit(), "study": study,
+        "categories": cats, "feature": args.feature, "detector": args.detector,
+        "result": result,
+    }
     out_path = out_dir / "two_stage.json"
     save_json(payload, str(out_path))
-    print(f"[two-stage] router_acc={router_acc:.3f} overall_AUROC={overall_auroc:.4f} | saved {out_path}")
+    print(
+        f"[two-stage] router_acc={router_acc:.3f} "
+        f"AUROC raw={overall_auroc_raw:.4f} calibrated={overall_auroc_calibrated:.4f} "
+        f"| saved {out_path}"
+    )
 
 
 if __name__ == "__main__":

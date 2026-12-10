@@ -1,0 +1,1334 @@
+{
+  "per_category": [
+    {
+      "category": "bottle",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 21,
+      "auroc": 0.9952380952380953
+    },
+    {
+      "category": "bottle",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.8192436040044494
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 0.792528735632184
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.8492769744160177
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.9766407119021134
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 0.9959770114942529
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.9577308120133481
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.9721913236929922
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 0.9942528735632183
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.957174638487208
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.9866518353726363
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.9799777530589544
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 37,
+      "auroc": 0.6216216216216216
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 36,
+      "auroc": 0.753623188405797
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 36,
+      "auroc": 0.8248792270531401
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 37,
+      "auroc": 0.9294947121034078
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 36,
+      "auroc": 0.927536231884058
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 36,
+      "auroc": 0.9806763285024154
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 37,
+      "auroc": 0.9200940070505288
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 36,
+      "auroc": 0.9311594202898551
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 36,
+      "auroc": 0.9794685990338163
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 37,
+      "auroc": 0.9224441833137484
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 36,
+      "auroc": 0.9323671497584541
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 36,
+      "auroc": 0.9722222222222222
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 30,
+      "auroc": 0.6761904761904762
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 29,
+      "auroc": 0.83128078817734
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 30,
+      "auroc": 0.955952380952381
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 30,
+      "auroc": 0.9964285714285714
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 29,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 30,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 30,
+      "auroc": 0.9749999999999999
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 29,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 30,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 30,
+      "auroc": 0.9380952380952381
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 29,
+      "auroc": 0.9938423645320198
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 30,
+      "auroc": 0.9988095238095238
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 19,
+      "auroc": 0.6992481203007519
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 19,
+      "auroc": 0.9223057644110275
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 19,
+      "auroc": 0.7819548872180452
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 19,
+      "auroc": 0.8822055137844611
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 19,
+      "auroc": 0.9348370927318296
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 19,
+      "auroc": 0.9223057644110276
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 19,
+      "auroc": 0.8471177944862156
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 19,
+      "auroc": 0.9298245614035088
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 19,
+      "auroc": 0.912280701754386
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 19,
+      "auroc": 0.8045112781954886
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 19,
+      "auroc": 0.9072681704260651
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 19,
+      "auroc": 0.9072681704260652
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 24,
+      "auroc": 0.9604166666666666
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 23,
+      "auroc": 0.9554347826086956
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 24,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 24,
+      "auroc": 0.9989583333333333
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 24,
+      "auroc": 0.9979166666666667
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.9465725806451613
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 0.9625
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.9929435483870968
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 30,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.7360703812316716
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 31,
+      "auroc": 0.749266862170088
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.8680351906158358
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.9794721407624634
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 31,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.9941348973607038
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.966275659824047
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 31,
+      "auroc": 0.9956011730205279
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.9824046920821115
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 31,
+      "auroc": 0.9618768328445747
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 31,
+      "auroc": 0.998533724340176
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 31,
+      "auroc": 0.9853372434017595
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 47,
+      "auroc": 0.7495908346972178
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 47,
+      "auroc": 0.8330605564648118
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 47,
+      "auroc": 0.8183306055646481
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 47,
+      "auroc": 0.8551554828150574
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 47,
+      "auroc": 0.9623567921440261
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 47,
+      "auroc": 0.9893617021276595
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 47,
+      "auroc": 0.8486088379705401
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 47,
+      "auroc": 0.9427168576104746
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 47,
+      "auroc": 0.9909983633387889
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 47,
+      "auroc": 0.8109656301145662
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 47,
+      "auroc": 0.9165302782324058
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 47,
+      "auroc": 0.9754500818330605
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 41,
+      "auroc": 0.7001784651992862
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 38,
+      "auroc": 0.7150192554557124
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.6963414634146342
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 41,
+      "auroc": 0.8405710886377157
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 38,
+      "auroc": 0.9094993581514763
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.948170731707317
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 41,
+      "auroc": 0.7810826888756692
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 38,
+      "auroc": 0.8324775353016689
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.9048780487804878
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 41,
+      "auroc": 0.7578822129684711
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 38,
+      "auroc": 0.7869062901155327
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.8652439024390244
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 28,
+      "auroc": 0.9123376623376623
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 28,
+      "auroc": 0.9794372294372294
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 28,
+      "auroc": 0.9902597402597402
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 28,
+      "auroc": 0.9913419913419913
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 28,
+      "auroc": 0.998917748917749
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 28,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 28,
+      "auroc": 0.9902597402597403
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 28,
+      "auroc": 0.9967532467532468
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 28,
+      "auroc": 0.998917748917749
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 28,
+      "auroc": 0.9653679653679653
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 28,
+      "auroc": 0.9837662337662337
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 28,
+      "auroc": 0.9870129870129871
+    },
+    {
+      "category": "toothbrush",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 10,
+      "auroc": 0.49999999999999994
+    },
+    {
+      "category": "toothbrush",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 10,
+      "auroc": 0.925
+    },
+    {
+      "category": "toothbrush",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 10,
+      "auroc": 0.775
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 10,
+      "auroc": 0.925
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 10,
+      "auroc": 0.7833333333333333
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 10,
+      "auroc": 0.8666666666666667
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 10,
+      "auroc": 0.7416666666666667
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 10,
+      "auroc": 0.8583333333333334
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 14,
+      "auroc": 0.7702380952380952
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 13,
+      "auroc": 0.785897435897436
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 13,
+      "auroc": 0.817948717948718
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 14,
+      "auroc": 0.9869047619047618
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 13,
+      "auroc": 0.9897435897435897
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 13,
+      "auroc": 0.9884615384615384
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 14,
+      "auroc": 0.9928571428571428
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 13,
+      "auroc": 0.9974358974358973
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 13,
+      "auroc": 0.9974358974358973
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 14,
+      "auroc": 0.9976190476190475
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 13,
+      "auroc": 1.0
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 13,
+      "auroc": 0.9974358974358973
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 20,
+      "auroc": 0.9789473684210526
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 20,
+      "auroc": 0.9789473684210526
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 20,
+      "auroc": 0.9789473684210526
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 20,
+      "auroc": 0.9736842105263157
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 20,
+      "auroc": 0.9894736842105263
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 20,
+      "auroc": 0.9447368421052632
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 20,
+      "auroc": 0.9842105263157895
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 20,
+      "auroc": 0.9394736842105262
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 20,
+      "auroc": 0.9710526315789474
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 20,
+      "auroc": 0.9447368421052632
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "small",
+      "n_anomaly": 40,
+      "auroc": 0.93984375
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "medium",
+      "n_anomaly": 39,
+      "auroc": 0.9479166666666666
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.9765625
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "small",
+      "n_anomaly": 40,
+      "auroc": 0.9468749999999999
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "medium",
+      "n_anomaly": 39,
+      "auroc": 0.9799679487179487
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.97421875
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "small",
+      "n_anomaly": 40,
+      "auroc": 0.95625
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "medium",
+      "n_anomaly": 39,
+      "auroc": 0.9903846153846154
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.99375
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "small",
+      "n_anomaly": 40,
+      "auroc": 0.959375
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "medium",
+      "n_anomaly": 39,
+      "auroc": 0.9903846153846154
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "tercile": "large",
+      "n_anomaly": 40,
+      "auroc": 0.99140625
+    }
+  ],
+  "macro": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "small": {
+        "mean": 0.8003825147861473,
+        "std": 0.14483968709642206,
+        "n": 15
+      },
+      "medium": {
+        "mean": 0.8754812422498693,
+        "std": 0.09524020509883652,
+        "n": 15
+      },
+      "large": {
+        "mean": 0.9034288402834207,
+        "std": 0.09656969779224683,
+        "n": 15
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "small": {
+        "mean": 0.9422516123471241,
+        "std": 0.06859880543952014,
+        "n": 15
+      },
+      "medium": {
+        "mean": 0.9749223849189955,
+        "std": 0.03247574531601028,
+        "n": 15
+      },
+      "large": {
+        "mean": 0.982968947252969,
+        "std": 0.022491612576768547,
+        "n": 15
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "small": {
+        "mean": 0.9317843802525869,
+        "std": 0.07545267972280925,
+        "n": 15
+      },
+      "medium": {
+        "mean": 0.9651515231619786,
+        "std": 0.05211029052402162,
+        "n": 15
+      },
+      "large": {
+        "mean": 0.9801012810764157,
+        "std": 0.030271841561361895,
+        "n": 15
+      }
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "small": {
+        "mean": 0.9189230827623731,
+        "std": 0.08895947984395348,
+        "n": 15
+      },
+      "medium": {
+        "mean": 0.9559323194311856,
+        "std": 0.062034164264934875,
+        "n": 15
+      },
+      "large": {
+        "mean": 0.9736600582496505,
+        "std": 0.03798791370960257,
+        "n": 15
+      }
+    }
+  }
+}

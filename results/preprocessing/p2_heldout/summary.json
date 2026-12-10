@@ -1,0 +1,711 @@
+{
+  "rows": [
+    {
+      "config_hash": "577cd6a93096",
+      "n_runs": 33,
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "resize_size": 256,
+      "crop_size": 224,
+      "augment_profile": "standard",
+      "augmentation_policy": "per_type",
+      "n_categories": 11,
+      "auroc_mean": 0.8394321894961404,
+      "auroc_std": 0.10370212355483395,
+      "auroc_n": 33,
+      "auroc_macro": 0.8394321894961404,
+      "pixel_auroc_mean": 0.901451458546444,
+      "pixel_auroc_std": 0.05307589397739561,
+      "pixel_auroc_n": 33,
+      "pixel_auroc_macro": 0.901451458546444,
+      "aupro_mean": 0.7372651828757034,
+      "aupro_std": 0.11059581088917159,
+      "aupro_n": 33,
+      "aupro_macro": 0.7372651828757033,
+      "f1_operational_mean": 0.7078885679868129,
+      "f1_operational_std": 0.21039768193208558,
+      "f1_operational_n": 33,
+      "f1_operational_macro": 0.7078885679868129,
+      "f1_oracle_mean": 0.8889760468561015,
+      "f1_oracle_std": 0.07535611669458411,
+      "f1_oracle_n": 33,
+      "f1_oracle_macro": 0.8889760468561014,
+      "balanced_accuracy_mean": 0.7443144206987291,
+      "balanced_accuracy_std": 0.1268680043671514,
+      "balanced_accuracy_n": 33,
+      "balanced_accuracy_macro": 0.7443144206987291,
+      "fpr_test_normals_mean": 0.12796686762084153,
+      "fpr_test_normals_std": 0.13549632860906313,
+      "fpr_test_normals_n": 33,
+      "fpr_test_normals_macro": 0.12796686762084153,
+      "memory_mb_mean": 18.701726740056817,
+      "memory_mb_std": 5.889521671956467,
+      "memory_mb_n": 33,
+      "memory_mb_macro": 18.701726740056817
+    },
+    {
+      "config_hash": "20c64a809682",
+      "n_runs": 33,
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "resize_size": 256,
+      "crop_size": 224,
+      "augment_profile": "standard",
+      "augmentation_policy": "global",
+      "n_categories": 11,
+      "auroc_mean": 0.8124807017745533,
+      "auroc_std": 0.12187063753187709,
+      "auroc_n": 33,
+      "auroc_macro": 0.8124807017745534,
+      "pixel_auroc_mean": 0.8888642416140191,
+      "pixel_auroc_std": 0.05861520607075638,
+      "pixel_auroc_n": 33,
+      "pixel_auroc_macro": 0.8888642416140192,
+      "aupro_mean": 0.7067878072788082,
+      "aupro_std": 0.1339366791755807,
+      "aupro_n": 33,
+      "aupro_macro": 0.7067878072788082,
+      "f1_operational_mean": 0.6722639624299507,
+      "f1_operational_std": 0.23605605669416416,
+      "f1_operational_n": 33,
+      "f1_operational_macro": 0.6722639624299508,
+      "f1_oracle_mean": 0.8736761104593139,
+      "f1_oracle_std": 0.09646778511132291,
+      "f1_oracle_n": 33,
+      "f1_oracle_macro": 0.8736761104593139,
+      "balanced_accuracy_mean": 0.7272719339262845,
+      "balanced_accuracy_std": 0.12869248408415992,
+      "balanced_accuracy_n": 33,
+      "balanced_accuracy_macro": 0.7272719339262846,
+      "fpr_test_normals_mean": 0.1268903525709016,
+      "fpr_test_normals_std": 0.13529948788866433,
+      "fpr_test_normals_n": 33,
+      "fpr_test_normals_macro": 0.12689035257090162,
+      "memory_mb_mean": 18.701726740056817,
+      "memory_mb_std": 5.889521671956467,
+      "memory_mb_n": 33,
+      "memory_mb_macro": 18.701726740056817
+    },
+    {
+      "config_hash": "241dd641aa06",
+      "n_runs": 33,
+      "feature": "classic",
+      "reducer": "standardize",
+      "detector": "knn",
+      "resize_size": 256,
+      "crop_size": 224,
+      "augment_profile": "industrial",
+      "augmentation_policy": "global",
+      "n_categories": 11,
+      "auroc_mean": 0.7730529099976261,
+      "auroc_std": 0.12969905044597158,
+      "auroc_n": 33,
+      "auroc_macro": 0.7730529099976262,
+      "pixel_auroc_mean": 0.8591030397804894,
+      "pixel_auroc_std": 0.07404213665501502,
+      "pixel_auroc_n": 33,
+      "pixel_auroc_macro": 0.8591030397804893,
+      "aupro_mean": 0.6453856313375957,
+      "aupro_std": 0.1676583681148759,
+      "aupro_n": 33,
+      "aupro_macro": 0.6453856313375957,
+      "f1_operational_mean": 0.565428685503878,
+      "f1_operational_std": 0.23660724375204625,
+      "f1_operational_n": 33,
+      "f1_operational_macro": 0.5654286855038779,
+      "f1_oracle_mean": 0.8640845480435401,
+      "f1_oracle_std": 0.10282019244926353,
+      "f1_oracle_n": 33,
+      "f1_oracle_macro": 0.8640845480435402,
+      "balanced_accuracy_mean": 0.6839737811814289,
+      "balanced_accuracy_std": 0.13028159682022056,
+      "balanced_accuracy_n": 33,
+      "balanced_accuracy_macro": 0.6839737811814289,
+      "fpr_test_normals_mean": 0.07813045985661815,
+      "fpr_test_normals_std": 0.08157452679860015,
+      "fpr_test_normals_n": 33,
+      "fpr_test_normals_macro": 0.07813045985661816,
+      "memory_mb_mean": 18.701726740056817,
+      "memory_mb_std": 5.889521671956467,
+      "memory_mb_n": 33,
+      "memory_mb_macro": 18.701726740056817
+    }
+  ],
+  "detail": {
+    "20c64a809682": {
+      "study": {
+        "feature": "classic",
+        "reducer": "standardize",
+        "detector": "knn",
+        "resize_size": 256,
+        "crop_size": 224,
+        "letterbox": "auto",
+        "letterbox_fill": 0,
+        "augment_profile": "standard",
+        "augment": true,
+        "augmentation_policy": "global",
+        "restoration": [],
+        "val_ratio": 0.2,
+        "threshold_percentile": 95.0,
+        "feature_kwargs": {
+          "window_size": 28,
+          "stride": 14,
+          "glcm_levels": 64,
+          "lbp_radii": [
+            1,
+            2,
+            3
+          ],
+          "lbp_points": 8,
+          "use_hog": true,
+          "use_gabor": true
+        },
+        "reducer_kwargs": {},
+        "detector_kwargs": {}
+      },
+      "per_category": {
+        "cable": {
+          "mean": 0.7816091954022988,
+          "n": 3
+        },
+        "capsule": {
+          "mean": 0.7096130833665736,
+          "n": 3
+        },
+        "grid": {
+          "mean": 0.7429685324422167,
+          "n": 3
+        },
+        "hazelnut": {
+          "mean": 0.9688095238095237,
+          "n": 3
+        },
+        "pill": {
+          "mean": 0.7695035460992908,
+          "n": 3
+        },
+        "screw": {
+          "mean": 0.6156316185010589,
+          "n": 3
+        },
+        "tile": {
+          "mean": 0.9407166907166906,
+          "n": 3
+        },
+        "toothbrush": {
+          "mean": 0.7962962962962964,
+          "n": 3
+        },
+        "transistor": {
+          "mean": 0.69125,
+          "n": 3
+        },
+        "wood": {
+          "mean": 0.9821637426900586,
+          "n": 3
+        },
+        "zipper": {
+          "mean": 0.9387254901960785,
+          "n": 3
+        }
+      },
+      "per_category_all": {
+        "cable": {
+          "auroc": 0.7816091954022988,
+          "pixel_auroc": 0.8883793397649183,
+          "aupro": 0.6468133165604635,
+          "f1_operational": 0.689406039788178,
+          "f1_oracle": 0.772430474150514,
+          "balanced_accuracy": 0.7408795602198901,
+          "fpr_test_normals": 0.06896551724137931,
+          "memory_mb": 17.20733642578125
+        },
+        "capsule": {
+          "auroc": 0.7096130833665736,
+          "pixel_auroc": 0.973662028217876,
+          "aupro": 0.8694699395374474,
+          "f1_operational": 0.402836470738891,
+          "f1_oracle": 0.9236425466125487,
+          "balanced_accuracy": 0.5662810796436645,
+          "fpr_test_normals": 0.13043478260869565,
+          "memory_mb": 16.82281494140625
+        },
+        "grid": {
+          "auroc": 0.7429685324422167,
+          "pixel_auroc": 0.8220830597848701,
+          "aupro": 0.6149614631748653,
+          "f1_operational": 0.7909907139782302,
+          "f1_oracle": 0.8825672431971645,
+          "balanced_accuracy": 0.6658312447786131,
+          "fpr_test_normals": 0.42857142857142855,
+          "memory_mb": 20.28350830078125
+        },
+        "hazelnut": {
+          "auroc": 0.9688095238095237,
+          "pixel_auroc": 0.9298263289737708,
+          "aupro": 0.8468187986542314,
+          "f1_operational": 0.9031524547803618,
+          "f1_oracle": 0.9435342885464539,
+          "balanced_accuracy": 0.9119047619047619,
+          "fpr_test_normals": 0.0,
+          "memory_mb": 30.08880615234375
+        },
+        "pill": {
+          "auroc": 0.7695035460992908,
+          "pixel_auroc": 0.8209117243683327,
+          "aupro": 0.6739450969084801,
+          "f1_operational": 0.4265625362857175,
+          "f1_oracle": 0.9160374509211718,
+          "balanced_accuracy": 0.6295235497363156,
+          "fpr_test_normals": 0.012820512820512822,
+          "memory_mb": 20.5718994140625
+        },
+        "screw": {
+          "auroc": 0.6156316185010589,
+          "pixel_auroc": 0.9068088489952149,
+          "aupro": 0.7213383576400151,
+          "f1_operational": 0.2562113390613805,
+          "f1_oracle": 0.8581633365413787,
+          "balanced_accuracy": 0.5349798455967752,
+          "fpr_test_normals": 0.08130081300813008,
+          "memory_mb": 24.609375
+        },
+        "tile": {
+          "auroc": 0.9407166907166906,
+          "pixel_auroc": 0.915132983534401,
+          "aupro": 0.7489835462127045,
+          "f1_operational": 0.8869522274350302,
+          "f1_oracle": 0.9213255360623781,
+          "balanced_accuracy": 0.8845598845598847,
+          "fpr_test_normals": 0.04040404040404041,
+          "memory_mb": 17.68798828125
+        },
+        "toothbrush": {
+          "auroc": 0.7962962962962964,
+          "pixel_auroc": 0.8561726378063682,
+          "aupro": 0.41753371457844635,
+          "f1_operational": 0.7586367880485527,
+          "f1_oracle": 0.8451505016722408,
+          "balanced_accuracy": 0.7222222222222223,
+          "fpr_test_normals": 0.2222222222222222,
+          "memory_mb": 4.6142578125
+        },
+        "transistor": {
+          "auroc": 0.69125,
+          "pixel_auroc": 0.7824836994949007,
+          "aupro": 0.5695938059702171,
+          "f1_operational": 0.4440700808625337,
+          "f1_oracle": 0.6242979242979243,
+          "balanced_accuracy": 0.6333333333333333,
+          "fpr_test_normals": 0.03333333333333333,
+          "memory_mb": 16.3421630859375
+        },
+        "wood": {
+          "auroc": 0.9821637426900586,
+          "pixel_auroc": 0.9230398527785594,
+          "aupro": 0.8050142583637693,
+          "f1_operational": 0.9374862513894291,
+          "f1_oracle": 0.9662916013863172,
+          "balanced_accuracy": 0.8461988304093566,
+          "fpr_test_normals": 0.2631578947368421,
+          "memory_mb": 19.0338134765625
+        },
+        "zipper": {
+          "auroc": 0.9387254901960785,
+          "pixel_auroc": 0.9590061540349986,
+          "aupro": 0.8601935824662502,
+          "f1_operational": 0.8985986843611536,
+          "f1_oracle": 0.9569963116643615,
+          "balanced_accuracy": 0.8642769607843137,
+          "fpr_test_normals": 0.11458333333333333,
+          "memory_mb": 18.45703125
+        }
+      }
+    },
+    "241dd641aa06": {
+      "study": {
+        "feature": "classic",
+        "reducer": "standardize",
+        "detector": "knn",
+        "resize_size": 256,
+        "crop_size": 224,
+        "letterbox": "auto",
+        "letterbox_fill": 0,
+        "augment_profile": "industrial",
+        "augment": true,
+        "augmentation_policy": "global",
+        "restoration": [],
+        "val_ratio": 0.2,
+        "threshold_percentile": 95.0,
+        "feature_kwargs": {
+          "window_size": 28,
+          "stride": 14,
+          "glcm_levels": 64,
+          "lbp_radii": [
+            1,
+            2,
+            3
+          ],
+          "lbp_points": 8,
+          "use_hog": true,
+          "use_gabor": true
+        },
+        "reducer_kwargs": {},
+        "detector_kwargs": {}
+      },
+      "per_category": {
+        "cable": {
+          "mean": 0.7723013493253373,
+          "n": 3
+        },
+        "capsule": {
+          "mean": 0.6263794708150512,
+          "n": 3
+        },
+        "grid": {
+          "mean": 0.7379560011138958,
+          "n": 3
+        },
+        "hazelnut": {
+          "mean": 0.9635714285714286,
+          "n": 3
+        },
+        "pill": {
+          "mean": 0.7338607019458082,
+          "n": 3
+        },
+        "screw": {
+          "mean": 0.6243765799002529,
+          "n": 3
+        },
+        "tile": {
+          "mean": 0.8768638768638769,
+          "n": 3
+        },
+        "toothbrush": {
+          "mean": 0.7398148148148147,
+          "n": 3
+        },
+        "transistor": {
+          "mean": 0.5895833333333333,
+          "n": 3
+        },
+        "wood": {
+          "mean": 0.984795321637427,
+          "n": 3
+        },
+        "zipper": {
+          "mean": 0.8540791316526611,
+          "n": 3
+        }
+      },
+      "per_category_all": {
+        "cable": {
+          "auroc": 0.7723013493253373,
+          "pixel_auroc": 0.885295418999729,
+          "aupro": 0.6300510389684397,
+          "f1_operational": 0.6019233021105088,
+          "f1_oracle": 0.7808605644821568,
+          "balanced_accuracy": 0.7008995502248876,
+          "fpr_test_normals": 0.040229885057471264,
+          "memory_mb": 17.20733642578125
+        },
+        "capsule": {
+          "auroc": 0.6263794708150512,
+          "pixel_auroc": 0.9589696181554039,
+          "aupro": 0.8222030418601577,
+          "f1_operational": 0.3327094067554029,
+          "f1_oracle": 0.9154875625463861,
+          "balanced_accuracy": 0.5517218454992687,
+          "fpr_test_normals": 0.10144927536231885,
+          "memory_mb": 16.82281494140625
+        },
+        "grid": {
+          "auroc": 0.7379560011138958,
+          "pixel_auroc": 0.7743224007633893,
+          "aupro": 0.5240733930331696,
+          "f1_operational": 0.6564609742398043,
+          "f1_oracle": 0.8655059523809524,
+          "balanced_accuracy": 0.6370091896407685,
+          "fpr_test_normals": 0.2698412698412698,
+          "memory_mb": 20.28350830078125
+        },
+        "hazelnut": {
+          "auroc": 0.9635714285714286,
+          "pixel_auroc": 0.9354771623387915,
+          "aupro": 0.8534817189329598,
+          "f1_operational": 0.894489247311828,
+          "f1_oracle": 0.9411549928566657,
+          "balanced_accuracy": 0.9047619047619048,
+          "fpr_test_normals": 0.0,
+          "memory_mb": 30.08880615234375
+        },
+        "pill": {
+          "auroc": 0.7338607019458082,
+          "pixel_auroc": 0.7880063341574327,
+          "aupro": 0.6079967007986417,
+          "f1_operational": 0.35751544335813995,
+          "f1_oracle": 0.9175726553576716,
+          "balanced_accuracy": 0.5971085651936715,
+          "fpr_test_normals": 0.025641025641025644,
+          "memory_mb": 20.5718994140625
+        },
+        "screw": {
+          "auroc": 0.6243765799002529,
+          "pixel_auroc": 0.9084068408200295,
+          "aupro": 0.726919482850079,
+          "f1_operational": 0.1733198056939064,
+          "f1_oracle": 0.8656944732416431,
+          "balanced_accuracy": 0.5124342419894788,
+          "fpr_test_normals": 0.07317073170731707,
+          "memory_mb": 24.609375
+        },
+        "tile": {
+          "auroc": 0.8768638768638769,
+          "pixel_auroc": 0.8689849303802935,
+          "aupro": 0.6624455045160867,
+          "f1_operational": 0.6454036578760988,
+          "f1_oracle": 0.886858170388951,
+          "balanced_accuracy": 0.7218614718614719,
+          "fpr_test_normals": 0.04040404040404041,
+          "memory_mb": 17.68798828125
+        },
+        "toothbrush": {
+          "auroc": 0.7398148148148147,
+          "pixel_auroc": 0.7579969005732075,
+          "aupro": 0.25740679249063303,
+          "f1_operational": 0.6217237524511151,
+          "f1_oracle": 0.8517181520495521,
+          "balanced_accuracy": 0.6916666666666668,
+          "fpr_test_normals": 0.08333333333333333,
+          "memory_mb": 4.6142578125
+        },
+        "transistor": {
+          "auroc": 0.5895833333333333,
+          "pixel_auroc": 0.7469542587417836,
+          "aupro": 0.4744206112285038,
+          "f1_operational": 0.3158169934640523,
+          "f1_oracle": 0.5798941798941799,
+          "balanced_accuracy": 0.5777777777777777,
+          "fpr_test_normals": 0.04444444444444445,
+          "memory_mb": 16.3421630859375
+        },
+        "wood": {
+          "auroc": 0.984795321637427,
+          "pixel_auroc": 0.9003469839261192,
+          "aupro": 0.760407020128012,
+          "f1_operational": 0.9387590449537352,
+          "f1_oracle": 0.972853869205006,
+          "balanced_accuracy": 0.9296783625730994,
+          "fpr_test_normals": 0.03508771929824561,
+          "memory_mb": 19.0338134765625
+        },
+        "zipper": {
+          "auroc": 0.8540791316526611,
+          "pixel_auroc": 0.9253725887292029,
+          "aupro": 0.7798366399068701,
+          "f1_operational": 0.6815939123280664,
+          "f1_oracle": 0.9273294560757757,
+          "balanced_accuracy": 0.6987920168067226,
+          "fpr_test_normals": 0.14583333333333334,
+          "memory_mb": 18.45703125
+        }
+      }
+    },
+    "577cd6a93096": {
+      "study": {
+        "feature": "classic",
+        "reducer": "standardize",
+        "detector": "knn",
+        "resize_size": 256,
+        "crop_size": 224,
+        "letterbox": "auto",
+        "letterbox_fill": 0,
+        "augment_profile": "standard",
+        "augment": true,
+        "augmentation_policy": "per_type",
+        "restoration": [],
+        "val_ratio": 0.2,
+        "threshold_percentile": 95.0,
+        "feature_kwargs": {
+          "window_size": 28,
+          "stride": 14,
+          "glcm_levels": 64,
+          "lbp_radii": [
+            1,
+            2,
+            3
+          ],
+          "lbp_points": 8,
+          "use_hog": true,
+          "use_gabor": true
+        },
+        "reducer_kwargs": {},
+        "detector_kwargs": {}
+      },
+      "per_category": {
+        "cable": {
+          "mean": 0.8140929535232385,
+          "n": 3
+        },
+        "capsule": {
+          "mean": 0.7873952931790985,
+          "n": 3
+        },
+        "grid": {
+          "mean": 0.7429685324422167,
+          "n": 3
+        },
+        "hazelnut": {
+          "mean": 0.976904761904762,
+          "n": 3
+        },
+        "pill": {
+          "mean": 0.7676850336424804,
+          "n": 3
+        },
+        "screw": {
+          "mean": 0.6590831454533033,
+          "n": 3
+        },
+        "tile": {
+          "mean": 0.9407166907166906,
+          "n": 3
+        },
+        "toothbrush": {
+          "mean": 0.8222222222222223,
+          "n": 3
+        },
+        "transistor": {
+          "mean": 0.7904166666666667,
+          "n": 3
+        },
+        "wood": {
+          "mean": 0.9821637426900586,
+          "n": 3
+        },
+        "zipper": {
+          "mean": 0.9501050420168067,
+          "n": 3
+        }
+      },
+      "per_category_all": {
+        "cable": {
+          "auroc": 0.8140929535232385,
+          "pixel_auroc": 0.9063635321148379,
+          "aupro": 0.6799557774487232,
+          "f1_operational": 0.6928373214087499,
+          "f1_oracle": 0.7940009504255313,
+          "balanced_accuracy": 0.7555597201399301,
+          "fpr_test_normals": 0.02873563218390805,
+          "memory_mb": 17.20733642578125
+        },
+        "capsule": {
+          "auroc": 0.7873952931790985,
+          "pixel_auroc": 0.9763487528293496,
+          "aupro": 0.8791553294777933,
+          "f1_operational": 0.5910968198041027,
+          "f1_oracle": 0.9279036819871666,
+          "balanced_accuracy": 0.6374152373354608,
+          "fpr_test_normals": 0.15942028985507248,
+          "memory_mb": 16.82281494140625
+        },
+        "grid": {
+          "auroc": 0.7429685324422167,
+          "pixel_auroc": 0.8220830597848701,
+          "aupro": 0.6149614631748653,
+          "f1_operational": 0.7909907139782302,
+          "f1_oracle": 0.8825672431971645,
+          "balanced_accuracy": 0.6658312447786131,
+          "fpr_test_normals": 0.42857142857142855,
+          "memory_mb": 20.28350830078125
+        },
+        "hazelnut": {
+          "auroc": 0.976904761904762,
+          "pixel_auroc": 0.9342324365030129,
+          "aupro": 0.8543501482930335,
+          "f1_operational": 0.9312561907981755,
+          "f1_oracle": 0.9682267067410906,
+          "balanced_accuracy": 0.9357142857142856,
+          "fpr_test_normals": 0.0,
+          "memory_mb": 30.08880615234375
+        },
+        "pill": {
+          "auroc": 0.7676850336424804,
+          "pixel_auroc": 0.843204382703017,
+          "aupro": 0.7138719079519721,
+          "f1_operational": 0.4927345170858944,
+          "f1_oracle": 0.9165785354710437,
+          "balanced_accuracy": 0.6578923440625569,
+          "fpr_test_normals": 0.012820512820512822,
+          "memory_mb": 20.5718994140625
+        },
+        "screw": {
+          "auroc": 0.6590831454533033,
+          "pixel_auroc": 0.9261539342915256,
+          "aupro": 0.7806301240555941,
+          "f1_operational": 0.26415462811611834,
+          "f1_oracle": 0.8711866902728366,
+          "balanced_accuracy": 0.5147912823666052,
+          "fpr_test_normals": 0.13008130081300814,
+          "memory_mb": 24.609375
+        },
+        "tile": {
+          "auroc": 0.9407166907166906,
+          "pixel_auroc": 0.915132983534401,
+          "aupro": 0.7489835462127045,
+          "f1_operational": 0.8869522274350302,
+          "f1_oracle": 0.9213255360623781,
+          "balanced_accuracy": 0.8845598845598847,
+          "fpr_test_normals": 0.04040404040404041,
+          "memory_mb": 17.68798828125
+        },
+        "toothbrush": {
+          "auroc": 0.8222222222222223,
+          "pixel_auroc": 0.9005488059863819,
+          "aupro": 0.5201636096613277,
+          "f1_operational": 0.7998234580161094,
+          "f1_oracle": 0.8601898718239279,
+          "balanced_accuracy": 0.7722222222222221,
+          "fpr_test_normals": 0.16666666666666666,
+          "memory_mb": 4.6142578125
+        },
+        "transistor": {
+          "auroc": 0.7904166666666667,
+          "pixel_auroc": 0.8056167176776947,
+          "aupro": 0.6400248477127303,
+          "f1_operational": 0.5153573082265782,
+          "f1_oracle": 0.7129317519766958,
+          "balanced_accuracy": 0.6527777777777778,
+          "fpr_test_normals": 0.09444444444444444,
+          "memory_mb": 16.3421630859375
+        },
+        "wood": {
+          "auroc": 0.9821637426900586,
+          "pixel_auroc": 0.9230398527785594,
+          "aupro": 0.8050142583637693,
+          "f1_operational": 0.9374862513894291,
+          "f1_oracle": 0.9662916013863172,
+          "balanced_accuracy": 0.8461988304093566,
+          "fpr_test_normals": 0.2631578947368421,
+          "memory_mb": 19.0338134765625
+        },
+        "zipper": {
+          "auroc": 0.9501050420168067,
+          "pixel_auroc": 0.9632415858072335,
+          "aupro": 0.872805999280223,
+          "f1_operational": 0.8840848115965242,
+          "f1_oracle": 0.9575339460729637,
+          "balanced_accuracy": 0.8644957983193278,
+          "fpr_test_normals": 0.08333333333333333,
+          "memory_mb": 18.45703125
+        }
+      }
+    }
+  },
+  "comparisons": [
+    "summary_compare_20c64a80_vs_577cd6a9.json"
+  ]
+}

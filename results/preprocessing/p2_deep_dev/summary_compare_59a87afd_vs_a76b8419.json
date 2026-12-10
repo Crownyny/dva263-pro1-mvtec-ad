@@ -1,0 +1,239 @@
+{
+  "baseline": "59a87afdaf1e",
+  "candidate": "a76b8419d574",
+  "metrics": {
+    "auroc": {
+      "n_categories": 4,
+      "categories": [
+        "bottle",
+        "carpet",
+        "leather",
+        "metal_nut"
+      ],
+      "baseline_mean": 0.9923633764246306,
+      "candidate_mean": 0.9977324309736416,
+      "mean_diff": 0.005369054549011071,
+      "median_diff": 6.688068485827259e-05,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.016006842619745804,
+        "n": 4
+      },
+      "wins": 2,
+      "losses": 0,
+      "ties": 2,
+      "wilcoxon_p": 0.5,
+      "per_category_diff": {
+        "bottle": 0.0,
+        "carpet": 0.00013376136971654518,
+        "leather": 0.0,
+        "metal_nut": 0.021342456826327738
+      },
+      "wilcoxon_p_holm": 1.0
+    },
+    "aupro": {
+      "n_categories": 4,
+      "categories": [
+        "bottle",
+        "carpet",
+        "leather",
+        "metal_nut"
+      ],
+      "baseline_mean": 0.9353977035041111,
+      "candidate_mean": 0.9492319162911248,
+      "mean_diff": 0.013834212787013744,
+      "median_diff": 0.00039185570091504474,
+      "ci95": {
+        "low": -0.0006123135245817424,
+        "high": 0.04172309618470793,
+        "n": 4
+      },
+      "wins": 3,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.625,
+      "per_category_diff": {
+        "bottle": 0.0007371097093290535,
+        "carpet": 4.660169250103596e-05,
+        "leather": -0.0010621212692186743,
+        "metal_nut": 0.05561526101544356
+      },
+      "wilcoxon_p_holm": 1.0
+    },
+    "pixel_auroc": {
+      "n_categories": 4,
+      "categories": [
+        "bottle",
+        "carpet",
+        "leather",
+        "metal_nut"
+      ],
+      "baseline_mean": 0.9753883533268388,
+      "candidate_mean": 0.9854341755568458,
+      "mean_diff": 0.010045822230006912,
+      "median_diff": 0.0006594854236941505,
+      "ci95": {
+        "low": 5.559790010700727e-05,
+        "high": 0.029195368911511976,
+        "n": 4
+      },
+      "wins": 3,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.25,
+      "per_category_diff": {
+        "bottle": 0.0011884436401953247,
+        "carpet": 0.0001305272071929764,
+        "leather": -1.933140697896185e-05,
+        "metal_nut": 0.03888364947961831
+      },
+      "wilcoxon_p_holm": 1.0
+    },
+    "f1_operational": {
+      "n_categories": 4,
+      "categories": [
+        "bottle",
+        "carpet",
+        "leather",
+        "metal_nut"
+      ],
+      "baseline_mean": 0.9667648543090483,
+      "candidate_mean": 0.9778217419860359,
+      "mean_diff": 0.01105688767698762,
+      "median_diff": 0.009013626467611113,
+      "ci95": {
+        "low": 0.0022332749461950185,
+        "high": 0.01988050040778022,
+        "n": 4
+      },
+      "wins": 4,
+      "losses": 0,
+      "ties": 0,
+      "wilcoxon_p": 0.125,
+      "per_category_diff": {
+        "bottle": 0.0025836614173228023,
+        "carpet": 0.0018828884750672348,
+        "leather": 0.02431740929766102,
+        "metal_nut": 0.015443591517899424
+      },
+      "wilcoxon_p_holm": 0.625
+    },
+    "balanced_accuracy": {
+      "n_categories": 4,
+      "categories": [
+        "bottle",
+        "carpet",
+        "leather",
+        "metal_nut"
+      ],
+      "baseline_mean": 0.9137296529572376,
+      "candidate_mean": 0.9350588983149467,
+      "mean_diff": 0.02132924535770908,
+      "median_diff": 0.0051029962546817464,
+      "ci95": {
+        "low": -0.0005706759512485449,
+        "high": 0.05906191479400752,
+        "n": 4
+      },
+      "wins": 3,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.375,
+      "per_category_diff": {
+        "bottle": 0.008333333333333415,
+        "carpet": 0.0018726591760300781,
+        "leather": 0.078125,
+        "metal_nut": -0.003014011078527168
+      },
+      "wilcoxon_p_holm": 1.0
+    }
+  },
+  "groups": {
+    "texture": {
+      "auroc": {
+        "n_categories": 2,
+        "baseline_mean": 0.9990636704119851,
+        "candidate_mean": 0.9991305510968433,
+        "mean_diff": 6.688068485827259e-05,
+        "wins": 1,
+        "losses": 0
+      },
+      "aupro": {
+        "n_categories": 2,
+        "baseline_mean": 0.956705364942574,
+        "candidate_mean": 0.9561976051542151,
+        "mean_diff": -0.0005077597883588192,
+        "wins": 1,
+        "losses": 1
+      },
+      "pixel_auroc": {
+        "n_categories": 2,
+        "baseline_mean": 0.9901894491665133,
+        "candidate_mean": 0.9902450470666204,
+        "mean_diff": 5.559790010700727e-05,
+        "wins": 1,
+        "losses": 1
+      },
+      "f1_operational": {
+        "n_categories": 2,
+        "baseline_mean": 0.959505183577984,
+        "candidate_mean": 0.972605332464348,
+        "mean_diff": 0.013100148886364127,
+        "wins": 2,
+        "losses": 0
+      },
+      "balanced_accuracy": {
+        "n_categories": 2,
+        "baseline_mean": 0.875923789459604,
+        "candidate_mean": 0.9159226190476191,
+        "mean_diff": 0.03999882958801504,
+        "wins": 2,
+        "losses": 0
+      }
+    },
+    "object": {
+      "auroc": {
+        "n_categories": 2,
+        "baseline_mean": 0.9856630824372761,
+        "candidate_mean": 0.9963343108504399,
+        "mean_diff": 0.010671228413163869,
+        "wins": 1,
+        "losses": 0
+      },
+      "aupro": {
+        "n_categories": 2,
+        "baseline_mean": 0.9140900420656481,
+        "candidate_mean": 0.9422662274280345,
+        "mean_diff": 0.028176185362386308,
+        "wins": 2,
+        "losses": 0
+      },
+      "pixel_auroc": {
+        "n_categories": 2,
+        "baseline_mean": 0.9605872574871643,
+        "candidate_mean": 0.9806233040470711,
+        "mean_diff": 0.020036046559906817,
+        "wins": 2,
+        "losses": 0
+      },
+      "f1_operational": {
+        "n_categories": 2,
+        "baseline_mean": 0.9740245250401127,
+        "candidate_mean": 0.9830381515077238,
+        "mean_diff": 0.009013626467611113,
+        "wins": 2,
+        "losses": 0
+      },
+      "balanced_accuracy": {
+        "n_categories": 2,
+        "baseline_mean": 0.9515355164548713,
+        "candidate_mean": 0.9541951775822743,
+        "mean_diff": 0.0026596611274031234,
+        "wins": 1,
+        "losses": 1
+      }
+    }
+  },
+  "baseline_label": "deep/industrial/global/res224/rest:-",
+  "candidate_label": "deep/standard/per_type/res224/rest:-"
+}

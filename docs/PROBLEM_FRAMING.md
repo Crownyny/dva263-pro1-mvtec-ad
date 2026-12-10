@@ -1,6 +1,6 @@
 # Problem Framing (finalized) — Robust and Efficient One-Class Anomaly Detection on MVTec AD
 
-> Source of truth for the report's **Problem formulation** (15 pts, target 5/Excellent). Supersedes the Supervision-1 draft (`docs/PRO1 Problem Formulation …docx`); the deltas and decisions are summarised in §12–§13. The phase tracker lives in `docs/PROJECT_STATUS.md`.
+> Source of truth for the report's **Problem formulation** (15 pts, target 5/Excellent). Supersedes the Supervision-1 draft (Word file, not committed); the deltas and decisions are summarised in §12–§13. The phase tracker lives in `docs/PROJECT_STATUS.md`.
 
 > **Notation — professor recommendations.** `R1–R6` are the *professor's* recommendations: **R1** cross-validation, **R2** balancing + balanced accuracy, **R3** isolated distortion-type experiments, **R4** unsupervised PCA/ICA clustering, **R5** automated feature selection (DT/XGBoost), **R6** two-stage router pipeline. They are tagged **(professor recommendation R#)** wherever they are used in this document.
 

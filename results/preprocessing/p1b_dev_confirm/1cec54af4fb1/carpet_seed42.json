@@ -1,0 +1,62 @@
+{
+  "config_hash": "1cec54af4fb1",
+  "commit": "efd4d71",
+  "study": {
+    "feature": "classic",
+    "reducer": "standardize",
+    "detector": "knn",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox": "auto",
+    "letterbox_fill": 0,
+    "augment_profile": "standard",
+    "augment": true,
+    "augmentation_policy": "global",
+    "restoration": [],
+    "val_ratio": 0.2,
+    "threshold_percentile": 99.0,
+    "feature_kwargs": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    },
+    "reducer_kwargs": {},
+    "detector_kwargs": {}
+  },
+  "category": "carpet",
+  "seed": 42,
+  "split": "dev",
+  "result": {
+    "auroc": 0.8350722311396468,
+    "f1_operational": {
+      "f1": 0.6906474820143884,
+      "precision": 0.96,
+      "recall": 0.5393258426966292,
+      "threshold": 14.812224054336552
+    },
+    "f1_oracle": {
+      "f1": 0.8900523560209425,
+      "precision": 0.8333333333333334,
+      "recall": 0.9550561797752809,
+      "threshold": 10.835637092590332
+    },
+    "balanced_accuracy": 0.7339486356340289,
+    "threshold": 14.812224054336552,
+    "val_score_mean": 10.47977353845324,
+    "val_score_p99": 14.812224054336552,
+    "num_train": 224,
+    "num_val": 56,
+    "num_test": 117,
+    "memory_mb": 21.533203125,
+    "pixel_auroc": 0.9499541176135133,
+    "aupro": 0.7914237415374539
+  }
+}

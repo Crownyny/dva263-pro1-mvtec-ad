@@ -1,0 +1,531 @@
+{
+  "source": "results/preprocessing/p2_deep_dev",
+  "n_runs": 12,
+  "categories": [
+    "bottle",
+    "carpet",
+    "leather",
+    "metal_nut"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config_hashes": [
+    "a76b8419d574"
+  ],
+  "num_val_per_category": {
+    "bottle": [
+      42
+    ],
+    "carpet": [
+      56
+    ],
+    "leather": [
+      49
+    ],
+    "metal_nut": [
+      44
+    ]
+  },
+  "f1_oracle": {
+    "mean": 0.9928424901219198,
+    "std": 0.00875460732021296,
+    "n": 12
+  },
+  "percentiles": {
+    "90.0": {
+      "f1": {
+        "mean": 0.9677619652383546,
+        "std": 0.026295094128723825,
+        "n": 12
+      },
+      "precision": {
+        "mean": 0.9412543274963535,
+        "std": 0.04865040224917476,
+        "n": 12
+      },
+      "recall": {
+        "mean": 0.997311827956989,
+        "std": 0.004656050557980849,
+        "n": 12
+      },
+      "balanced_accuracy": {
+        "mean": 0.895862353372434,
+        "std": 0.08256482187774998,
+        "n": 12
+      },
+      "fpr_test_normals": {
+        "mean": 0.2055871212121212,
+        "std": 0.16594224885338782,
+        "n": 12
+      },
+      "nominal_fpr": 0.1,
+      "per_category": {
+        "bottle": {
+          "f1": 0.9896233900994934,
+          "precision": 0.9796401515151515,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9666666666666667,
+          "fpr_test_normals": 0.06666666666666667
+        },
+        "carpet": {
+          "f1": 0.9744590564262695,
+          "precision": 0.9502020895294745,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9166666666666666,
+          "fpr_test_normals": 0.16666666666666666
+        },
+        "leather": {
+          "f1": 0.9299681537424512,
+          "precision": 0.8701165894086248,
+          "recall": 1.0,
+          "balanced_accuracy": 0.78125,
+          "fpr_test_normals": 0.4375
+        },
+        "metal_nut": {
+          "f1": 0.976997260685204,
+          "precision": 0.9650584795321637,
+          "recall": 0.989247311827957,
+          "balanced_accuracy": 0.9188660801564028,
+          "fpr_test_normals": 0.15151515151515152
+        }
+      }
+    },
+    "95.0": {
+      "f1": {
+        "mean": 0.9778217419860359,
+        "std": 0.013663082911358202,
+        "n": 12
+      },
+      "precision": {
+        "mean": 0.9637293538196322,
+        "std": 0.02539380888097607,
+        "n": 12
+      },
+      "recall": {
+        "mean": 0.9928315412186381,
+        "std": 0.012672164537393314,
+        "n": 12
+      },
+      "balanced_accuracy": {
+        "mean": 0.9350588983149469,
+        "std": 0.0398047202622584,
+        "n": 12
+      },
+      "fpr_test_normals": {
+        "mean": 0.12271374458874458,
+        "std": 0.0789034927622626,
+        "n": 12
+      },
+      "nominal_fpr": 0.05,
+      "per_category": {
+        "bottle": {
+          "f1": 0.994750656167979,
+          "precision": 0.9895833333333334,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9833333333333334,
+          "fpr_test_normals": 0.03333333333333333
+        },
+        "carpet": {
+          "f1": 0.9834454270918359,
+          "precision": 0.9674675098938774,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9464285714285715,
+          "fpr_test_normals": 0.10714285714285714
+        },
+        "leather": {
+          "f1": 0.9617652378368602,
+          "precision": 0.9265039349072963,
+          "recall": 1.0,
+          "balanced_accuracy": 0.8854166666666666,
+          "fpr_test_normals": 0.22916666666666666
+        },
+        "metal_nut": {
+          "f1": 0.9713256468474686,
+          "precision": 0.9713626371440224,
+          "recall": 0.971326164874552,
+          "balanced_accuracy": 0.9250570218312154,
+          "fpr_test_normals": 0.12121212121212122
+        }
+      }
+    },
+    "97.0": {
+      "f1": {
+        "mean": 0.9798789965052755,
+        "std": 0.011881924905700914,
+        "n": 12
+      },
+      "precision": {
+        "mean": 0.9692714319688654,
+        "std": 0.018125638587201964,
+        "n": 12
+      },
+      "recall": {
+        "mean": 0.9910394265232977,
+        "std": 0.01572574262973497,
+        "n": 12
+      },
+      "balanced_accuracy": {
+        "mean": 0.9434634362053717,
+        "std": 0.030908157409964318,
+        "n": 12
+      },
+      "fpr_test_normals": {
+        "mean": 0.10411255411255409,
+        "std": 0.05692416612361758,
+        "n": 12
+      },
+      "nominal_fpr": 0.03,
+      "per_category": {
+        "bottle": {
+          "f1": 0.994750656167979,
+          "precision": 0.9895833333333334,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9833333333333334,
+          "fpr_test_normals": 0.03333333333333333
+        },
+        "carpet": {
+          "f1": 0.9852665852665852,
+          "precision": 0.9710110677852614,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9523809523809524,
+          "fpr_test_normals": 0.09523809523809523
+        },
+        "leather": {
+          "f1": 0.9718730543802022,
+          "precision": 0.945359956957895,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9166666666666666,
+          "fpr_test_normals": 0.16666666666666666
+        },
+        "metal_nut": {
+          "f1": 0.9676256902063353,
+          "precision": 0.9711313697989715,
+          "recall": 0.96415770609319,
+          "balanced_accuracy": 0.9214727924405345,
+          "fpr_test_normals": 0.12121212121212122
+        }
+      }
+    },
+    "99.0": {
+      "f1": {
+        "mean": 0.9865727372738357,
+        "std": 0.00993366622972195,
+        "n": 12
+      },
+      "precision": {
+        "mean": 0.9873300898077769,
+        "std": 0.009529261752059363,
+        "n": 12
+      },
+      "recall": {
+        "mean": 0.9859713568484864,
+        "std": 0.01603089685715355,
+        "n": 12
+      },
+      "balanced_accuracy": {
+        "mean": 0.9712391957402605,
+        "std": 0.020758872573518078,
+        "n": 12
+      },
+      "fpr_test_normals": {
+        "mean": 0.043492965367965375,
+        "std": 0.03340881931537755,
+        "n": 12
+      },
+      "nominal_fpr": 0.01,
+      "per_category": {
+        "bottle": {
+          "f1": 0.9973333333333333,
+          "precision": 1.0,
+          "recall": 0.9947089947089948,
+          "balanced_accuracy": 0.9973544973544973,
+          "fpr_test_normals": 0.0
+        },
+        "carpet": {
+          "f1": 0.9868167266792588,
+          "precision": 0.9887195603197153,
+          "recall": 0.9850187265917603,
+          "balanced_accuracy": 0.9746522204387373,
+          "fpr_test_normals": 0.03571428571428571
+        },
+        "leather": {
+          "f1": 0.9892663752246295,
+          "precision": 0.978797256238285,
+          "recall": 1.0,
+          "balanced_accuracy": 0.96875,
+          "fpr_test_normals": 0.0625
+        },
+        "metal_nut": {
+          "f1": 0.9728745138581205,
+          "precision": 0.9818035426731079,
+          "recall": 0.96415770609319,
+          "balanced_accuracy": 0.9442000651678072,
+          "fpr_test_normals": 0.07575757575757576
+        }
+      }
+    }
+  },
+  "paired_vs_chosen": {
+    "90.0": {
+      "f1": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.9778217419860359,
+        "candidate_mean": 0.9677619652383546,
+        "mean_diff": -0.010059776747681382,
+        "median_diff": -0.007056818367025985,
+        "ci95": {
+          "low": -0.02512962958792811,
+          "high": 0.0020071177119099504,
+          "n": 4
+        },
+        "wins": 1,
+        "losses": 3,
+        "ties": 0,
+        "wilcoxon_p": 0.375,
+        "per_category_diff": {
+          "bottle": -0.00512726606848557,
+          "carpet": -0.008986370665566401,
+          "leather": -0.031797084094408956,
+          "metal_nut": 0.005671613837735401
+        }
+      },
+      "balanced_accuracy": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.9350588983149467,
+        "candidate_mean": 0.895862353372434,
+        "mean_diff": -0.03919654494251271,
+        "median_diff": -0.0232142857142858,
+        "ci95": {
+          "low": -0.08229166666666665,
+          "high": -0.01142880417073966,
+          "n": 4
+        },
+        "wins": 0,
+        "losses": 4,
+        "ties": 0,
+        "wilcoxon_p": 0.125,
+        "per_category_diff": {
+          "bottle": -0.01666666666666672,
+          "carpet": -0.029761904761904878,
+          "leather": -0.10416666666666663,
+          "metal_nut": -0.0061909416748126
+        }
+      },
+      "fpr_test_normals": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.1227137445887446,
+        "candidate_mean": 0.20558712121212122,
+        "mean_diff": 0.08287337662337663,
+        "median_diff": 0.04642857142857143,
+        "ci95": {
+          "low": 0.031818181818181815,
+          "high": 0.16458333333333333,
+          "n": 4
+        },
+        "wins": 4,
+        "losses": 0,
+        "ties": 0,
+        "wilcoxon_p": 0.125,
+        "per_category_diff": {
+          "bottle": 0.03333333333333333,
+          "carpet": 0.05952380952380952,
+          "leather": 0.20833333333333334,
+          "metal_nut": 0.030303030303030304
+        }
+      }
+    },
+    "97.0": {
+      "f1": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.9778217419860359,
+        "candidate_mean": 0.9798789965052753,
+        "mean_diff": 0.002057254519239493,
+        "median_diff": 0.00091057908737463,
+        "ci95": {
+          "low": -0.002319677937162673,
+          "high": 0.007580862407506522,
+          "n": 4
+        },
+        "wins": 2,
+        "losses": 1,
+        "ties": 1,
+        "wilcoxon_p": 0.75,
+        "per_category_diff": {
+          "bottle": 0.0,
+          "carpet": 0.00182115817474926,
+          "leather": 0.01010781654334203,
+          "metal_nut": -0.0036999566411333173
+        }
+      },
+      "balanced_accuracy": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.9350588983149467,
+        "candidate_mean": 0.9434634362053718,
+        "mean_diff": 0.008404537890425001,
+        "median_diff": 0.0029761904761904656,
+        "ci95": {
+          "low": -0.0017921146953404632,
+          "high": 0.0234375,
+          "n": 4
+        },
+        "wins": 2,
+        "losses": 1,
+        "ties": 1,
+        "wilcoxon_p": 0.5,
+        "per_category_diff": {
+          "bottle": 0.0,
+          "carpet": 0.005952380952380931,
+          "leather": 0.03125,
+          "metal_nut": -0.0035842293906809264
+        }
+      },
+      "fpr_test_normals": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.1227137445887446,
+        "candidate_mean": 0.1041125541125541,
+        "mean_diff": -0.018601190476190476,
+        "median_diff": -0.005952380952380952,
+        "ci95": {
+          "low": -0.046875,
+          "high": 0.0,
+          "n": 4
+        },
+        "wins": 0,
+        "losses": 2,
+        "ties": 2,
+        "wilcoxon_p": 0.5,
+        "per_category_diff": {
+          "bottle": 0.0,
+          "carpet": -0.011904761904761904,
+          "leather": -0.0625,
+          "metal_nut": 0.0
+        }
+      }
+    },
+    "99.0": {
+      "f1": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.9778217419860359,
+        "candidate_mean": 0.9865727372738355,
+        "mean_diff": 0.008750995287799601,
+        "median_diff": 0.0029769883763886007,
+        "ci95": {
+          "low": 0.0020044751548446704,
+          "high": 0.021271522332165532,
+          "n": 4
+        },
+        "wins": 4,
+        "losses": 0,
+        "ties": 0,
+        "wilcoxon_p": 0.125,
+        "per_category_diff": {
+          "bottle": 0.002582677165354319,
+          "carpet": 0.0033712995874228824,
+          "leather": 0.02750113738776927,
+          "metal_nut": 0.001548867010651933
+        }
+      },
+      "balanced_accuracy": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.9350588983149467,
+        "candidate_mean": 0.9712391957402604,
+        "mean_diff": 0.03618029742531373,
+        "median_diff": 0.023683346173378805,
+        "ci95": {
+          "low": 0.016582103678877858,
+          "high": 0.06728576083414797,
+          "n": 4
+        },
+        "wins": 4,
+        "losses": 0,
+        "ties": 0,
+        "wilcoxon_p": 0.125,
+        "per_category_diff": {
+          "bottle": 0.014021164021163934,
+          "carpet": 0.02822364901016583,
+          "leather": 0.08333333333333337,
+          "metal_nut": 0.01914304333659178
+        }
+      },
+      "fpr_test_normals": {
+        "n_categories": 4,
+        "categories": [
+          "bottle",
+          "carpet",
+          "leather",
+          "metal_nut"
+        ],
+        "baseline_mean": 0.1227137445887446,
+        "candidate_mean": 0.04349296536796537,
+        "mean_diff": -0.07922077922077922,
+        "median_diff": -0.05844155844155844,
+        "ci95": {
+          "low": -0.13636363636363635,
+          "high": -0.0393939393939394,
+          "n": 4
+        },
+        "wins": 0,
+        "losses": 4,
+        "ties": 0,
+        "wilcoxon_p": 0.125,
+        "per_category_diff": {
+          "bottle": -0.03333333333333333,
+          "carpet": -0.07142857142857142,
+          "leather": -0.16666666666666666,
+          "metal_nut": -0.045454545454545456
+        }
+      }
+    }
+  }
+}

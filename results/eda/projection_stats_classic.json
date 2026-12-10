@@ -1,0 +1,107 @@
+[
+  {
+    "category": "carpet",
+    "group": "texture",
+    "feature": "classic",
+    "feature_dim": 112,
+    "n_train_images": 40,
+    "n_train_patches": 9000,
+    "n_test_normal_patches": 6300,
+    "n_defect_patches": 824,
+    "defect_fraction_threshold": 0.25,
+    "pca_explained_variance_ratio": [
+      0.18303117156028748,
+      0.07188550382852554
+    ],
+    "patch_1nn_auroc": 0.8480355216520264,
+    "median_1nn_distance": {
+      "test_normal": 9.800661087036133,
+      "defective": 14.709329605102539
+    },
+    "defect_patches_per_type": {
+      "color": 171,
+      "cut": 373,
+      "hole": 194,
+      "metal_contamination": 34,
+      "thread": 52
+    }
+  },
+  {
+    "category": "leather",
+    "group": "texture",
+    "feature": "classic",
+    "feature_dim": 112,
+    "n_train_images": 40,
+    "n_train_patches": 9000,
+    "n_test_normal_patches": 7200,
+    "n_defect_patches": 350,
+    "defect_fraction_threshold": 0.25,
+    "pca_explained_variance_ratio": [
+      0.23511190712451935,
+      0.10787917673587799
+    ],
+    "patch_1nn_auroc": 0.9925714285714287,
+    "median_1nn_distance": {
+      "test_normal": 10.671478748321533,
+      "defective": 42.51474380493164
+    },
+    "defect_patches_per_type": {
+      "color": 30,
+      "cut": 31,
+      "fold": 204,
+      "glue": 78,
+      "poke": 7
+    }
+  },
+  {
+    "category": "bottle",
+    "group": "object",
+    "feature": "classic",
+    "feature_dim": 112,
+    "n_train_images": 40,
+    "n_train_patches": 9000,
+    "n_test_normal_patches": 4500,
+    "n_defect_patches": 1745,
+    "defect_fraction_threshold": 0.25,
+    "pca_explained_variance_ratio": [
+      0.2703336179256439,
+      0.1585666984319687
+    ],
+    "patch_1nn_auroc": 0.9916832855778415,
+    "median_1nn_distance": {
+      "test_normal": 2.532180070877075,
+      "defective": 6.132628440856934
+    },
+    "defect_patches_per_type": {
+      "broken_large": 874,
+      "broken_small": 269,
+      "contamination": 602
+    }
+  },
+  {
+    "category": "metal_nut",
+    "group": "object",
+    "feature": "classic",
+    "feature_dim": 112,
+    "n_train_images": 40,
+    "n_train_patches": 9000,
+    "n_test_normal_patches": 4950,
+    "n_defect_patches": 4384,
+    "defect_fraction_threshold": 0.25,
+    "pca_explained_variance_ratio": [
+      0.4014401435852051,
+      0.0876426175236702
+    ],
+    "patch_1nn_auroc": 0.9418332964683329,
+    "median_1nn_distance": {
+      "test_normal": 4.245874881744385,
+      "defective": 7.572901964187622
+    },
+    "defect_patches_per_type": {
+      "bent": 211,
+      "color": 207,
+      "flip": 3412,
+      "scratch": 554
+    }
+  }
+]

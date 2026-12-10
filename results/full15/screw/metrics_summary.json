@@ -1,0 +1,343 @@
+{
+  "config": {
+    "dataset_root": "./MVTecAD",
+    "categories": [
+      "screw"
+    ],
+    "pca_dims": [
+      128,
+      64
+    ],
+    "n_jobs": 8,
+    "seed": 42,
+    "val_ratio": 0.2,
+    "threshold_percentile": 95.0,
+    "augmentation_policy": "per_type",
+    "n_splits": 5,
+    "compute_pixel_metrics": true,
+    "aupro_fpr_limit": 0.3,
+    "aupro_thresholds": 50,
+    "output_dir": "results/full15/screw",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox_objects": true,
+    "augment": true,
+    "augment_profile": "standard",
+    "augment_strength": 0.5,
+    "preprocess_steps": [],
+    "deep_scales": [
+      1.0
+    ],
+    "deep_layers": [
+      "layer2",
+      "layer3"
+    ],
+    "classic": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    }
+  },
+  "global": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "auroc": {
+        "mean": 0.7036277925804468,
+        "std": 0.0,
+        "min": 0.7036277925804468,
+        "max": 0.7036277925804468,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9281327184024422,
+        "std": 0.0,
+        "min": 0.9281327184024422,
+        "max": 0.9281327184024422,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.789312937507633,
+        "std": 0.0,
+        "min": 0.789312937507633,
+        "max": 0.789312937507633,
+        "n": 1
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": {
+        "mean": 0.8987497437999591,
+        "std": 0.0,
+        "min": 0.8987497437999591,
+        "max": 0.8987497437999591,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9819473783638802,
+        "std": 0.0,
+        "min": 0.9819473783638802,
+        "max": 0.9819473783638802,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9148871674519459,
+        "std": 0.0,
+        "min": 0.9148871674519459,
+        "max": 0.9148871674519459,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": {
+        "mean": 0.8391063742570198,
+        "std": 0.0,
+        "min": 0.8391063742570198,
+        "max": 0.8391063742570198,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9548191841033885,
+        "std": 0.0,
+        "min": 0.9548191841033885,
+        "max": 0.9548191841033885,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.8354888925225039,
+        "std": 0.0,
+        "min": 0.8354888925225039,
+        "max": 0.8354888925225039,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "auroc": {
+        "mean": 0.8032383685181389,
+        "std": 0.0,
+        "min": 0.8032383685181389,
+        "max": 0.8032383685181389,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9558967358643538,
+        "std": 0.0,
+        "min": 0.9558967358643538,
+        "max": 0.9558967358643538,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.8405453165488765,
+        "std": 0.0,
+        "min": 0.8405453165488765,
+        "max": 0.8405453165488765,
+        "n": 1
+      }
+    }
+  },
+  "texture": {},
+  "object": {
+    "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+      "auroc": {
+        "mean": 0.7036277925804468,
+        "std": 0.0,
+        "min": 0.7036277925804468,
+        "max": 0.7036277925804468,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9281327184024422,
+        "std": 0.0,
+        "min": 0.9281327184024422,
+        "max": 0.9281327184024422,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.789312937507633,
+        "std": 0.0,
+        "min": 0.789312937507633,
+        "max": 0.789312937507633,
+        "n": 1
+      }
+    },
+    "WideResNet-50 (1536D)": {
+      "auroc": {
+        "mean": 0.8987497437999591,
+        "std": 0.0,
+        "min": 0.8987497437999591,
+        "max": 0.8987497437999591,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9819473783638802,
+        "std": 0.0,
+        "min": 0.9819473783638802,
+        "max": 0.9819473783638802,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.9148871674519459,
+        "std": 0.0,
+        "min": 0.9148871674519459,
+        "max": 0.9148871674519459,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (128D)": {
+      "auroc": {
+        "mean": 0.8391063742570198,
+        "std": 0.0,
+        "min": 0.8391063742570198,
+        "max": 0.8391063742570198,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9548191841033885,
+        "std": 0.0,
+        "min": 0.9548191841033885,
+        "max": 0.9548191841033885,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.8354888925225039,
+        "std": 0.0,
+        "min": 0.8354888925225039,
+        "max": 0.8354888925225039,
+        "n": 1
+      }
+    },
+    "WideResNet-50 + PCA (64D)": {
+      "auroc": {
+        "mean": 0.8032383685181389,
+        "std": 0.0,
+        "min": 0.8032383685181389,
+        "max": 0.8032383685181389,
+        "n": 1
+      },
+      "pixel_auroc": {
+        "mean": 0.9558967358643538,
+        "std": 0.0,
+        "min": 0.9558967358643538,
+        "max": 0.9558967358643538,
+        "n": 1
+      },
+      "aupro": {
+        "mean": 0.8405453165488765,
+        "std": 0.0,
+        "min": 0.8405453165488765,
+        "max": 0.8405453165488765,
+        "n": 1
+      }
+    }
+  },
+  "categories": {
+    "screw": {
+      "num_train": 320,
+      "num_test": 160,
+      "num_normal_test": 41,
+      "num_anomaly_test": 119,
+      "defect_types": [
+        "manipulated_front",
+        "scratch_head",
+        "scratch_neck",
+        "thread_side",
+        "thread_top"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "auroc": 0.7036277925804468,
+          "dim": 112,
+          "memory_mb": 30.76171875,
+          "extract_time": 60.105897188186646,
+          "score_time": 0.9353463649749756,
+          "f1": {
+            "f1": 0.8613138686126472,
+            "precision": 0.7612903225806451,
+            "recall": 0.9915966386554622,
+            "threshold": 5.600366592407227
+          },
+          "pixel_auroc": 0.9281327184024422,
+          "aupro": 0.789312937507633,
+          "per_defect_auroc": {
+            "manipulated_front": 0.7804878048780488,
+            "scratch_head": 0.6849593495934959,
+            "scratch_neck": 0.8292682926829269,
+            "thread_side": 0.5938494167550371,
+            "thread_top": 0.616118769883351
+          }
+        },
+        "WideResNet-50 (1536D)": {
+          "auroc": 0.8987497437999591,
+          "dim": 1536,
+          "memory_mb": 1470.0,
+          "extract_time": 10.06489086151123,
+          "score_time": 25.20914053916931,
+          "f1": {
+            "f1": 0.9076305220878543,
+            "precision": 0.8692307692307693,
+            "recall": 0.9495798319327731,
+            "threshold": 1.8606024980545044
+          },
+          "pixel_auroc": 0.9819473783638802,
+          "aupro": 0.9148871674519459,
+          "per_defect_auroc": {
+            "manipulated_front": 0.8780487804878049,
+            "scratch_head": 0.8973577235772359,
+            "scratch_neck": 0.9902439024390244,
+            "thread_side": 0.7709437963944856,
+            "thread_top": 0.9501590668080595
+          }
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "auroc": 0.8391063742570198,
+          "dim": 128,
+          "memory_mb": 122.5,
+          "extract_time": 10.06489086151123,
+          "score_time": 6.977264404296875,
+          "f1": {
+            "f1": 0.8905660377353541,
+            "precision": 0.8082191780821918,
+            "recall": 0.9915966386554622,
+            "threshold": 1.1107890605926514
+          },
+          "pixel_auroc": 0.9548191841033885,
+          "aupro": 0.8354888925225039,
+          "per_defect_auroc": {
+            "manipulated_front": 0.8485772357723577,
+            "scratch_head": 0.7327235772357724,
+            "scratch_neck": 0.9697560975609756,
+            "thread_side": 0.7550371155885471,
+            "thread_top": 0.8822905620360552
+          }
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "auroc": 0.8032383685181389,
+          "dim": 64,
+          "memory_mb": 61.25,
+          "extract_time": 10.06489086151123,
+          "score_time": 6.281410217285156,
+          "f1": {
+            "f1": 0.8846153846148881,
+            "precision": 0.8156028368794326,
+            "recall": 0.9663865546218487,
+            "threshold": 0.9068542122840881
+          },
+          "pixel_auroc": 0.9558967358643538,
+          "aupro": 0.8405453165488765,
+          "per_defect_auroc": {
+            "manipulated_front": 0.8018292682926829,
+            "scratch_head": 0.7012195121951219,
+            "scratch_neck": 0.9434146341463415,
+            "thread_side": 0.7465535524920466,
+            "thread_top": 0.8154825026511134
+          }
+        }
+      }
+    }
+  }
+}

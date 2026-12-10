@@ -1,0 +1,324 @@
+{
+  "baseline": "241dd641aa06",
+  "candidate": "577cd6a93096",
+  "metrics": {
+    "auroc": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.7730529099976262,
+      "candidate_mean": 0.8394321894961404,
+      "mean_diff": 0.06637927949851428,
+      "median_diff": 0.04179160419790118,
+      "ci95": {
+        "low": 0.03280001762338683,
+        "high": 0.10443531433510306,
+        "n": 11
+      },
+      "wins": 10,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.001953125,
+      "per_category_diff": {
+        "cable": 0.04179160419790118,
+        "capsule": 0.16101582236404732,
+        "grid": 0.005012531328320913,
+        "hazelnut": 0.01333333333333342,
+        "pill": 0.033824331696672205,
+        "screw": 0.034706565553050406,
+        "tile": 0.06385281385281372,
+        "toothbrush": 0.0824074074074076,
+        "transistor": 0.2008333333333333,
+        "wood": -0.0026315789473684292,
+        "zipper": 0.09602591036414554
+      },
+      "wilcoxon_p_holm": 0.0078125
+    },
+    "aupro": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.6453856313375957,
+      "candidate_mean": 0.7372651828757033,
+      "mean_diff": 0.09187955153810753,
+      "median_diff": 0.08653804169661772,
+      "ci95": {
+        "low": 0.056086306910194776,
+        "high": 0.13387600235256017,
+        "n": 11
+      },
+      "wins": 11,
+      "losses": 0,
+      "ties": 0,
+      "wilcoxon_p": 0.0009765625,
+      "per_category_diff": {
+        "cable": 0.04990473848028343,
+        "capsule": 0.0569522876176356,
+        "grid": 0.09088807014169575,
+        "hazelnut": 0.000868429360073697,
+        "pill": 0.10587520715333043,
+        "screw": 0.05371064120551505,
+        "tile": 0.08653804169661772,
+        "toothbrush": 0.26275681717069466,
+        "transistor": 0.16560423648422645,
+        "wood": 0.044607238235757296,
+        "zipper": 0.09296935937335282
+      },
+      "wilcoxon_p_holm": 0.0048828125
+    },
+    "pixel_auroc": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.8591030397804893,
+      "candidate_mean": 0.901451458546444,
+      "mean_diff": 0.04234841876595463,
+      "median_diff": 0.0378689970780306,
+      "ci95": {
+        "low": 0.02402889199840971,
+        "high": 0.06578755824600857,
+        "n": 11
+      },
+      "wins": 10,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.001953125,
+      "per_category_diff": {
+        "cable": 0.021068113115108922,
+        "capsule": 0.017379134673945695,
+        "grid": 0.047760659021480745,
+        "hazelnut": -0.001244725835778615,
+        "pill": 0.0551980485455843,
+        "screw": 0.017747093471496056,
+        "tile": 0.04614805315410753,
+        "toothbrush": 0.14255190541317442,
+        "transistor": 0.058662458935911155,
+        "wood": 0.02269286885244015,
+        "zipper": 0.0378689970780306
+      },
+      "wilcoxon_p_holm": 0.0078125
+    },
+    "f1_operational": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.5654286855038779,
+      "candidate_mean": 0.7078885679868129,
+      "mean_diff": 0.1424598824829349,
+      "median_diff": 0.13521907372775444,
+      "ci95": {
+        "low": 0.0951796385920858,
+        "high": 0.18817635565255023,
+        "n": 11
+      },
+      "wins": 10,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.001953125,
+      "per_category_diff": {
+        "cable": 0.09091401929824106,
+        "capsule": 0.2583874130486998,
+        "grid": 0.13452973973842586,
+        "hazelnut": 0.03676694348634746,
+        "pill": 0.13521907372775444,
+        "screw": 0.09083482242221194,
+        "tile": 0.24154856955893145,
+        "toothbrush": 0.17809970556499433,
+        "transistor": 0.19954031476252593,
+        "wood": -0.0012727935643060961,
+        "zipper": 0.20249089926845776
+      },
+      "wilcoxon_p_holm": 0.0078125
+    },
+    "balanced_accuracy": {
+      "n_categories": 11,
+      "categories": [
+        "cable",
+        "capsule",
+        "grid",
+        "hazelnut",
+        "pill",
+        "screw",
+        "tile",
+        "toothbrush",
+        "transistor",
+        "wood",
+        "zipper"
+      ],
+      "baseline_mean": 0.6839737811814289,
+      "candidate_mean": 0.7443144206987291,
+      "mean_diff": 0.06034063951730022,
+      "median_diff": 0.06078377886888542,
+      "ci95": {
+        "low": 0.019412828436439555,
+        "high": 0.09926499343481059,
+        "n": 11
+      },
+      "wins": 10,
+      "losses": 1,
+      "ties": 0,
+      "wilcoxon_p": 0.0244140625,
+      "per_category_diff": {
+        "cable": 0.05466016991504252,
+        "capsule": 0.08569339183619207,
+        "grid": 0.028822055137844638,
+        "hazelnut": 0.030952380952380842,
+        "pill": 0.06078377886888542,
+        "screw": 0.0023570403771263626,
+        "tile": 0.1626984126984128,
+        "toothbrush": 0.08055555555555538,
+        "transistor": 0.07500000000000007,
+        "wood": -0.08347953216374282,
+        "zipper": 0.16570378151260512
+      },
+      "wilcoxon_p_holm": 0.0244140625
+    }
+  },
+  "groups": {
+    "texture": {
+      "auroc": {
+        "n_categories": 3,
+        "baseline_mean": 0.8665383998717333,
+        "candidate_mean": 0.8886163219496553,
+        "mean_diff": 0.022077922077922068,
+        "wins": 2,
+        "losses": 1
+      },
+      "aupro": {
+        "n_categories": 3,
+        "baseline_mean": 0.6489753058924227,
+        "candidate_mean": 0.7229864225837797,
+        "mean_diff": 0.07401111669135692,
+        "wins": 3,
+        "losses": 0
+      },
+      "pixel_auroc": {
+        "n_categories": 3,
+        "baseline_mean": 0.8478847716899339,
+        "candidate_mean": 0.8867519653659435,
+        "mean_diff": 0.03886719367600947,
+        "wins": 3,
+        "losses": 0
+      },
+      "f1_operational": {
+        "n_categories": 3,
+        "baseline_mean": 0.7468745590232128,
+        "candidate_mean": 0.8718097309342299,
+        "mean_diff": 0.12493517191101706,
+        "wins": 2,
+        "losses": 1
+      },
+      "balanced_accuracy": {
+        "n_categories": 3,
+        "baseline_mean": 0.7628496746917799,
+        "candidate_mean": 0.7988633199159514,
+        "mean_diff": 0.03601364522417153,
+        "wins": 2,
+        "losses": 1
+      }
+    },
+    "object": {
+      "auroc": {
+        "n_categories": 8,
+        "baseline_mean": 0.7379958512948359,
+        "candidate_mean": 0.8209881398260723,
+        "mean_diff": 0.08299228853123637,
+        "wins": 8,
+        "losses": 0
+      },
+      "aupro": {
+        "n_categories": 8,
+        "baseline_mean": 0.6440395033795356,
+        "candidate_mean": 0.7426197179851746,
+        "mean_diff": 0.09858021460563901,
+        "wins": 8,
+        "losses": 0
+      },
+      "pixel_auroc": {
+        "n_categories": 8,
+        "baseline_mean": 0.8633098903144475,
+        "candidate_mean": 0.9069637684891316,
+        "mean_diff": 0.043653878174684066,
+        "wins": 7,
+        "losses": 1
+      },
+      "f1_operational": {
+        "n_categories": 8,
+        "baseline_mean": 0.49738648293412746,
+        "candidate_mean": 0.6464181318815316,
+        "mean_diff": 0.1490316489474041,
+        "wins": 8,
+        "losses": 0
+      },
+      "balanced_accuracy": {
+        "n_categories": 8,
+        "baseline_mean": 0.6543953211150473,
+        "candidate_mean": 0.7238585834922708,
+        "mean_diff": 0.06946326237722347,
+        "wins": 8,
+        "losses": 0
+      }
+    }
+  },
+  "g2_decision": {
+    "rule": "candidate non-inferior to baseline on held-out: lower 95% bootstrap CI of (candidate - baseline) > -0.01 for both image AUROC and AUPRO",
+    "margin": 0.01,
+    "per_metric": {
+      "auroc": {
+        "ci95_low": 0.03280001762338683,
+        "non_inferior": true
+      },
+      "aupro": {
+        "ci95_low": 0.056086306910194776,
+        "non_inferior": true
+      }
+    },
+    "confirmed": true
+  },
+  "baseline_label": "classic/industrial/global/res224/rest:-",
+  "candidate_label": "classic/standard/per_type/res224/rest:-"
+}

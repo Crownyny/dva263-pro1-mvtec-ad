@@ -1,2 +1,6 @@
 # Development / test dependencies (not required to run the pipeline)
 pytest>=7.0
+# Report build (Markdown/LaTeX -> DOCX; PDF via tectonic)
+pypandoc>=1.17
+pypandoc-binary>=1.17
+python-docx>=1.2

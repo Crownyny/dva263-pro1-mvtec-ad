@@ -1,0 +1,111 @@
+{
+  "config_hash": "577cd6a93096",
+  "commit": "2783622",
+  "study": {
+    "feature": "classic",
+    "reducer": "standardize",
+    "detector": "knn",
+    "resize_size": 256,
+    "crop_size": 224,
+    "letterbox": "auto",
+    "letterbox_fill": 0,
+    "augment_profile": "standard",
+    "augment": true,
+    "augmentation_policy": "per_type",
+    "restoration": [],
+    "val_ratio": 0.2,
+    "threshold_percentile": 95.0,
+    "feature_kwargs": {
+      "window_size": 28,
+      "stride": 14,
+      "glcm_levels": 64,
+      "lbp_radii": [
+        1,
+        2,
+        3
+      ],
+      "lbp_points": 8,
+      "use_hog": true,
+      "use_gabor": true
+    },
+    "reducer_kwargs": {},
+    "detector_kwargs": {}
+  },
+  "category": "toothbrush",
+  "seed": 43,
+  "split": "heldout",
+  "result": {
+    "auroc": 0.8305555555555555,
+    "f1_operational": {
+      "f1": 0.8070175438596491,
+      "precision": 0.8518518518518519,
+      "recall": 0.7666666666666667,
+      "threshold": 5.612518930435181
+    },
+    "f1_oracle": {
+      "f1": 0.870967741935484,
+      "precision": 0.84375,
+      "recall": 0.9,
+      "threshold": 5.507238864898682
+    },
+    "balanced_accuracy": 0.7166666666666667,
+    "fpr_test_normals": 0.3333333333333333,
+    "threshold": 5.612518930435181,
+    "threshold_percentile": 95.0,
+    "val_score_mean": 5.273869276046753,
+    "val_score_p99": 5.612518930435181,
+    "num_train": 48,
+    "num_val": 12,
+    "num_test": 42,
+    "memory_mb": 4.6142578125,
+    "thresholds": {
+      "90.0": {
+        "threshold": 5.565794324874878,
+        "f1_operational": {
+          "f1": 0.793103448275862,
+          "precision": 0.8214285714285714,
+          "recall": 0.7666666666666667,
+          "threshold": 5.565794324874878
+        },
+        "balanced_accuracy": 0.675,
+        "fpr_test_normals": 0.4166666666666667
+      },
+      "95.0": {
+        "threshold": 5.612518930435181,
+        "f1_operational": {
+          "f1": 0.8070175438596491,
+          "precision": 0.8518518518518519,
+          "recall": 0.7666666666666667,
+          "threshold": 5.612518930435181
+        },
+        "balanced_accuracy": 0.7166666666666667,
+        "fpr_test_normals": 0.3333333333333333
+      },
+      "97.0": {
+        "threshold": 5.634550275802613,
+        "f1_operational": {
+          "f1": 0.8070175438596491,
+          "precision": 0.8518518518518519,
+          "recall": 0.7666666666666667,
+          "threshold": 5.634550275802613
+        },
+        "balanced_accuracy": 0.7166666666666667,
+        "fpr_test_normals": 0.3333333333333333
+      },
+      "99.0": {
+        "threshold": 5.656581621170044,
+        "f1_operational": {
+          "f1": 0.8070175438596491,
+          "precision": 0.8518518518518519,
+          "recall": 0.7666666666666667,
+          "threshold": 5.656581621170044
+        },
+        "balanced_accuracy": 0.7166666666666667,
+        "fpr_test_normals": 0.3333333333333333
+      }
+    },
+    "pixel_auroc": 0.9031247599060226,
+    "aupro": 0.5261196465082615,
+    "elapsed_s": 18.904351347002375
+  }
+}
