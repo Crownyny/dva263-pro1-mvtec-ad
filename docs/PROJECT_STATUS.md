@@ -76,7 +76,7 @@
 
 ## Phase 4 — Feature selection / dimensionality reduction ✅
 
-- **Implemented:** PCA reducer `src/memory_bank.py:fit_pca_reducer`, exposed via `--pca-dims` (128/64), trained on train only; random-forest importance + top-k retraining in `scripts/run_feature_analysis.py`.
+- **Implemented:** PCA reducer `src/memory_bank.py:fit_pca_reducer`, exposed via `--pca-dims` (128/64), trained on train only; random-forest importance + top-k retraining in `scripts/run_feature_analysis.py`. **Latency** measured per image in `scripts/benchmark_latency.py` (hardware recorded in the JSON): classical 874 ms / 27 MB, deep 138 ms / 1286 MB, PCA-128 47 ms / 107 MB, coreset 23 ms / 12 MB on an AMD Ryzen 7 7735HS + RTX 4050 Laptop.
 - **Evidence:** `results/feature_analysis/feature_selection.json` (top-5 of 224 pooled features reach AUROC 0.949-1.000) and `cluster_projection.json` / clustering ARI ≈ 0. Supervised selection uses test labels and is reported as feature relevance only, never to fit the detector.
 
 ## Phase 5 — ML modeling / application 🟢
@@ -111,7 +111,7 @@
 
 ## Phase 8 — Discussion, limitations, ethics, future work ✅
 
-- **Implemented:** report §V covers interpretation (held-out gain, H1 disconfirmation, size effect, compression), limitations (single dataset, synthetic corruptions, one seed for the 15-cat benchmark, no held-out deep run, frozen backbone, known category), ethics (false negatives vs false positives; observed 12.8% FPR at nominal 5%) and future work (real degraded images, generalist backbones, domain adaptation, per-condition calibration).
+- **Implemented:** report §V covers interpretation (held-out gain, H1 disconfirmation, size effect, compression), limitations (single dataset, synthetic corruptions, one seed for the 15-cat benchmark, no held-out deep run, frozen backbone, known category), a dedicated **Ethics and data** paragraph (MVTec AD is CC BY-NC-SA 4.0, non-commercial use, no external data, no personal data, deployment harm, compute cost), a **deployment paragraph** (coreset when memory or latency bind; industrial augmentation when the camera or part can move; calibrate per condition) and future work.
 
 ## Phase 9 — Report ✅
 
