@@ -103,6 +103,7 @@ result = PROTOCOLS["routed"](router, detectors).run(dataset, metrics)
 ```
 - Adds a router + a routing protocol; per-category detectors are unchanged.
 - Router uses **category labels** (metadata), not defect labels → no one-class leakage, but must be justified and the protocol change disclosed.
+- Routed scores are **calibrated per category** with a z-score fitted on a held-out normal split (`--calib-ratio`, default 0.2). Pooling raw scores from different banks compares incommensurable scales; without calibration the pooled AUROC is not interpretable even with a perfect router. Calibration sees normal training images only.
 
 ## Refactor plan (branch `refactor/pipeline-ports`)
 
@@ -141,7 +142,7 @@ result = PROTOCOLS["routed"](router, detectors).run(dataset, metrics)
 | Single-category runner over the seams | `run_pipeline.py` | ✅ exact regression on `carpet` (classic 0.7829, deep 0.9992) |
 | Category router (E / R6) | `src/routers.py` | ✅ `NearestCentroidRouter` |
 | Leave-one-category-out (D) | `run_cross_category.py` | ✅ runs; weak generalization (bottle held-out AUROC 0.26) — extension |
-| Two-stage router→detector (E / R6) | `run_two_stage.py` | ✅ runs; router 0.708 / AUROC 0.56 on 3 cats — extension |
+| Two-stage router→detector (E / R6) | `run_two_stage.py` | ✅ router 1.000, pooled AUROC 0.930→0.971 after per-category calibration (5 cats) — extension |
 | `evaluate_category` rewiring to `build_pipeline` | `src/evaluate.py` | ⏳ not done (kept intact to avoid regressions) |
 
 > The legacy `evaluate_category` path is deliberately left untouched. The new runner/add-ons are additive; rewiring the legacy path is a separate, regression-gated step.

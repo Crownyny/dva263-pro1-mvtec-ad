@@ -152,6 +152,48 @@ class DeepExtractor:
         out = self.model(tensor.to(self.device))
         return out[0].reshape(-1, self.output_dim).cpu().numpy()
 
+    @torch.no_grad()
+    def extract_many(
+        self,
+        samples: Sequence[Any],
+        n_jobs: int = 1,
+        stack: bool = True,
+        batch_size: int = 16,
+    ):
+        """Batched extraction on the device.
+
+        ``n_jobs`` is accepted for API parity with :class:`ClassicalExtractor` and
+        deliberately ignored: batching already saturates the GPU, and a joblib
+        pool would replicate the backbone once per worker (out-of-memory on a
+        6 GB card). The frozen backbone runs in eval mode, so batch composition
+        does not change the result; see ``tests/test_deep_batching.py``.
+        """
+        if len(samples) == 0:
+            empty = np.zeros((0, 0, self.output_dim), dtype=np.float32)
+            if stack:
+                return empty.reshape(-1, self.output_dim)
+            return []
+
+        tensors = []
+        for sample in samples:
+            tensor = sample["deep_tensor"] if isinstance(sample, dict) else sample
+            if tensor.dim() == 3:  # (C, H, W) -> (H, W, C) friendly batch entry
+                tensor = tensor.unsqueeze(0)
+            tensors.append(tensor[0])
+
+        chunks = []
+        for start in range(0, len(tensors), batch_size):
+            batch = torch.stack(tensors[start : start + batch_size]).to(self.device)
+            out = self.model(batch)
+            chunks.append(out.reshape(out.shape[0], -1, self.output_dim).cpu().numpy())
+
+        array = np.concatenate(chunks, axis=0)
+        if stack:
+            # Match ClassicalExtractor: (num_samples * num_patches, dim), which is
+            # what Pipeline.fit/reducers expect.
+            return array.reshape(-1, self.output_dim)
+        return list(array)
+
 
 # --------------------------------------------------------------------------- #
 # Detectors (framings B/E) — KNNBank and MahalanobisDetector already conform;

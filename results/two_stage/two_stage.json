@@ -1,0 +1,87 @@
+{
+  "config_hash": "8aa264375d46",
+  "commit": "cedb271-dirty",
+  "study": {
+    "categories": [
+      "carpet",
+      "leather",
+      "bottle",
+      "metal_nut",
+      "grid"
+    ],
+    "feature": "deep",
+    "reducer": "standardize",
+    "detector": "knn",
+    "calib_ratio": 0.2,
+    "seed": 42
+  },
+  "categories": [
+    "carpet",
+    "leather",
+    "bottle",
+    "metal_nut",
+    "grid"
+  ],
+  "feature": "deep",
+  "detector": "knn",
+  "result": {
+    "router_accuracy": 1.0,
+    "routed_to": {
+      "carpet": 117,
+      "leather": 124,
+      "bottle": 83,
+      "metal_nut": 115,
+      "grid": 78
+    },
+    "overall_auroc": 0.9713796376542447,
+    "overall_auroc_calibrated": 0.9713796376542447,
+    "overall_auroc_raw": 0.9298213032891751,
+    "f1": {
+      "f1": 0.9633507853398146,
+      "precision": 0.9945945945945946,
+      "recall": 0.934010152284264,
+      "threshold": 1.2096812954851057
+    },
+    "per_category_auroc": {
+      "carpet": 0.9987961476725522,
+      "leather": 1.0,
+      "bottle": 1.0,
+      "metal_nut": 0.9868035190615836,
+      "grid": 0.8989139515455304
+    },
+    "calibration": {
+      "carpet": {
+        "n_bank": 224,
+        "n_calib": 56,
+        "mu": 58.21574231556484,
+        "sigma": 10.596552235869742
+      },
+      "leather": {
+        "n_bank": 196,
+        "n_calib": 49,
+        "mu": 57.42209960003289,
+        "sigma": 12.356503576909974
+      },
+      "bottle": {
+        "n_bank": 167,
+        "n_calib": 42,
+        "mu": 32.14687878744943,
+        "sigma": 6.808623375020335
+      },
+      "metal_nut": {
+        "n_bank": 176,
+        "n_calib": 44,
+        "mu": 38.274071129885584,
+        "sigma": 5.748678875650397
+      },
+      "grid": {
+        "n_bank": 211,
+        "n_calib": 53,
+        "mu": 71.61644672897627,
+        "sigma": 15.437140054421388
+      }
+    },
+    "num_test": 517,
+    "score_scale": "per-category z-score (normal validation holdout)"
+  }
+}

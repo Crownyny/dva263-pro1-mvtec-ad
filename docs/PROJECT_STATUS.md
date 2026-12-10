@@ -26,7 +26,7 @@
 | 6 | Validation of learning | ✅ Done · held-out G2, robustness, R1 CV (40 folds), R3 isolated distortion | Evaluation & Interpretation (15) | `src/metrics.py`, `src/experiment.py`, `scripts/run_cv.py`, `scripts/run_isolated_distortion.py` | `results/evaluation/cv/`, `results/evaluation/isolated/`, `results/preprocessing/p2_heldout/` |
 | 7 | Visualization & result analysis | ✅ Done · per-defect and defect-size error analysis | Evaluation / Discussion | `scripts/analyze_defect_size.py`, notebooks | `results/full15/size_analysis.json`, `results/eda/figures/` |
 | 8 | Discussion, limitations, ethics, future work | ✅ Done | Discussion & Conclusions (15) | — | report §V; `docs/phases/PHASE_3_evaluation.md` |
-| 9 | Report writing | ✅ Done · IEEEtran, 8 pages, 4,443 words, 17 refs | Research & refs (10) + Presentation (10) | `report/DVA263_PRO1_Group_3.tex`, `report/build_report.py` | `report/DVA263_PRO1_Group_3.{tex,pdf,docx}` |
+| 9 | Report writing | ✅ Done · IEEEtran, 7 pages, 4,429 words, 17 refs | Research & refs (10) + Presentation (10) | `report/DVA263_PRO1_Group_3.tex`, `report/build_report.py` | `report/DVA263_PRO1_Group_3.{tex,pdf,docx}` |
 | 10 | Packaging & reproducibility | 🟢 Implemented | Report presentation (10) | `requirements*.txt`, `setup_env.sh`, `configs/`, `scripts/`, `tests/` | `README.md`, `pytest` |
 
 ---
@@ -86,8 +86,10 @@
   - `scripts/run_phase3.py` compares 10 detectors on shared features/split (kNN, coreset, Mahalanobis, OCSVM, IForest, static, rank-fusion, feature-fusion). CLI: `--methods`, `--coreset-size`, `--coreset-candidates`, `--fusion-*`, `--resume`.
   - **Composable pipeline** for framings A/B/C: `src/ports.py`, `src/adapters.py`, `src/registry.py`, `src/pipeline.py`; add-ons D/E via `src/routers.py` + `scripts/run_cross_category.py` / `scripts/run_two_stage.py` (see `docs/ARCHITECTURE.md`, `docs/phases/PHASE_R1_pipeline_seams.md`).
 - **Evidence:** `results/phase3/{bottle,carpet,metal_nut}_methods.json`.
-- **Gap:** no explicit **cascade**; the two-stage router exists only as a weak initial add-on (professor recommendation **R6**).
-- **Next:** add cascade; improve the router add-on (supervised router / deep stage-2).
+- **Gap:** no explicit **cascade** (pre-filter + deep stage-2).
+- **R6 closed (§2026-12-10):** the two-stage router now calibrates each category's score with a z-score fitted on a held-out normal split — pooling raw scores across banks compares incommensurable scales (calibration means range from 32 on `bottle` to 72 on `grid`). With deep features the router is exact (1.000) on five categories and pooled AUROC rises from **0.930 raw to 0.971 calibrated**; per-category AUROC stays 0.987–1.000. Evidence: `results/two_stage/two_stage.json`.
+- **Caveat:** the router was tested on five visually distinct categories, so 1.000 is an upper bound, not a general routing estimate; the protocol change (category no longer assumed known) is disclosed.
+- **Next:** add cascade if time allows.
 
 ## Phase 6 — Validation of learning ✅
 
@@ -95,10 +97,11 @@
 - **Evidence:** `results/metrics_summary.json` etc.
 - **Full 15-category benchmark done:** classical 0.860, deep 0.967, PCA-128 0.959, PCA-64 0.950 image AUROC; AUPRO 0.764/0.915/0.901/0.893; per-category in `results/full15/summary_full15.json` and report Table II/Appendix C.
 - **Held-out G2 + deep + robustness done:** see `docs/phases/PHASE_2_preprocessing.md` §3l–§3n.
-- **R1 cross-validation done:** 40 folds (4 dev categories x 2 seeds x 5 folds) → `results/evaluation/cv/2440b62f0073/cv_summary.json`; macro AUROC 0.894, fold SD ≤0.020.
+- **R1 cross-validation done (both representations):** 40 folds each (4 dev categories × 2 seeds × 5 folds) → classic `results/evaluation/cv/496cabb8d007/cv_summary.json` (macro AUROC **0.894**, fold SD ≤0.020) and deep `results/evaluation/cv/d0eebc65b529/cv_summary.json` (macro AUROC **0.997**, SD ≤0.002). The deep 1-NN now runs on GPU (`--detector-device auto`, recorded in the config hash); the earlier attempt stalled because it scored on CPU. The classic re-run reproduces the previously published numbers exactly, so the caching refactor changed nothing.
 - **R3 isolated distortion done:** 8 conditions → `results/evaluation/isolated/`; distortion-specific training restores robustness but can destroy clean detection (0.378, 0.418).
 - **Error analysis done:** per defect type and per defect-size tercile → `results/full15/size_analysis.json`.
 - **Phase doc:** `docs/phases/PHASE_3_evaluation.md`.
+- **Phase doc (R1/R6 closure):** `docs/phases/PHASE_11_cv_deep_and_r6_calibration.md`.
 
 ## Phase 7 — Visualization & result analysis ✅
 
@@ -111,7 +114,7 @@
 
 ## Phase 9 — Report ✅
 
-- **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,448 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
+- **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,429 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
 - **Content:** Abstract, Introduction (RQ1–RQ4, H1–H4, contributions), Background & related work, Methodology (data/protocol, preprocessing, features, detector, evaluation), Results (EDA, preprocessing selection, full benchmark, compression, deep confirmation, robustness, feature & error analysis), Discussion (incl. limitations, ethics), Conclusion, References, Appendices (tried-and-discarded, reproducibility, per-category table).
 - **Problem-to-solution thread:** the Introduction states the proposed solution and how success is defined, §V assesses O1–O7 (O3 partly met, O4 not met), and the Conclusion is structured as problem → solution → evidence → verdict.
 - **Scope notes are explicit in the text:** one seed for the 15-category benchmark; robustness on four development categories at one seed is descriptive; the percentile choice is disclosed as development-selected.
@@ -133,12 +136,12 @@
 
 | ID | Recommendation | Status | Where it lands |
 |---|---|---|---|
-| R1 | Cross-validation on hybrid + AD models | ✅ 40-fold CV (`scripts/run_cv.py`), `results/evaluation/cv/` | Phase 6 |
+| R1 | Cross-validation on the two representations (same 1-NN detector) | ✅ 40 folds per representation (`scripts/run_cv.py --feature {classic,deep}`); fusion add-ons are not cross-validated | Phase 6 |
 | R2 | Balance classes + balanced accuracy | ✅ Balanced accuracy reported (held-out table, CV) | Phase 6 |
 | R3 | Isolated distortion-type experiments | ✅ 8 conditions, train and test side (`scripts/run_isolated_distortion.py`) | Phase 6 |
 | R4 | Unsupervised PCA/ICA clustering | ✅ PCA/ICA + k-means, ARI ≈ 0 (`scripts/run_feature_analysis.py`) | Phase 4 |
 | R5 | Automated feature selection (DT/XGBoost) | ✅ Random-forest importance + top-k (XGBoost dropped: not needed) | Phase 4 |
-| R6 | Two-stage pipeline (router → detector) | 🟡 Initial add-on `scripts/run_two_stage.py` (weak: router 0.708 / AUROC 0.56 on 3 cats) | Phase 5 · `feat/two-stage` |
+| R6 | Two-stage pipeline (router → detector) | ✅ Implemented with per-category score calibration (router 1.000, pooled AUROC 0.930 raw → **0.971** calibrated, 5 cats) — `results/two_stage/` | Phase 5 |
 
 ---
 

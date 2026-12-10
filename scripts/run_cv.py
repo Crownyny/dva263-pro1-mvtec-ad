@@ -68,6 +68,9 @@ def main() -> None:
                    help="extract patch features once per (category, seed) and reuse them across folds")
     p.add_argument("--no-cache-features", dest="cache_features", action="store_false")
     p.add_argument("--n-jobs", type=int, default=8)
+    p.add_argument("--detector-device", choices=["auto", "cpu"], default="auto",
+                   help="Device for the 1-NN bank. 'auto' uses CUDA when available: the deep "
+                        "bank holds ~1 GB of float32 patches and dominates runtime.")
     p.add_argument("--output-dir", default="./results/evaluation/cv")
     args = p.parse_args()
 
@@ -76,6 +79,7 @@ def main() -> None:
     resize = int(config.get("resize_size", 256))
     crop = int(config.get("crop_size", 224))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    detector_device = device if args.detector_device == "auto" else torch.device("cpu")
 
     feature_kwargs = (
         dict(config.get("classic", {})) if args.feature == "classic"
@@ -96,6 +100,7 @@ def main() -> None:
         "resize_size": resize, "crop_size": crop,
         "augment_profile": config.get("augment_profile"),
         "augmentation_policy": config.get("augmentation_policy"),
+        "detector_device": str(detector_device),
     }
     config_hash = _sid(json.dumps(study, sort_keys=True))
     out_dir = Path(args.output_dir) / config_hash
@@ -145,7 +150,7 @@ def main() -> None:
             # deterministic per sample index, so the cached train bank is identical to
             # re-extracting inside every fold, and the clean copy is what validation uses.
             cache = None
-            if args.cache_features and args.feature == "classic":
+            if args.cache_features:
                 cache = True
                 train_aug = extractor.extract_many(
                     [full_train[i] for i in range(len(full_train))], n_jobs=args.n_jobs, stack=False
@@ -168,7 +173,8 @@ def main() -> None:
                     bank = np.vstack([train_aug[i] for i in train_idx])
                     reducer = reducer_factory()
                     reduced = reducer.fit_transform(bank)
-                    detector = detector_cls(torch.from_numpy(np.ascontiguousarray(reduced)))
+                    bank_tensor = torch.from_numpy(np.ascontiguousarray(reduced)).to(detector_device)
+                    detector = detector_cls(bank_tensor)
                     val_scores = []
                     for i in val_idx:
                         sc, _ = detector.score(torch.from_numpy(np.ascontiguousarray(reducer.transform(clean_patches[int(i)]))))

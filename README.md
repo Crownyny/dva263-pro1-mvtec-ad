@@ -89,8 +89,10 @@ done
 python -m scripts.analyze_full15       # -> results/full15/summary_full15.{json,csv}
 python -m scripts.analyze_defect_size  # -> results/full15/size_analysis.json (AUROC by defect-size tercile)
 
-# (b) R1 cross-validation over the normal training split (threshold from the held-out fold)
-python -m scripts.run_cv --categories carpet leather bottle metal_nut --seeds 42 43 --folds 5
+# (b) R1 cross-validation over the normal training split (threshold from the held-out fold).
+#     Run once per representation; the 1-NN bank stays on GPU unless --detector-device cpu.
+python -m scripts.run_cv --categories carpet leather bottle metal_nut --seeds 42 43 --folds 5 --feature classic
+python -m scripts.run_cv --categories carpet leather bottle metal_nut --seeds 42 43 --folds 5 --feature deep
 
 # (c) R4/R5 feature analysis (clustering + random-forest importance / top-k retraining)
 python -m scripts.run_feature_analysis --tasks selection clustering \
@@ -125,7 +127,9 @@ Results are written under `results/` (override with `--output-dir`); metrics are
 python -m scripts.run_cross_category --held-out bottle --feature classic --reducer standardize --no-pixel
 
 # E — two-stage: category router -> per-category detector (professor recommendation R6)
-python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --no-pixel
+#     Routed scores are calibrated per category (z-score from a held-out normal split),
+#     so the pooled score is comparable across categories.
+python -m scripts.run_two_stage --categories carpet leather bottle metal_nut grid --feature deep --no-pixel
 ```
 
 These are documented extensions (see `docs/ARCHITECTURE.md`), not the main benchmark.

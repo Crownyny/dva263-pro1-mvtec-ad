@@ -36,6 +36,8 @@ Implemented the **ports/adapters** architecture so A/B/C run through a composabl
 | D (cross-category) | `python -m scripts.run_cross_category --held-out bottle --feature classic --max-train-per-cat 40 --no-pixel` | runs; **AUROC 0.2556** (below chance → poor generalization) |
 | E (two-stage) | `python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --max-train-per-cat 20 --no-pixel` | runs; **router_acc 0.708, AUROC 0.5576** |
 
+> **Superseded (2026-12-10):** row E was a classic-feature, uncalibrated probe. With deep features and per-category score calibration the router is exact (1.000) on five categories and pooled AUROC rises from 0.930 to 0.971. See `docs/phases/PHASE_11_cv_deep_and_r6_calibration.md` and `results/two_stage/two_stage.json`.
+
 ## 3. Future work left pending (and how / why)
 
 - **D — improve cross-category generalization.** *Why weak:* classic descriptors pooled across 14 categories, with mixed letterbox/crop and no domain alignment, do not transfer to a held-out object. *How:* (a) restrict pooling to same-type categories (texture-only or object-only) and one preprocessing; (b) use a generalist backbone (`DinoV2Extractor`/`ClipExtractor`) registered in `EXTRACTORS`; (c) optional feature alignment (e.g. CORAL) as a reducer-like step; (d) investigate the <0.5 AUROC (per-category score normalisation). *Effort:* +2–5 days; keep as an extension, not a headline result.
