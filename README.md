@@ -1,5 +1,7 @@
 # MVTec AD — One-Class Anomaly Detection (DVA263 PRO1)
 
+**Code and results:** <https://github.com/Crownyny/dva263-pro1-mvtec-ad>
+
 One-class anomaly **detection and localization** on the [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) dataset. Models are trained on **normal images only**; anomaly scores are patch distances to a memory bank of normal patches (PatchCore-style). The project compares **classical** (LBP/GLCM/HOG/Gabor/HSV), **deep** (frozen WideResNet-50-2, `layer2+layer3`) and **hybrid** feature families under a held-constant pipeline, adds compression (PCA, k-center coreset), and studies robustness to acquisition corruptions and combined scenarios.
 
 ## Repository structure
@@ -17,11 +19,11 @@ One-class anomaly **detection and localization** on the [MVTec AD](https://www.m
 ├── notebooks/
 │   ├── MVTecAD_Anomaly_Detection_Notebook.ipynb
 │   └── MVTecAD_Anomaly_Detection_Presentation.ipynb
-├── report/                       # final report (DVA263_PRO1_Group_Id) goes here
-├── results/                      # JSON metrics (PNGs are regenerable and gitignored)
+├── report/                       # IEEEtran source + built PDF/DOCX, build script
+├── results/                      # committed JSON metrics and tables (PNGs are regenerable, gitignored)
 ├── scripts/                      # entry points, run as modules: python -m scripts.<name>
 ├── src/                          # library: features, detectors, metrics, pipeline, ports, registry, routers
-├── tests/test_ports.py           # adapter/pipeline checks (pytest-compatible)
+├── tests/                        # pytest suite (76 tests)
 ├── MVTecAD/                      # dataset (gitignored; not committed)
 ├── requirements.txt
 ├── requirements-dev.txt
@@ -88,6 +90,7 @@ for c in carpet grid leather tile wood bottle cable capsule hazelnut metal_nut p
 done
 python -m scripts.analyze_full15       # -> results/full15/summary_full15.{json,csv}
 python -m scripts.analyze_defect_size  # -> results/full15/size_analysis.json (AUROC by defect-size tercile)
+python -m scripts.analyze_defect_types # -> results/full15/defect_type_analysis.json (AUROC by defect type)
 
 # (b) R1 cross-validation over the normal training split (threshold from the held-out fold).
 #     Run once per representation; the 1-NN bank stays on GPU unless --detector-device cpu.
@@ -108,6 +111,29 @@ python -m scripts.run_feature_ablation --categories carpet bottle
 # (f) Robustness across families and profiles (needs the corrupted sweeps in results/preprocessing/)
 python -m scripts.analyze_robustness_families   # -> robustness_families.json (mean±SD over seeds, Holm-corrected Wilcoxon)
 ```
+
+## Where the reported numbers live
+
+Every number in the report is backed by a JSON artefact committed under `results/`. This table maps each report item to its file and to the script that (re)builds it.
+
+| Report item | Artefact | Producer |
+|---|---|---|
+| Table I — held-out preprocessing confirmation (11 categories × 3 seeds) | `results/preprocessing/p2_heldout/summary.json`, `summary_compare_*.json` | `scripts/run_preprocessing_sweep.py` → `scripts/analyze_preprocessing.py` |
+| Table II / III — 15-category benchmark, macro and per-category | `results/full15/summary_full15.json`, `results/full15/<category>/metrics_{summary,detailed}.json` | `scripts/run_experiments.py` → `scripts/analyze_full15.py` |
+| Table V — robustness, 13 conditions × 3 seeds × 2 families (Wilcoxon, Holm) | `results/preprocessing/robustness_families.json` | `scripts/analyze_robustness_families.py` |
+| Table VI — image AUROC by defect-size tercile | `results/full15/size_analysis.json` | `scripts/analyze_defect_size.py` |
+| Table VII — deep-feature ablation (layers, scale, pooling) | `results/feature_ablation/feature_ablation.json` | `scripts/run_feature_ablation.py` |
+| §IV-F — per-defect-type error analysis | `results/full15/defect_type_analysis.json` | `scripts/analyze_defect_types.py` |
+| §IV-F — 5-fold cross-validation (R1) | `results/evaluation/cv/<hash>/cv_summary.json` | `scripts/run_cv.py` |
+| §IV-F — PCA/ICA clustering (R4) and RF importance / top-k (R5) | `results/feature_analysis/{clustering,feature_selection}.json` | `scripts/run_feature_analysis.py` |
+| §IV-F — isolated-distortion training (R3) | `results/evaluation/isolated/<hash>/*.json` | `scripts/run_isolated_distortion.py` |
+| §IV-D — compression, detector comparison, rank fusion (RQ4) | `results/phase3/{carpet,bottle,metal_nut}_methods.json` | `scripts/run_phase3.py` |
+| §IV-D — latency and bank size per configuration | `results/benchmarks/latency.json` | `scripts/benchmark_latency.py` |
+| §V — two-stage router with per-category calibration (R6) | `results/two_stage/two_stage.json` | `scripts/run_two_stage.py` |
+| §IV-A — EDA tables and figures | `results/eda/` (`eda_summary.{json,md}`, CSVs, `figures/`) | `scripts/run_eda.py` |
+| Appendix A — experiments tried and discarded | this README, `docs/phases/`, `results/` history | — |
+
+The derived analyses (`analyze_*`, `size_analysis`, `defect_type_analysis`) read the stored per-image scores and re-enumerate the dataset in the runner's order, so they need `MVTecAD/` present but no GPU. Per-image scores, labels and the full configuration are stored in `metrics_detailed.json`; study runs additionally record a configuration hash and git commit.
 
 ## Reproduce headline numbers
 
@@ -158,7 +184,7 @@ The PDF engine is `tectonic` (self-contained LaTeX); install it separately if ab
 
 ```bash
 pip install -r requirements-dev.txt   # pytest
-pytest tests/                          # or: python tests/test_ports.py
+pytest tests/                          # 76 tests, ~20 s on CPU
 ```
 
 ## Reproducibility & integrity
@@ -166,6 +192,7 @@ pytest tests/                          # or: python tests/test_ports.py
 - Fixed seed in `configs/default.json` (`seed`), config-driven runs, deterministic transforms.
 - **No data leakage:** scaler / PCA / coreset / threshold are fitted on normal training patches only; the test set is never used for fitting or tuning; augmentation is train-only.
 - Fair baselines: detectors are compared on the same features and split.
+- Reported results are committed: per-category outputs embed the full configuration, study runs record a configuration hash and git commit, and derived summaries name the artefacts they read (see *Where the reported numbers live*).
 
 ## Documentation
 

@@ -7,7 +7,7 @@
 
 ## 1. What was done
 
-- Extracted and reviewed the Supervision-1 draft (`docs/PRO1 Problem Formulation One-Class Anomaly Detection on MVTec AD (2).docx`).
+- Extracted and reviewed the Supervision-1 draft (Word file, not committed; superseded by `docs/PROBLEM_FRAMING.md`).
 - Diagnosed seven gaps against the rubric's "Excellent (5)" (missing robustness dimension, weak/“to confirm” success criteria, unimplemented Sparse Random Projection, undecided scope 6 vs 15 categories, unresolved supervisor questions, no stated limitations/non-goals, mismatch between the draft's 2 RQs and the built system).
 - Chose the working framing and wrote the finalized `docs/PROBLEM_FRAMING.md` (§1–§15): motivation, specific technical challenge, formal learning setting, inputs/outputs, assumptions, constraints, RQ1–RQ4 + H1–H4, measurable objectives O1–O7, scope/non-goals, limitations, alternatives, resolved decisions, rubric self-check, references.
 - Established the working conventions and recorded the **professor's recommendations R1–R6** as project milestones (`docs/PROJECT_STANDARDS.md`).

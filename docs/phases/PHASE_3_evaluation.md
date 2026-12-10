@@ -25,18 +25,20 @@ Macro results (`results/full15/summary_full15.json`):
 | Model | AUROC | texture | object | Pixel AUROC | AUPRO | F1 | Mem (MB) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Classical 112-D | 0.860 | 0.906 | 0.837 | 0.921 | 0.764 | 0.900 | 23 |
-| Deep 1536-D | **0.967** | **0.979** | **0.960** | **0.976** | **0.915** | **0.966** | 1111 |
+| Deep 1536-D | **0.967** | **0.979** | **0.960** | **0.976** | **0.914** | **0.966** | 1111 |
 | PCA 128-D | 0.959 | 0.972 | 0.953 | 0.970 | 0.901 | 0.963 | 93 |
-| PCA 64-D | 0.950 | 0.956 | 0.946 | 0.966 | 0.893 | 0.958 | 46 |
+| PCA 64-D | 0.949 | 0.956 | 0.946 | 0.966 | 0.893 | 0.958 | 46 |
 
 The deep bank wins in **all 15 categories**, which disconfirms H1 with the full
 benchmark rather than the four development categories alone.
 
 ### 1.2 Error analysis
 
-- **Per defect type** (mean over the categories where the type occurs): classical
-  loses most on scratches (0.769 vs 0.948) and colour defects (0.769 vs 0.981),
-  least on holes (0.972 vs 0.995) and combined defects (0.970 vs 0.994).
+- **Per defect type** (`scripts/analyze_defect_types.py` →
+  `results/full15/defect_type_analysis.json`; mean over the categories where the
+  type occurs): classical loses most on scratches (0.769 vs 0.948) and colour
+  defects (0.769 vs 0.981), least on holes (0.972 vs 0.995) and combined defects
+  (0.970 vs 0.994).
 - **Per defect size** (`scripts/analyze_defect_size.py`, per-category mask-area
   terciles, AUROC against all normal test images):
 

@@ -17,17 +17,17 @@
 
 | Phase | Lifecycle stage | Status | Rubric pts | Core code | Evidence on disk |
 |---|---|---|---|---|---|
-| 0 | Problem framing | 🟢 Implemented | Problem formulation (15) | — | `docs/PROBLEM_FRAMING.md`, `docs/PRO1 Problem Formulation …docx` |
+| 0 | Problem framing | ✅ Done | Problem formulation (15) | — | `docs/PROBLEM_FRAMING.md` |
 | 1 | Data acquisition & exploration | 🟢 Done | Data exploration (10) | `src/dataset.py`, `scripts/run_eda.py` | `results/eda/` (tables, `eda_summary.md`, figures), `docs/phases/PHASE_1_data_exploration.md` |
 | 2 | Preprocessing / cleaning / noise handling | 🟢 Implemented · 🟢 held-out G2 + deep + corrupted confirmed · 🟢 default frozen (`standard+per_type`) | Data pre-processing (10) | `src/dataset.py`, `src/corruption.py`, `src/enhancement.py`, `scripts/run_preprocessing_sweep.py` | `results/preprocessing/`, `results/prep_*`, `results/robustness_*` |
 | 3 | Feature construction / extraction | ✅ Done · 15-cat benchmark + layer/scale/pooling ablation | Feature Construction (10) | `src/classic_features.py`, `src/deep_features.py`, `scripts/run_feature_ablation.py` | `results/full15/summary_full15.json`, `results/feature_ablation/` |
 | 4 | Feature selection / dimensionality reduction | ✅ Done · PCA sweep + R4 clustering + R5 importance/top-k | Feature Construction (10) | `src/memory_bank.py`, `scripts/run_feature_analysis.py` | `results/feature_analysis/`, PCA 128/64 in `results/full15` |
 | 5 | ML modeling / application | 🟢 Implemented | Developing ML models (15) | `src/detectors.py`, `src/memory_bank.py`, `run_phase3.py` | `results/phase3/*_methods.json` |
 | 6 | Validation of learning | ✅ Done · held-out G2, robustness, R1 CV (40 folds), R3 isolated distortion | Evaluation & Interpretation (15) | `src/metrics.py`, `src/experiment.py`, `scripts/run_cv.py`, `scripts/run_isolated_distortion.py` | `results/evaluation/cv/`, `results/evaluation/isolated/`, `results/preprocessing/p2_heldout/` |
-| 7 | Visualization & result analysis | ✅ Done · per-defect and defect-size error analysis | Evaluation / Discussion | `scripts/analyze_defect_size.py`, notebooks | `results/full15/size_analysis.json`, `results/eda/figures/` |
+| 7 | Visualization & result analysis | ✅ Done · per-defect-type and defect-size error analysis | Evaluation / Discussion | `scripts/analyze_defect_size.py`, `scripts/analyze_defect_types.py`, notebooks | `results/full15/{size,defect_type}_analysis.json`, `results/eda/figures/` |
 | 8 | Discussion, limitations, ethics, future work | ✅ Done | Discussion & Conclusions (15) | — | report §V; `docs/phases/PHASE_3_evaluation.md` |
 | 9 | Report writing | ✅ Done · IEEEtran, 8 pages, 4,435 words, 16 refs | Research & refs (10) + Presentation (10) | `report/DVA263_PRO1_Group_3.tex`, `report/build_report.py` | `report/DVA263_PRO1_Group_3.{tex,pdf,docx}` |
-| 10 | Packaging & reproducibility | 🟢 Implemented | Report presentation (10) | `requirements*.txt`, `setup_env.sh`, `configs/`, `scripts/`, `tests/` | `README.md`, `pytest` |
+| 10 | Packaging & reproducibility | ✅ Done · public repo + results map | Report presentation (10) | `requirements*.txt`, `setup_env.sh`, `configs/`, `scripts/`, `tests/` | `README.md` (*Where the reported numbers live*), `docs/phases/PHASE_13_release_and_reproducibility.md`, `pytest` |
 
 ---
 
@@ -71,7 +71,7 @@
   - Deep: `src/deep_features.py:DeepFeatureExtractor` → WideResNet-50-2 `layer2+layer3`, 3×3 neighbourhood pooling, configurable `--scales` (1536-D single-scale, 3072-D at 1.0+1.5).
 - **Evidence:** `results/standard`, `results/all`, `results/multiscale`, `results/full15`.
 - **Full 15-category comparison done:** deep **0.967** vs classical **0.860** image AUROC; the gap holds on textures (0.979 vs 0.906) and objects (0.960 vs 0.837), disconfirming H1.
-- **Ablation done:** 5 variants x 2 categories (`results/feature_ablation/feature_ablation.json`): layer2+3 best AUROC; layer2 alone better for maps at 1/3 memory; layer3 alone loses localisation; multi-scale costs 2x memory for <=0.005 AUPRO; no pooling improves maps but costs image AUROC. Reported in report Table VI.
+- **Ablation done:** 5 variants x 2 categories (`results/feature_ablation/feature_ablation.json`): layer2+3 best AUROC; layer2 alone better for maps at 1/3 memory; layer3 alone loses localisation; multi-scale costs 2x memory for <=0.005 AUPRO; no pooling improves maps but costs image AUROC. Reported in report Table VII.
 - **Phase doc:** `docs/phases/PHASE_3_evaluation.md` §1.6.
 
 ## Phase 4 — Feature selection / dimensionality reduction ✅
@@ -95,11 +95,11 @@
 
 - **Implemented:** `src/metrics.py` → `image_auroc`, `image_average_precision`, `f1_at_best_threshold`, `per_defect_type_auroc`, `pixel_auroc`, `aupro`, `upsample_score_map`. `src/experiment.py` → `kfold_indices`, `summarize`, `paired_wilcoxon`, `set_seed`, `configure_determinism`.
 - **Evidence:** `results/metrics_summary.json` etc.
-- **Full 15-category benchmark done:** classical 0.860, deep 0.967, PCA-128 0.959, PCA-64 0.950 image AUROC; AUPRO 0.764/0.915/0.901/0.893; per-category in `results/full15/summary_full15.json` and report Table II/Appendix C.
+- **Full 15-category benchmark done:** classical 0.860, deep 0.967, PCA-128 0.959, PCA-64 0.949 image AUROC; AUPRO 0.764/0.914/0.901/0.893; per-category in `results/full15/summary_full15.json` and report Table II/Appendix C.
 - **Held-out G2 + deep + robustness done:** see `docs/phases/PHASE_2_preprocessing.md` §3l–§3n.
 - **R1 cross-validation done (both representations):** 40 folds each (4 dev categories × 2 seeds × 5 folds) → classic `results/evaluation/cv/496cabb8d007/cv_summary.json` (macro AUROC **0.894**, fold SD ≤0.020) and deep `results/evaluation/cv/d0eebc65b529/cv_summary.json` (macro AUROC **0.997**, SD ≤0.002). The deep 1-NN now runs on GPU (`--detector-device auto`, recorded in the config hash); the earlier attempt stalled because it scored on CPU. The classic re-run reproduces the previously published numbers exactly, so the caching refactor changed nothing.
 - **R3 isolated distortion done:** 8 conditions → `results/evaluation/isolated/`; distortion-specific training restores robustness but can destroy clean detection (0.378, 0.418).
-- **Error analysis done:** per defect type and per defect-size tercile → `results/full15/size_analysis.json`.
+- **Error analysis done:** per defect-size tercile → `results/full15/size_analysis.json`; per defect type → `results/full15/defect_type_analysis.json` (`scripts/analyze_defect_types.py`).
 - **Phase doc:** `docs/phases/PHASE_3_evaluation.md`.
 - **Phase doc (R1/R6 closure):** `docs/phases/PHASE_11_cv_deep_and_r6_calibration.md`.
 - **Phase doc (robustness, 3 seeds, both families):** `docs/phases/PHASE_12_robustness_3seeds.md`.
@@ -121,14 +121,15 @@
 - **Scope notes are explicit in the text:** one seed for the 15-category benchmark; robustness covers four development categories at three seeds (paired tests over category×seed); the percentile choice is disclosed as development-selected.
 - **Layout:** appendices start on a fresh page, Appendix A table is non-floating (kept with its heading), and the per-category table is a single-column float next to its section.
 - **Review pass (`docs/report-review-fixes`, 2026-12-10):** `ml-paper-writing` review applied — H1 and objectives O1–O7 now defined in §III-B (`Pre-registered criteria`) instead of being used as undefined labels; `\subsection{Limitations}`, `Ethics and data` and `Future work` are now real subsections; the 227-word analysis paragraph split into three; pipeline schematic added as Fig. 1 (`scripts/make_pipeline_figure.py`), class-balance figure moved to §IV-A; t-SNE dropped (cited for an analysis the report does not show) and the random-forest citation moved to its use; RQ4 reports fusion numbers with their run stated; PCA latency now reported from `results/benchmarks/latency.json` (46/44 ms) instead of being called untimed; robustness deltas restated as macro differences that reconcile with Table V; O4 wording restored to the pre-registered absolute criterion; abstract scope constrained to the classical branch. All per-category values re-checked programmatically against `summary_full15.json` (one rounding fix: `metal_nut` classical 0.785 → 0.784). Word budget reclaimed by trimming redundant prose (4,435 words).
-- **Repo stays private for now** (user will switch visibility manually before submission); the appendix says "access on request".
+- **Repository is public:** <https://github.com/Crownyny/dva263-pro1-mvtec-ad>; the appendix cites the URL and the artefacts behind the numbers.
 - Required sections covered: Abstract, Introduction, Background & related work, Implementation/Methodology, Evaluation, Discussion & Future work, Conclusion, References.
 
-## Phase 10 — Packaging & reproducibility 🟢
+## Phase 10 — Packaging & reproducibility ✅
 
-- **Implemented:** `README.md` (structure, setup, dataset, how-to-run, reproduce-my-numbers, docs links); `requirements.txt` + `requirements-dev.txt`; `setup_env.sh`; `configs/default.json`; runners in `scripts/` (`python -m scripts.<name>`); notebooks in `notebooks/`; `pytest` suite (`tests/test_ports.py`, 5 passed); `.gitignore`.
-- **Gap (minor):** `requirements.txt` uses `>=` rather than exact pins.
-- **Next:** optionally freeze exact versions (`uv pip freeze`) before hand-in.
+- **Implemented:** `README.md` (structure, setup, dataset, how-to-run, *Where the reported numbers live*, reproduce-my-numbers, docs links); `requirements.txt` + `requirements-dev.txt` + `requirements-lock.txt`; `setup_env.sh`; `configs/default.json`; runners in `scripts/` (`python -m scripts.<name>`); notebooks in `notebooks/`; `pytest` suite (76 tests); `.gitignore`.
+- **Release audit (2026-12-10):** every number in the report was re-derived from the committed artefacts. Two rounding slips were corrected (deep macro AUPRO 0.915 → 0.914, PCA-64 macro AUROC 0.950 → 0.949), one robustness cross-reference was aligned with the three-seed run (0.686 → 0.679), and the per-defect-type analysis — previously prose-only — now has a committed artefact. Full record: `docs/phases/PHASE_13_release_and_reproducibility.md`.
+- **Repo hygiene:** no dataset, virtualenv, notebook archives or LaTeX logs are tracked; figures stay regenerable except the EDA/threshold figures the report embeds.
+- **Phase doc:** `docs/phases/PHASE_13_release_and_reproducibility.md`.
 
 ---
 
@@ -169,13 +170,13 @@ python -m scripts.run_cross_category --held-out bottle --feature classic --reduc
 python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --no-pixel
 ```
 
-Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (72 passed, CPU); **CUDA available** on the main workstation (torch 2.15.0+cu132).
+Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (76 passed, CPU, ~20 s); **CUDA available** on the main workstation (torch 2.15.0+cu132).
 
 ## Git state
 
-- `main` — clean integration branch. Merged: cleanup (`gitignore-and-archive`, `results`), `docs/*`, `refactor/pipeline-ports`, `feat/pipeline-runner-and-addons`, `chore/hygiene`.
-- Current structure: runners in `scripts/`, notebooks in `notebooks/`, docs in `docs/` (+ `docs/phases/`), tests in `tests/`.
-- Next work: `feat/evaluation` (professor recommendations R1–R3 + 15 categories), then `feat/clustering` (R4), `feat/feature-selection` (R5), D/E improvements, and finally the `report`.
+- `main` — integration branch, always working. Code and results: <https://github.com/Crownyny/dva263-pro1-mvtec-ad>.
+- Merged feature branches: preprocessing, pipeline ports/runner, evaluation (R1/R3 + 15 categories), R1/R6 calibration, robustness at three seeds, report build and review rounds; the release branch (`docs/report-review-fixes`) carries the final report and the release audit.
+- Current structure: runners in `scripts/`, notebooks in `notebooks/`, docs in `docs/` (+ `docs/phases/`), tests in `tests/`, report in `report/`, committed results in `results/`.
 
 ## How to update this tracker
 
