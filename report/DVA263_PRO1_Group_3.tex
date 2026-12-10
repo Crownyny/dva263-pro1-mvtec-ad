@@ -114,7 +114,7 @@ The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area range
 \end{figure*}
 
 \subsection{Preprocessing selection}
-Table~\ref{tab:heldout} reports the held-out confirmation (eleven categories, three seeds, classical features). The finalist improves macro AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over the industrial baseline (AUROC $+0.066$, 95\% CI $[0.033,0.104]$, Holm $p=0.008$; AUPRO $+0.092$ $[0.056,0.134]$, $p=0.005$), and beats the \emph{standard}+\emph{global} control on threshold-free metrics (AUROC $+0.027$ $[0.009,0.048]$, $p=0.047$; AUPRO $+0.031$ $[0.013,0.051]$, $p=0.039$). G2 passes with lower bounds $+0.033$ and $+0.056$; Table~\ref{tab:tried} lists rejected alternatives.
+Table~\ref{tab:heldout} reports the held-out confirmation (eleven categories, three seeds, classical features). The finalist improves macro AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over the industrial baseline (AUROC $+0.066$, 95\% CI $[0.033,0.104]$, Holm $p=0.008$; AUPRO $+0.092$ $[0.056,0.134]$, $p=0.005$), and beats the \emph{standard}+\emph{global} control on threshold-free metrics (AUROC $+0.027$ $[0.009,0.047]$, $p=0.047$; AUPRO $+0.031$ $[0.013,0.051]$, $p=0.039$). G2 passes with lower bounds $+0.033$ and $+0.056$; Table~\ref{tab:tried} lists rejected alternatives.
 
 \begin{table}[t]
 \centering
@@ -134,7 +134,7 @@ std+global & 0.813$\pm$0.122 & 0.707$\pm$0.134 & 0.889 & 0.672 & 0.727 \\
 \end{table}
 
 \subsection{Full benchmark}
-Table~\ref{tab:full15} reports the fifteen-category benchmark (one seed; per-category values in Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860, pixel AUROC 0.976 versus 0.921, and AUPRO 0.915 versus 0.764. This magnitude is consistent with PatchCore-style banks~\cite{roth2022patchcore}, though our pipeline precludes direct comparison. The gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837), so the first clause of H1 is disconfirmed. PCA retains most of the accuracy for a fraction of the memory: PCA-128 reaches 0.959 AUROC with 93 MB and PCA-64 0.950 with 46 MB, versus 1111 MB; the classical bank is cheapest at 23 MB but weakest.
+Table~\ref{tab:full15} reports the fifteen-category benchmark (one seed; per-category values in Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860, pixel AUROC 0.976 versus 0.921, and AUPRO 0.914 versus 0.764. This magnitude is consistent with PatchCore-style banks~\cite{roth2022patchcore}, though our pipeline precludes direct comparison. The gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837), so the first clause of H1 is disconfirmed. PCA retains most of the accuracy for a fraction of the memory: PCA-128 reaches 0.959 AUROC with 93 MB and PCA-64 0.949 with 46 MB, versus 1111 MB; the classical bank is cheapest at 23 MB but weakest.
 
 \begin{table}[t]
 \centering
@@ -146,11 +146,11 @@ Table~\ref{tab:full15} reports the fifteen-category benchmark (one seed; per-cat
 \toprule
 Metric (group) & Classical & Deep 1536D & PCA 128 & PCA 64 \\
 \midrule
-AUROC (all) & 0.860 & 0.967 & 0.959 & 0.950 \\
+AUROC (all) & 0.860 & 0.967 & 0.959 & 0.949 \\
 AUROC (texture) & 0.906 & 0.979 & 0.972 & 0.956 \\
 AUROC (object) & 0.837 & 0.960 & 0.953 & 0.946 \\
 Pixel AUROC (all) & 0.921 & 0.976 & 0.970 & 0.966 \\
-AUPRO (all) & 0.764 & 0.915 & 0.901 & 0.893 \\
+AUPRO (all) & 0.764 & 0.914 & 0.901 & 0.893 \\
 F1 (all) & 0.900 & 0.966 & 0.963 & 0.958 \\
 Memory (MB) & 23.3 & 1111.4 & 92.6 & 46.3 \\
 \bottomrule
@@ -198,9 +198,9 @@ Table~\ref{tab:rq} summarises the RQ1--RQ4 answers.
 \toprule
 RQ & Answer (evidence) \\
 \midrule
-RQ1 & Deep wins all fifteen categories (0.967 vs 0.860 AUROC; AUPRO 0.915 vs 0.764), textures included; H1's first clause fails. \\
+RQ1 & Deep wins all fifteen categories (0.967 vs 0.860 AUROC; AUPRO 0.914 vs 0.764), textures included; H1's first clause fails. \\
 RQ2 & Deep wins 11/13 conditions (finalists) and 13/13 (baselines, $p\le0.007$); the profile, not the family, governs rotation; 12.8\% of normals are flagged at a nominal 5\%. \\
-RQ3 & PCA-128/64 keep 0.959/0.950 AUROC at 93/46 MB versus 1111 MB; the coreset uses 12 MB at a 0.003 AUROC cost. \\
+RQ3 & PCA-128/64 keep 0.959/0.949 AUROC at 93/46 MB versus 1111 MB; the coreset uses 12 MB at a 0.003 AUROC cost. \\
 RQ4 & Rank fusion never beats the deep bank in the same run: $-0.07$ on \emph{carpet}, a tie on \emph{bottle}, $-0.23$ on \emph{metal\_nut}. \\
 \bottomrule
 \end{tabular}
@@ -301,7 +301,7 @@ Five-fold cross-validation over the normal training split (four development cate
 
 Unsupervised clustering finds no usable separation: $k$-means on PCA or ICA projections gives an adjusted Rand index between $-0.03$ and $0.03$ on all four categories, so global cluster structure cannot replace patch-level modelling. A supervised random forest~\cite{breiman2001random} reaches AUROC 0.95--1.00 from five of 224 pooled classical features; a small subset carries most of the class signal, but this analysis uses test labels and is reported as feature relevance, never used to fit the detector.
 
-Finally, training with a single distortion restores performance under that distortion---blur-trained \emph{carpet} scores 0.843 on blurred images, against a 0.686 macro for the clean-trained finalist under heavy blur---but it can destroy clean detection (clean AUROC 0.378 for blur-trained \emph{carpet} and 0.418 for noise-trained \emph{bottle}), so distortion-specific training cannot replace multi-condition calibration.
+Finally, training with a single distortion restores performance under that distortion---blur-trained \emph{carpet} scores 0.843 on blurred images, against a 0.679 macro for the clean-trained finalist under heavy blur---but it can destroy clean detection (clean AUROC 0.378 for blur-trained \emph{carpet} and 0.418 for noise-trained \emph{bottle}), so distortion-specific training cannot replace multi-condition calibration.
 
 \section{Discussion}
 The held-out result is the strongest evidence: on eleven categories not used for selection, the finalist improves macro AUROC over the industrial baseline and beats the augmentation-only control, clearing the margin on ten of eleven (AUROC) and all eleven (AUPRO). The orientation policy is not cosmetic: it changes which normal patches enter the bank.
@@ -326,7 +326,7 @@ MVTec AD is distributed under CC BY-NC-SA 4.0 and used here for non-commercial r
 A calibrated two-stage router raises pooled AUROC from 0.930 to 0.971 with exact routing on the five categories tested, but it changes the known-category assumption. The remaining work is real degraded images, generalist backbones, threshold recalibration per acquisition condition, and domain adaptation.
 
 \section{Conclusion}
-The problem was to compare classical and deep patch-memory detectors under one detector and split, quantifying robustness, cost and preprocessing effects. The solution fixes detector, splits and threshold protocol, varies only the representation and the preprocessing policy, and is judged by pre-registered criteria. It solves the clean-data part: the finalist clears the held-out gate, deep features reach 0.967 AUROC over fifteen categories, compression keeps 0.950--0.959 at 46--93 MB, and cross-validation bounds the sensitivity to the normal subset. It does not solve acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, a clean-calibrated threshold over-flags normal images at a nominal 5\%, distortion-specific training destroys clean detection, and global clustering does not separate defectives. The contribution is a reproducible measurement of where representation and preprocessing help or fail, and the open objectives O3 and O4.
+The problem was to compare classical and deep patch-memory detectors under one detector and split, quantifying robustness, cost and preprocessing effects. The solution fixes detector, splits and threshold protocol, varies only the representation and the preprocessing policy, and is judged by pre-registered criteria. It solves the clean-data part: the finalist clears the held-out gate, deep features reach 0.967 AUROC over fifteen categories, compression keeps 0.949--0.959 at 46--93 MB, and cross-validation bounds the sensitivity to the normal subset. It does not solve acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, a clean-calibrated threshold over-flags normal images at a nominal 5\%, distortion-specific training destroys clean detection, and global clustering does not separate defectives. The contribution is a reproducible measurement of where representation and preprocessing help or fail, and the open objectives O3 and O4.
 
 \clearpage
 \appendices
@@ -353,7 +353,7 @@ resolution 384 (dev, 2 cats) & AUPRO 0.790 & defer \\
 \end{table}
 
 \section{Reproducibility}
-The repository provides pinned requirements, an environment script and the reported configs; tests run with \texttt{pytest tests/} (76 tests). Every study is reproduced by one documented command (\texttt{README.md}, \texttt{scripts/}). All result files are stored under \texttt{results/}, and every pipeline run records the configuration hash and git commit. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad} (private while the course runs; access on request).
+The repository provides pinned requirements, an environment script and the reported configs; tests run with \texttt{pytest tests/} (76 tests). Every study is reproduced by one documented command (\texttt{README.md}, \texttt{scripts/}). All result files are stored under \texttt{results/}: pipeline outputs embed the full configuration, study runs record a configuration hash and git commit, and derived summaries name the artifacts they read. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad}.
 
 \begin{thebibliography}{16}
 \bibitem{bergmann2019mvtec} P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger, ``MVTec AD -- A comprehensive real-world dataset for unsupervised anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2019, pp. 9584--9592. doi:10.1109/CVPR.2019.00982.
