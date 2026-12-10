@@ -1,6 +1,14 @@
 # Local agent files (not part of the submission)
 AGENTS.md
 
+# Supervision-1 Word draft, superseded by docs/PROBLEM_FRAMING.md
+docs/PRO1 Problem Formulation*.docx
+
+# LaTeX build leftovers (the PDF is rebuilt by report/build_report.py)
+*.log
+*.aux
+*.out
+
 # Environment
 .venv/
 __pycache__/
