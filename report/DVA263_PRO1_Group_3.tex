@@ -28,7 +28,7 @@ V\"aster\aa{}s, Sweden\\
 \maketitle
 
 \begin{abstract}
-Industrial inspection must detect and localise rare defects. We compare classical texture and colour descriptors with frozen WideResNet-50-2 patch features for one-class anomaly detection on MVTec AD, holding detector, splits and preprocessing fixed. Preprocessing is selected on four development categories and confirmed once on the remaining eleven: a standard augmentation profile with an orientation-preserving policy raises macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, clearing the pre-registered margin (95\% CI lower bounds +0.033 and +0.056). On fifteen categories (one seed) frozen CNN features reach AUROC 0.967 versus 0.860, including textures (0.979 versus 0.906), disconfirming the hypothesis that hand-crafted features are competitive there; the classical bank is cheaper (23 versus 1111 MB) and PCA reduces the deep bank to 93 MB at 0.959. Across three seeds on four development categories, deep features keep AUROC $\ge0.92$ under every corruption with industrial augmentation, while the clean-selected profile loses up to 0.30 under rotation; a clean-calibrated threshold still flags 12.8\% of normal test images at a nominal 5\%. We report negative results and release reproducible code.
+Industrial inspection must detect and localise rare defects. We compare classical texture and colour descriptors with frozen WideResNet-50-2 patch features for one-class anomaly detection on MVTec AD, holding detector, splits and preprocessing fixed. Preprocessing is selected on four development categories and confirmed once on the remaining eleven: for the classical branch, a standard augmentation profile with an orientation-preserving policy raises macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, clearing the pre-registered margin (95\% CI lower bounds +0.033 and +0.056). On fifteen categories (one seed) frozen CNN features reach AUROC 0.967 versus 0.860, including textures (0.979 versus 0.906), disconfirming the hypothesis that hand-crafted features are competitive there; the classical bank is cheaper (23 versus 1111 MB) and PCA reduces the deep bank to 93 MB at 0.959. Across three seeds on four development categories, deep features keep AUROC $\ge0.92$ under every corruption with industrial augmentation, while the clean-selected profile loses up to 0.32 under rotation; a clean-calibrated threshold still flags 12.8\% of normal test images at a nominal 5\%. We report negative results and archive every result file.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -36,27 +36,61 @@ anomaly localisation, classical texture features, one-class anomaly detection, p
 \end{IEEEkeywords}
 
 \section{Introduction}
-Industrial quality control needs to find and localise surface and structural defects. Because defective samples are rare, diverse and expensive to label, supervised defect classification is impractical; the standard formulation is one-class anomaly detection: fit a model on defect-free images and flag anything that deviates from normality. Two deployment realities are often under-served in evaluations of patch-memory methods~\cite{roth2022patchcore,bergmann2021aupro}. First, state-of-the-art patch-memory methods store high-dimensional CNN features, so memory and inference time grow with dimensionality and bank size. Second, real cameras and lighting drift, yet benchmarks are evaluated on clean, controlled images.
+Industrial quality control needs to find and localise surface and structural defects. Because defective samples are rare and expensive to label, supervised defect classification is impractical; the standard formulation is one-class anomaly detection: fit a model on defect-free images and flag anything that deviates from normality. Two deployment realities are under-served in evaluations of patch-memory methods~\cite{roth2022patchcore,bergmann2021aupro}. First, state-of-the-art patch-memory methods store high-dimensional CNN features, so memory and inference time grow with dimensionality and bank size. Second, real cameras and lighting drift, yet benchmarks are evaluated on clean, controlled images.
 
-Holding the detector, splits and preprocessing constant, we ask four questions. RQ1: how large is the gap between hand-crafted and frozen-CNN patch features for image-level detection and pixel-level localisation, overall and by category type? RQ2: how much does each family degrade under controlled acquisition corruptions? RQ3: how far can features and memory banks be compressed before quality drops beyond a stated tolerance? RQ4 (secondary): does fusing the two families help? The setting is one-class: models see only normal training images; inputs are RGB images; outputs are an image-level score and a pixel-level anomaly map; the category identity is known at test time, as in the standard MVTec protocol.
+Holding the detector, splits and preprocessing constant, we ask four questions. RQ1: how large is the gap between hand-crafted and frozen-CNN patch features for image-level detection and pixel-level localisation, overall and by category type? RQ2: how much does each family degrade under controlled acquisition corruptions? RQ3: how far can features and memory banks be compressed before quality drops beyond a stated tolerance? RQ4 (secondary): does fusing the two families help? The setting is one-class: models see only normal training images; outputs are an image-level score and a pixel-level map; the category is known at test time, as in the standard MVTec protocol.
 
-Our solution fixes the detector (a 1-NN patch memory bank with PCA or coreset compression), the splits and the threshold protocol, and varies only representation and preprocessing. Success is pre-registered: a non-inferiority gate on held-out categories and stated objectives for accuracy, robustness and cost.
+Our solution fixes the detector (a 1-NN patch memory bank with PCA or coreset compression), the splits and the threshold protocol, and varies only representation and preprocessing; Section~III states the pre-registered criteria.
 
-Our contributions are: (i) a controlled comparison of classical and deep patch detectors under identical preprocessing, splits and detector; (ii) a preprocessing study confirmed on held-out categories against a pre-registered non-inferiority gate; (iii) a robustness study over six corruptions with mask-aligned ground truth, tested across three seeds; and (iv) a compression and memory comparison plus a reproducible repository.
+Our contributions are:
+\begin{itemize}
+\item a controlled comparison of classical and deep patch detectors under identical preprocessing, splits and detector;
+\item a preprocessing study confirmed on held-out categories against a pre-registered non-inferiority gate;
+\item a robustness study over six corruptions with mask-aligned ground truth, tested across three seeds; and
+\item a compression and memory comparison plus a reproducible repository.
+\end{itemize}
 
 \section{Background and Related Work}
 Patch-memory methods score a test patch by its distance to normal training patches. PaDiM models patch distributions with multivariate Gaussians~\cite{defard2021padim}; PatchCore stores a k-center coreset of nominal patches~\cite{sener2018coreset} and reaches strong results on MVTec AD~\cite{roth2022patchcore,bergmann2019mvtec}; CFLOW-AD uses conditional normalising flows~\cite{gudovskiy2022cflow}. Recent work targets efficiency: SimpleNet~\cite{liu2023simplenet} and EfficientAD~\cite{batzner2024efficientad} reduce latency while preserving accuracy. These methods optimise clean-image accuracy and rarely report robustness to acquisition shift or the memory--accuracy frontier jointly.
 
 Classical texture descriptors remain attractive because they are low-dimensional and training-free. Local binary patterns~\cite{ojala2002lbp} and grey-level co-occurrence matrices~\cite{haralick1973glcm} capture local texture; HOG~\cite{dalal2005hog}, Gabor banks and colour moments add complementary information. Classical one-class detectors include one-class SVMs~\cite{scholkopf2001ocsvm} and Isolation Forest~\cite{liu2008iforest}. Backbone choice is not standardised: PaDiM uses ResNet variants and PatchCore a frozen WideResNet-50-2~\cite{zagoruyko2016wide}, so cross-paper comparisons confound representation, detector and preprocessing---the confound this study removes.
 
-Acquisition corruptions are a standard vision benchmark~\cite{hendrycks2019corruptions}, but patch-memory detectors are rarely evaluated under them. AUROC is primary because operational F1 depends on class prevalence and on the threshold protocol. Coresets~\cite{sener2018coreset} and PCA reduce the bank, but the accuracy--cost trade-off is rarely reported jointly, and, to our knowledge, no prior study holds the detector fixed across representations and acquisition conditions. We fill that gap and use random forests~\cite{breiman2001random} and t-SNE~\cite{vandermaaten2008tsne} for the feature analysis in Section~IV-G.
+Acquisition corruptions are a standard vision benchmark~\cite{hendrycks2019corruptions}, but patch-memory detectors are rarely evaluated under them. AUROC is primary because operational F1 depends on class prevalence and on the threshold protocol. Coresets~\cite{sener2018coreset} and PCA reduce the bank, but, to our knowledge, no prior study holds the detector fixed across representations and acquisition conditions. We fill that gap.
 
 \section{Methodology}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_pipeline.png}
+\caption{The pipeline held constant across experiments. Normal training patches from either branch enter one shared 1-NN bank, optionally compressed; a test patch is scored by its distance to the nearest normal patch, the image takes the maximum, and the threshold is the 95th percentile of normal validation scores. Only the representation (Section~III-D) varies.}
+\label{fig:pipeline}
+\end{figure*}
+
 \subsection{Data and protocol}
-MVTec AD contains fifteen categories (five texture, ten object), 3,629 normal training images and a test set of 467 normal and 1,258 anomalous images, with masks for the anomalous ones. We hold out 20\% of each training set as a normal-only validation split for threshold selection, build the bank from the remaining 80\%, and never let validation normals enter it. Categories are split into a development set (\emph{carpet}, \emph{leather}, \emph{bottle}, \emph{metal\_nut}) and an eleven-category held-out set for one-shot confirmation; significance is tested with the category as the unit ($n=11$).
+MVTec AD contains fifteen categories (five texture, ten object), 3,629 normal training images and a test set of 467 normal and 1,258 anomalous images with pixel masks. We hold out 20\% of each training set as a normal-only validation split for threshold selection, build the bank from the remaining 80\%, and never let validation normals enter it. Categories are split into a development set (\emph{carpet}, \emph{leather}, \emph{bottle}, \emph{metal\_nut}) and an eleven-category held-out set for one-shot confirmation; significance is tested with the category as the unit ($n=11$).
+
+\subsection{Pre-registered criteria}
+The comparison was registered before the held-out run. H1 states that classical features are competitive on textures and fall behind on objects, with a larger localisation than detection gap. Objectives O1--O7 fix acceptance: all fifteen categories (O1); deep AUROC $\ge0.95$ (O2); the compression frontier on $\ge10$ categories (O3); per-corruption deltas retaining $\ge0.90$ at severity $\le0.6$ on $\ge10$ categories (O4); cross-validation and paired tests (O5); one-command reproduction (O6); and error analysis by defect type and area (O7).
 
 \subsection{Preprocessing}
-Images are resized to $256\times256$ px and centre-cropped to $224\times224$ px; object categories use aspect-preserving letterboxing to $224\times224$ px. We compare three train-only augmentation profiles. \emph{None}: no augmentation. \emph{Standard}: random rotations, flips, translation up to 5\%, brightness/contrast jitter and Gaussian noise. \emph{Industrial}: the same geometric transforms plus one to three of thirteen acquisition corruptions at strength 0.5. The augmentation policy controls orientation: \emph{global} applies the full set, \emph{per\_type} disables 90\textdegree{}/270\textdegree{} rotations and vertical flips for objects. The development study selects \emph{standard}+\emph{per\_type}; Section~IV-B tests it against the global control. The threshold is the 95th percentile of image scores on the normal validation split; the percentile was selected on development categories using test F1, which the protocol permits but which we disclose. Test images are never augmented, and scaler, PCA and coreset fitting use normal training patches only.
+Images are resized to $256\times256$ px and centre-cropped to $224\times224$ px; objects use aspect-preserving letterboxing. We compare three train-only profiles: \emph{none}; \emph{standard} (random rotations, flips, translation up to 5\%, brightness/contrast jitter, Gaussian noise); and \emph{industrial} (the same geometric transforms plus one to three of thirteen acquisition corruptions at strength 0.5). The augmentation policy controls orientation: \emph{global} applies the full set, \emph{per\_type} disables 90\textdegree{}/270\textdegree{} rotations and vertical flips for objects. The development study selects \emph{standard}+\emph{per\_type}, which we call the \emph{finalist}; Section~IV-B tests it against the global control. The threshold is the 95th percentile of image scores on the normal validation split; the percentile was chosen on development categories using test F1, which the protocol permits but which we disclose. Test images are never augmented, and scaler, PCA and coreset fitting use normal training patches only.
+
+\subsection{Feature extraction}
+Classical descriptors are computed on a $28\times28$ px sliding window with stride 14 px: multi-radius uniform LBP histograms (radii 1, 2, 3; 8 neighbours), six Haralick GLCM properties at four orientations with 64 grey levels, HOG with 9 orientations, a Gabor bank (two frequencies, four orientations) summarized by mean and standard deviation of the magnitude, and HSV colour moments; the concatenation is 112-D. The deep branch uses a frozen ImageNet-pretrained WideResNet-50-2: we take \emph{layer2} (512-D) and \emph{layer3} (1024-D), apply $3\times3$ neighbourhood average pooling, and concatenate to 1536-D. A multi-scale variant extracts features at input scales 1.0 and 1.5 and concatenates the two 1536-D descriptors (3072-D). Features are standardised on normal training patches only.
+
+\subsection{Detector and compression}
+Fig.~\ref{fig:pipeline} shows the fixed pipeline. Let $M=\{\mathbf{m}_1,\dots,\mathbf{m}_N\}\subset\mathbb{R}^d$ be the standardised normal training patches and $\mathbf{p}$ a test patch. The patch score is
+\begin{equation}
+s(\mathbf{p}) = \min_{\mathbf{m}\in M}\lVert \mathbf{p}-\mathbf{m}\rVert_2,
+\end{equation}
+and the image score is $S(I)=\max_{\mathbf{p}\in I}s(\mathbf{p})$; the image is flagged when $S(I)>\tau$. We compress the bank with (i) PCA fitted on normal training patches (128 or 64 dimensions) and (ii) a greedy k-center coreset that selects a subset $C\subset M$ minimising $\max_{\mathbf{m}\in M}\min_{\mathbf{c}\in C}\lVert\mathbf{m}-\mathbf{c}\rVert_2$, the PatchCore selection rule. We compare it with Mahalanobis, one-class SVM, Isolation Forest, a static mean-image rule and fusion (exploratory, three categories).
+
+\subsection{Evaluation protocol}
+Metrics are image AUROC, pixel AUROC, AUPRO (PRO integrated over $\mathrm{FPR}\le0.3$), F1 at the validation-selected threshold, balanced accuracy and the observed false-positive rate on test normals. We report macro means over categories (the unit is the category, not the image), mean $\pm$ SD over seeds, paired Wilcoxon with Holm correction and bootstrap CIs. Gate G2 requires the lower 95\% bootstrap bound of the finalist-minus-baseline difference to exceed $-0.01$ for image AUROC and AUPRO on the eleven held-out categories.
+
+\section{Results}
+\subsection{Exploratory data analysis}
+The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area ranges from 0.29\% (\emph{screw}) to 7.93\% (\emph{tile}); global terciles define small ($\le0.73\%$), medium and large defects. Textures have low non-stationarity (0.041) and low mean-image structure (0.405); objects score 0.398 and 0.902, which justifies the texture/object split and the orientation-preserving policy (Fig.~\ref{fig:char}). Fig.~\ref{fig:sizes} shows the defect-size distribution.
 
 \begin{figure*}[t]
 \centering
@@ -64,23 +98,6 @@ Images are resized to $256\times256$ px and centre-cropped to $224\times224$ px;
 \caption{Class balance per category. Training is normal-only; the anomalous share of the test set varies from 40\% to 84\%, so F1 depends on prevalence and balanced accuracy is reported alongside.}
 \label{fig:counts}
 \end{figure*}
-
-\subsection{Feature extraction}
-Classical descriptors are computed on a $28\times28$ px sliding window with stride 14 px: multi-radius uniform LBP histograms (radii 1, 2, 3; 8 neighbours), six Haralick GLCM properties at four orientations with 64 grey levels, HOG with 9 orientations, a Gabor bank (two frequencies, four orientations) summarized by mean and standard deviation of the magnitude, and HSV colour moments; the concatenation is 112-D. The deep branch uses a frozen ImageNet-pretrained WideResNet-50-2: we take \emph{layer2} (512-D) and \emph{layer3} (1024-D), apply $3\times3$ neighbourhood average pooling, and concatenate to 1536-D. A multi-scale variant extracts features at input scales 1.0 and 1.5 and concatenates the two 1536-D descriptors (3072-D). Features are standardised on normal training patches only.
-
-\subsection{Detector and compression}
-Let $M=\{\mathbf{m}_1,\dots,\mathbf{m}_N\}\subset\mathbb{R}^d$ be the standardised normal training patches and $\mathbf{p}$ a test patch. The patch score is
-\begin{equation}
-s(\mathbf{p}) = \min_{\mathbf{m}\in M}\lVert \mathbf{p}-\mathbf{m}\rVert_2,
-\end{equation}
-and the image score is $S(I)=\max_{\mathbf{p}\in I}s(\mathbf{p})$; the image is flagged when $S(I)>\tau$. We compress the bank with (i) PCA fitted on normal training patches (128 or 64 dimensions) and (ii) a greedy k-center coreset that selects a subset $C\subset M$ minimising $\max_{\mathbf{m}\in M}\min_{\mathbf{c}\in C}\lVert\mathbf{m}-\mathbf{c}\rVert_2$, the PatchCore selection rule. We compare it with Mahalanobis, one-class SVM, Isolation Forest, a static mean-image rule, and rank and feature fusion (exploratory, three categories; RQ4).
-
-\subsection{Evaluation protocol}
-Metrics are image AUROC, pixel AUROC, AUPRO (PRO integrated over $\mathrm{FPR}\le0.3$), F1 at the validation-selected threshold, balanced accuracy and the observed false-positive rate on test normals. We report macro means over categories (the unit is the category, not the image), mean $\pm$ SD over seeds, paired Wilcoxon with Holm correction and bootstrap 95\% CIs. Gate G2 requires the lower 95\% bootstrap bound of the finalist-minus-baseline difference to exceed $-0.01$ for image AUROC and AUPRO on the eleven held-out categories.
-
-\section{Results}
-\subsection{Exploratory data analysis}
-The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area ranges from 0.29\% (\emph{screw}) to 7.93\% (\emph{tile}); global terciles define small ($\le0.73\%$), medium and large defects. Textures have low non-stationarity (0.041) and low mean-image structure (0.405), whereas objects score 0.398 and 0.902, which justifies the texture/object split and the orientation-preserving policy (Fig.~\ref{fig:char}). Fig.~\ref{fig:sizes} shows the defect-size distribution.
 
 \begin{figure}[t]
 \centering
@@ -97,11 +114,11 @@ The test set is 72.9\% anomalous (Fig.~\ref{fig:counts}). Median mask area range
 \end{figure*}
 
 \subsection{Preprocessing selection}
-Table~\ref{tab:heldout} reports the held-out confirmation (eleven categories, three seeds, classical features). The finalist (\emph{standard} + \emph{per\_type}) improves macro AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over the industrial baseline (AUROC $+0.066$, 95\% CI $[0.033,0.104]$, Holm $p=0.008$; AUPRO $+0.092$ $[0.056,0.134]$, $p=0.005$), and beats the \emph{standard}+\emph{global} control on threshold-free metrics (AUROC $+0.027$ $[0.009,0.048]$, $p=0.047$; AUPRO $+0.031$ $[0.013,0.051]$, $p=0.039$). G2 passes with lower bounds $+0.033$ and $+0.056$; Table~\ref{tab:tried} lists rejected alternatives.
+Table~\ref{tab:heldout} reports the held-out confirmation (eleven categories, three seeds, classical features). The finalist improves macro AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737 over the industrial baseline (AUROC $+0.066$, 95\% CI $[0.033,0.104]$, Holm $p=0.008$; AUPRO $+0.092$ $[0.056,0.134]$, $p=0.005$), and beats the \emph{standard}+\emph{global} control on threshold-free metrics (AUROC $+0.027$ $[0.009,0.048]$, $p=0.047$; AUPRO $+0.031$ $[0.013,0.051]$, $p=0.039$). G2 passes with lower bounds $+0.033$ and $+0.056$; Table~\ref{tab:tried} lists rejected alternatives.
 
 \begin{table}[t]
 \centering
-\caption{Held-out confirmation (11 categories $\times$ 3 seeds, classical, 224 px). Macro over categories; AUROC and AUPRO are mean $\pm$ SD over seeds; Pix. = pixel AUROC; Bal. = balanced accuracy at the 95th-percentile validation threshold.}
+\caption{Held-out confirmation (11 categories $\times$ 3 seeds, classical). Macro over categories; AUROC and AUPRO are mean $\pm$ SD over seeds; Pix. = pixel AUROC; Bal. = balanced accuracy.}
 \label{tab:heldout}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -117,11 +134,11 @@ std+global & 0.813$\pm$0.122 & 0.707$\pm$0.134 & 0.889 & 0.672 & 0.727 \\
 \end{table}
 
 \subsection{Full benchmark}
-Table~\ref{tab:full15} reports the full fifteen-category benchmark (one seed; per-category values in Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860, pixel AUROC 0.976 versus 0.921, and AUPRO 0.915 versus 0.764. This magnitude is consistent with PatchCore-style banks~\cite{roth2022patchcore}, though our pipeline precludes a direct comparison. The gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837), so H1 is again disconfirmed. PCA compression retains most of the accuracy for a fraction of the memory: PCA-128 reaches 0.959 AUROC with 93 MB and PCA-64 0.950 with 46 MB, versus 1111 MB for the 1536-D bank; the classical bank is cheapest at 23 MB but also weakest.
+Table~\ref{tab:full15} reports the full fifteen-category benchmark (one seed; per-category values in Table~\ref{tab:percat}). Deep features lead on every metric: macro image AUROC 0.967 versus 0.860, pixel AUROC 0.976 versus 0.921, and AUPRO 0.915 versus 0.764. This magnitude is consistent with PatchCore-style banks~\cite{roth2022patchcore}, though our pipeline precludes direct comparison. The gap holds on textures (0.979 versus 0.906) and objects (0.960 versus 0.837), so the first clause of H1 is disconfirmed. PCA retains most of the accuracy for a fraction of the memory: PCA-128 reaches 0.959 AUROC with 93 MB and PCA-64 0.950 with 46 MB, versus 1111 MB; the classical bank is cheapest at 23 MB but weakest.
 
 \begin{table}[t]
 \centering
-\caption{Full 15-category benchmark (macro over categories). Per-category values are in Table~\ref{tab:percat}.}
+\caption{Full 15-category benchmark (macro over categories); per-category values in Table~\ref{tab:percat}.}
 \label{tab:full15}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -143,7 +160,7 @@ Memory (MB) & 23.3 & 1111.4 & 92.6 & 46.3 \\
 
 \begin{table}[t]
 \centering
-\caption{Per-category image AUROC (classical / deep 1536D / PCA 128 / PCA 64). Macro values are in Table~\ref{tab:full15}.}
+\caption{Per-category image AUROC (classical / deep / PCA 128 / PCA 64); macro values in Table~\ref{tab:full15}.}
 \label{tab:percat}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -181,26 +198,26 @@ Table~\ref{tab:rq} summarises the RQ1--RQ4 answers.
 \toprule
 RQ & Answer (evidence) \\
 \midrule
-RQ1 & Deep features win the 15-category benchmark (0.967 vs 0.860 AUROC; 0.915 vs 0.764 AUPRO), including textures (0.979 vs 0.906). H1 is disconfirmed. \\
-RQ2 & Deep beats classical in 11/13 conditions for the finalists and 13/13 for the baselines ($p\le0.007$); the augmentation profile, not the family, governs rotation (0.966 industrial versus 0.680 clean-selected); 12.8\% of normals are flagged at a nominal 5\%. \\
+RQ1 & Deep wins all fifteen categories (0.967 vs 0.860 AUROC; 0.915 vs 0.764 AUPRO), textures included (0.979 vs 0.906); the first clause of H1 fails. \\
+RQ2 & Deep beats classical in 11/13 conditions (finalists) and 13/13 (baselines, $p\le0.007$); the profile, not the family, governs rotation (0.966 vs 0.680); 12.8\% of normals are flagged at a nominal 5\%. \\
 RQ3 & PCA-128/64 keep 0.959/0.950 AUROC at 93/46 MB versus 1111 MB; the coreset uses 12 MB (0.0032 drop). \\
-RQ4 & Fusion is competitive but not uniformly better (three-category exploration). \\
+RQ4 & Fusion never beats the deep bank: on three development categories rank fusion scores 0.928/1.000/0.754 against 0.999/1.000/0.986 for deep (\emph{carpet}/\emph{bottle}/\emph{metal\_nut}). \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Compression and cost}
-A coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{carpet} (0.0032 AUROC drop) and from 960 MB to 12 MB on \emph{bottle} (0.0016); PCA is the coarser lever (Table~\ref{tab:full15}). Latency does not follow memory: on an AMD Ryzen 7 7735HS (16 threads) with an NVIDIA GeForce RTX 4050 Laptop GPU (6 GB), one \emph{carpet} image takes 874 ms with the classical branch despite its 27 MB bank, because handcrafted descriptors are expensive per window; deep needs 138 ms with a 1286 MB bank, and the coreset is cheapest and fastest (23 ms, 12 MB). On a CPU-only edge device the ranking would change, since only the deep branch uses the GPU.
+A coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{carpet} (0.0032 AUROC drop) and from 960 to 12 MB on \emph{bottle} (0.0016); PCA is the coarser lever (Table~\ref{tab:full15}). Latency does not follow memory: on an AMD Ryzen 7 7735HS (16 threads) with an NVIDIA GeForce RTX 4050 Laptop GPU (6 GB), one \emph{carpet} image takes 874 ms with the classical branch despite its 27 MB \emph{carpet} bank, because handcrafted descriptors are expensive per window; deep needs 138 ms with a 1286 MB bank, and the coreset is cheapest and fastest (23 ms, 12 MB). PCA banks were not timed. On a CPU-only edge device the ranking would change, since only the deep branch uses the GPU.
 
 \subsection{Deep confirmation}
-On four development categories the deep finalist reaches macro AUROC/AUPRO 0.998/0.949 against 0.992/0.935 for the baseline: directionally consistent but not significant, since at saturation with four categories the smallest attainable $p$-value is 0.125.
+On four development categories the deep finalist reaches 0.998/0.949 AUROC/AUPRO against 0.992/0.935: directionally consistent but not significant, since at saturation with four categories the smallest attainable $p$-value is 0.125.
 
 \subsection{Robustness}
-On four development categories, three seeds and thirteen conditions (Table~\ref{tab:robust}), deep features beat classical under both profiles: thirteen of thirteen conditions for the baselines (Holm-corrected $p\le0.007$) and eleven of thirteen for the finalists (paired Wilcoxon over category$\times$seed, four independent categories). Within the deep branch the clean-selected finalist is not the robust choice: the industrial baseline is significantly better under heavy blur ($-0.07$), perspective ($-0.29$) and in-plane rotation ($-0.30$), while the finalist wins on clean data ($+0.005$). The classical branch mirrors this: its finalist wins on rotation ($+0.07$) and loses on heavy blur ($-0.24$). Rotation is the only condition where the classical finalist beats the deep one (0.839 versus 0.680), yet the deep industrial baseline reaches 0.966, so the profile rather than the representation governs in-plane shift. AUPRO orders the cells identically (clean 0.735--0.940). Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition.
+Across four development categories, three seeds and thirteen conditions (Table~\ref{tab:robust}), deep features beat classical in 13/13 conditions for the baselines and 11/13 for the finalists (Holm-corrected $p\le0.007$, paired over category$\times$seed). Within the deep branch the finalist is not the robust choice: the industrial baseline is significantly better under heavy blur ($-0.07$), perspective ($-0.29$) and in-plane rotation ($-0.30$), while the finalist wins on clean data ($+0.005$). The classical branch mirrors this: its finalist wins on rotation ($+0.07$) and loses on heavy blur ($-0.24$). Rotation is the only condition where the classical finalist beats the deep one (0.839 vs 0.680), yet the deep industrial baseline reaches 0.966: the profile, not the representation, governs in-plane shift. AUPRO orders the cells identically. Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition.
 
 \begin{table}[t]
 \centering
-\caption{Robustness on four development categories, three seeds, macro over categories (AUROC). ``base'' is the industrial profile, ``final'' standard+per\_type; SD over seeds $\le0.05$.}
+\caption{Robustness on four development categories, three seeds (macro AUROC). ``base'' = industrial profile, ``final'' = standard+per\_type; seed SD $\le0.05$.}
 \label{tab:robust}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -278,37 +295,45 @@ no neighbourhood pooling & 0.995 & 0.958 & 0.998 & 0.958 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ablation} isolates the feature-design choices. Layer2+3 gives the best AUROC on \emph{carpet} (0.999) with AUPRO 0.947/0.946. Layer2 alone loses 0.008 AUROC but improves AUPRO (0.954/0.962) at a third of the memory, while layer3 alone loses localisation (0.918/0.905): the layers carry different information, and layer2 is the better single choice for maps. Multi-scale buys at most 0.005 AUPRO for twice the memory, and dropping pooling raises AUPRO to 0.958 on both categories at a cost of 0.004/0.002 AUROC.
+Table~\ref{tab:ablation} isolates the feature-design choices. Layer2+3 gives the best \emph{carpet} AUROC with AUPRO 0.947/0.946. Layer2 alone loses 0.008 AUROC but improves AUPRO (0.954/0.962) at a third of the memory, while layer3 alone loses localisation (0.918/0.905): the layers carry different information, and layer2 is the better single choice for maps. Multi-scale buys at most 0.005 AUPRO for twice the memory, and dropping pooling raises AUPRO to 0.958 on both categories at a cost of 0.004/0.002 AUROC.
 
-Five-fold cross-validation over the normal training split (four development categories, two seeds, forty folds per representation) gives classical macro AUROC $0.894$ ($0.824\pm0.002$, $0.965\pm0.002$, $0.997\pm0.001$ and $0.790\pm0.020$ on \emph{carpet}, \emph{leather}, \emph{bottle} and \emph{metal\_nut}) and deep macro $0.997\pm0.002$ on the same folds: fold-to-fold variation is an order of magnitude smaller than the between-category differences, so neither representation is sensitive to which normals enter the bank, and the classical--deep gap survives the split. Balanced accuracy stays below AUROC (0.63 on \emph{leather}), again because a validation percentile does not transfer to test normals. Unsupervised clustering finds no usable separation: $k$-means on PCA or ICA projections gives an adjusted Rand index between $-0.03$ and $0.03$ on all four categories, so global cluster structure cannot replace patch-level modelling. A supervised random forest on pooled classical features reaches AUROC 0.95--1.00 from five of 224 pooled features selected by importance; a small subset carries most of the class signal, but this analysis uses test labels and is reported only as feature relevance, never to fit the detector. Finally, training with a single distortion (R3) restores performance under that distortion---blur-trained \emph{carpet} scores 0.843 on blurred images, against a 0.686 macro for the clean-trained finalist under heavy blur---but it can destroy clean detection (clean AUROC 0.378 for blur-trained \emph{carpet} and 0.418 for noise-trained \emph{bottle}), so distortion-specific training cannot replace multi-condition calibration.
+Five-fold cross-validation over the normal training split (four development categories, two seeds, forty folds per representation) gives classical macro AUROC $0.894$ ($0.824\pm0.002$, $0.965\pm0.002$, $0.997\pm0.001$ and $0.790\pm0.020$ on \emph{carpet}, \emph{leather}, \emph{bottle} and \emph{metal\_nut}) and deep macro $0.997\pm0.002$ on the same folds. Fold-to-fold variation is an order of magnitude smaller than the between-category differences, so neither representation is sensitive to which normals enter the bank. Balanced accuracy stays below AUROC (0.63 on \emph{leather}), again because a validation percentile does not transfer to test normals.
+
+Unsupervised clustering finds no usable separation: $k$-means on PCA or ICA projections gives an adjusted Rand index between $-0.03$ and $0.03$ on all four categories, so global cluster structure cannot replace patch-level modelling. A supervised random forest~\cite{breiman2001random} reaches AUROC 0.95--1.00 from five of 224 pooled classical features; a small subset carries most of the class signal, but this analysis uses test labels and is reported as feature relevance, never used to fit the detector.
+
+Finally, training with a single distortion restores performance under that distortion---blur-trained \emph{carpet} scores 0.843 on blurred images, against a 0.686 macro for the clean-trained finalist under heavy blur---but it can destroy clean detection (clean AUROC 0.378 for blur-trained \emph{carpet} and 0.418 for noise-trained \emph{bottle}), so distortion-specific training cannot replace multi-condition calibration.
 
 \section{Discussion}
 The held-out result is the strongest evidence: on eleven categories not used for selection, the finalist improves macro AUROC over the industrial baseline and beats the augmentation-only control, clearing the margin on ten of eleven categories (AUROC) and all eleven (AUPRO). The orientation policy is therefore not cosmetic: it changes which normal patches enter the bank.
 
-Our hypothesis that hand-crafted features would stay competitive on textures failed: the deep bank wins in all fifteen categories and the per-category gaps are one-sided. We report the disconfirmation rather than reframing it post hoc; the classical case is memory, not parity.
+H1's first clause failed: the deep bank wins in all fifteen categories and the gaps are one-sided. We report the disconfirmation rather than reframing it post hoc; the classical case is memory, not parity.
 
-Aggressive restoration lowered AUROC and broke bottle detection, so it is rejected; no profile dominates both axes, so the standard profile serves clean data and the industrial one the robustness baseline.
+Aggressive restoration lowered AUROC and broke bottle detection, so it is rejected; no profile dominates both axes.
 
-Threshold calibration is a first-class limitation. A percentile of normal validation scores does not control the false-positive rate on test normals: at the 95th percentile we observe 0.278 on the development categories and 0.128 on the held-out categories, against a nominal 0.05, so the operating threshold must be reported with the observed rate, not the nominal one.
+Threshold calibration is a first-class limitation: a percentile of normal validation scores does not control the false-positive rate on test normals. At the 95th percentile we observe 0.278 (development) and 0.128 (held-out) against a nominal 0.05, so the operating threshold must be reported with its observed rate.
 
-Against the pre-registered objectives: O1 (grouped categories), O2 (0.967 $\ge 0.95$), O5 (cross-validation, paired tests), O6 (released configurations) and O7 (defect and size analyses) are met. O3 is only partly met: the coreset reaches 1\% of the bank at a 0.003 AUROC cost, but on three categories instead of the ten required. O4 is partly met: across three seeds the deep industrial profile keeps AUROC $\ge0.92$ under every corruption at severity 0.6, but on four categories rather than the ten required.
+Against the pre-registered objectives, O1, O2 (0.967 $\ge 0.95$), O5, O6 and O7 are met. O3 is partly met: the coreset reaches 1\% of the bank at a 0.003 AUROC cost, on three categories instead of the ten required. O4 is partly met: across three seeds the deep industrial profile keeps AUROC $\ge0.92$ at severity 0.6, on four categories rather than ten.
 
-Three deployment choices follow: prefer the deep coreset when memory or latency bind, since it is both smallest and fastest; train with industrial augmentation when the camera or part can move; calibrate the threshold on the target condition.
+Three deployment choices follow: prefer the deep coreset when memory or latency bind; train with industrial augmentation when the camera or part can move; calibrate the threshold on the target condition.
 
-Limitations include a single dataset; synthetic corruptions that approximate rather than reproduce real acquisition drift; a one-seed fifteen-category study; no held-out deep run; a frozen ImageNet backbone that may encode dataset biases; and the assumption that the category is known at test time.
+\subsection{Limitations}
+The comparison rests on one dataset, and our corruptions approximate rather than reproduce real drift, so the robustness ordering is indicative rather than transferable. The fifteen-category benchmark uses one seed, and no deep run was confirmed on the held-out categories: the gate certifies the preprocessing choice for the classical branch only. The frozen ImageNet backbone may encode dataset biases, and the protocol assumes a known category at test time.
 
-Ethics and data. MVTec AD is distributed under CC BY-NC-SA 4.0 and used here for non-commercial research; no external or web data was collected, and the images show manufactured parts, so no personal-data or privacy issue arises. The exposure is deployment rather than data: a false negative can release a defective part, while false alarms impose rework, and a detector tuned on one studio-like benchmark may fail silently on another line. Compute was one laptop GPU, so energy cost is small. A calibrated two-stage router raises pooled AUROC from 0.930 to 0.971 with exact routing on the five categories tested, but changes the known-category assumption. Future work includes real degraded images, generalist backbones, and domain adaptation.
+\subsection{Ethics and data}
+MVTec AD is distributed under CC BY-NC-SA 4.0 and used here for non-commercial research; no external or web data was collected, and the images show manufactured parts, so no personal-data or privacy issue arises. The exposure is deployment, not data: a false negative can release a defective part, while false alarms impose rework, and a detector tuned on one studio-like benchmark may fail silently on another line. Compute was one laptop GPU, so energy cost is small.
+
+\subsection{Future work}
+A calibrated two-stage router raises pooled AUROC from 0.930 to 0.971 with exact routing on the five categories tested, but it changes the known-category assumption. The remaining work is real degraded images, generalist backbones, threshold recalibration per acquisition condition, and domain adaptation.
 
 \section{Conclusion}
-The problem was to compare classical and deep patch-memory detectors under one detector and split while quantifying robustness, cost and the effect of preprocessing. The solution fixes detector, splits and threshold protocol, varies only the representation and the preprocessing policy, and is judged by pre-registered criteria. It solves the clean-data part: the finalist clears the held-out non-inferiority gate, deep features reach 0.967 AUROC over fifteen categories, compression keeps 0.950--0.959 at 46--93 MB, and cross-validation bounds sensitivity to the normal subset. It does not solve acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, a clean-calibrated threshold over-flags normal images at a nominal 5\%, distortion-specific training destroys clean detection, and global clustering does not separate defectives. The contribution is a reproducible measurement of where representation and preprocessing help, an explicit map of where they do not, and the open objectives O3 and O4.
+The problem was to compare classical and deep patch-memory detectors under one detector and split while quantifying robustness, cost and the effect of preprocessing. The solution fixes detector, splits and threshold protocol, varies only the representation and the preprocessing policy, and is judged by pre-registered criteria. It solves the clean-data part: the finalist clears the held-out gate, deep features reach 0.967 AUROC over fifteen categories, compression keeps 0.950--0.959 at 46--93 MB, and cross-validation bounds sensitivity to the normal subset. It does not solve acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, a clean-calibrated threshold over-flags normal images at a nominal 5\%, distortion-specific training destroys clean detection, and global clustering does not separate defectives. The contribution is a reproducible measurement of where representation and preprocessing help, where they do not, and the open objectives O3 and O4.
 
 \clearpage
 \appendices
 \section{Experiments Tried and Discarded}
-Rejected alternatives and their decisions are listed below; negative results are kept.
 \begin{table}[!h]
 \centering
-\caption{Development experiments and the decisions they motivated; ``held-out'' is the eleven confirmation categories and ``dev'' the four development categories.}
+\caption{Development experiments and the decisions they motivated (``held-out'' = eleven confirmation categories, ``dev'' = four development categories).}
 \label{tab:tried}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -316,9 +341,7 @@ Rejected alternatives and their decisions are listed below; negative results are
 \toprule
 Experiment & Result & Decision \\
 \midrule
-industrial augmentation (held-out, 3 seeds) & AUROC 0.773 / AUPRO 0.645 & baseline \\
 aggressive restoration (dev, 2 cats) & AUROC 0.805; bottle F1 0.25 & reject \\
-resolution 384 (dev, 2 cats) & AUPRO 0.790 & defer \\
 threshold 90 (dev, 4 cats) & F1 0.850, FPR 0.41 & recall-first \\
 threshold 95 (dev, 4 cats) & F1 0.850, FPR 0.28 & chosen \\
 threshold 99 (dev, 4 cats) & F1 0.796 & too strict \\
@@ -328,9 +351,9 @@ test-tuned F1 & AUROC 0.932, test labels & rejected \\
 \end{table}
 
 \section{Reproducibility}
-The repository provides \texttt{requirements.txt}, \texttt{requirements-lock.txt}, \texttt{requirements-dev.txt}, \texttt{setup\_env.sh}, \texttt{configs/default.json} and \texttt{configs/preprocessing\_finalist.json}. Tests run with \texttt{pytest tests/} (72 tests). Every study in this paper is reproduced by one documented command (\texttt{README.md}, \texttt{scripts/}). All result files are stored under \texttt{results/}, and every run records the configuration hash and git commit. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad} (private during development; access on request).
+The repository provides pinned requirements, an environment script and the reported configs; tests run with \texttt{pytest tests/} (72 tests). Every study is reproduced by one documented command (\texttt{README.md}, \texttt{scripts/}). All result files are stored under \texttt{results/}, and every run records the configuration hash and git commit. Code and result files: \url{https://github.com/Crownyny/dva263-pro1-mvtec-ad} (private while the course runs; access on request).
 
-\begin{thebibliography}{17}
+\begin{thebibliography}{16}
 \bibitem{bergmann2019mvtec} P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger, ``MVTec AD -- A comprehensive real-world dataset for unsupervised anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2019, pp. 9584--9592. doi:10.1109/CVPR.2019.00982.
 \bibitem{bergmann2021aupro} P. Bergmann, K. Batzner, M. Fauser, D. Sattlegger, and C. Steger, ``The MVTec anomaly detection dataset: A comprehensive real-world dataset for unsupervised anomaly detection,'' \emph{International Journal of Computer Vision}, vol. 129, no. 4, pp. 1038--1059, 2021. doi:10.1007/s11263-020-01400-4.
 \bibitem{roth2022patchcore} K. Roth, L. Pemula, J. Zepeda, B. Sch\"olkopf, T. Brox, and P. Gehler, ``Towards total recall in industrial anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2022, pp. 14298--14308. doi:10.1109/CVPR52688.2022.01392.
@@ -342,7 +365,6 @@ The repository provides \texttt{requirements.txt}, \texttt{requirements-lock.txt
 \bibitem{haralick1973glcm} R. M. Haralick, K. Shanmugam, and I. Dinstein, ``Textural features for image classification,'' \emph{IEEE Trans. Systems, Man, and Cybernetics}, vol. SMC-3, no. 6, pp. 610--621, 1973. doi:10.1109/TSMC.1973.4309314.
 \bibitem{zagoruyko2016wide} S. Zagoruyko and N. Komodakis, ``Wide residual networks,'' in \emph{Proc. British Machine Vision Conference (BMVC)}, 2016, pp. 87.1--87.12. doi:10.5244/C.30.87.
 \bibitem{breiman2001random} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001. doi:10.1023/A:1010933404324.
-\bibitem{vandermaaten2008tsne} L. van der Maaten and G. Hinton, ``Visualizing data using t-SNE,'' \emph{Journal of Machine Learning Research}, vol. 9, pp. 2579--2605, 2008.
 \bibitem{dalal2005hog} N. Dalal and B. Triggs, ``Histograms of oriented gradients for human detection,'' in \emph{Proc. IEEE Computer Society Conf. Computer Vision and Pattern Recognition (CVPR)}, vol. 1, 2005, pp. 886--893. doi:10.1109/CVPR.2005.177.
 \bibitem{sener2018coreset} O. Sener and S. Savarese, ``Active learning for convolutional neural networks: A core-set approach,'' in \emph{Proc. International Conference on Learning Representations (ICLR)}, 2018.
 \bibitem{scholkopf2001ocsvm} B. Sch\"olkopf, J. C. Platt, J. Shawe-Taylor, A. J. Smola, and R. C. Williamson, ``Estimating the support of a high-dimensional distribution,'' \emph{Neural Computation}, vol. 13, no. 7, pp. 1443--1471, 2001. doi:10.1162/089976601750264965.

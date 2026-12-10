@@ -31,7 +31,7 @@
 
 - [x] 1-NN patch memory bank with equation; k-center coreset; PCA compression; Mahalanobis/OCSVM/IForest/static/fusion comparisons (3 categories, exploratory).
 - [x] Composable pipeline and reproducible configuration; fair comparison (same features/split).
-- [x] Compression and memory cost reported (classical 27 MB vs deep 1.3 GB; PCA 107/54 MB; coreset 12 MB).
+- [x] Compression and memory cost reported (macro: classical 23.3 MB vs deep 1111.4 MB; PCA-128 92.6 MB, PCA-64 46.3 MB; coreset 12 MB on `carpet`).
 - Evidence: `src/detectors.py`, `src/pipeline.py`, `results/phase3/`, report §III-D, §IV-D.
 
 ## 5. Evaluation and interpretation — 15 pts — 🟢 strong
@@ -44,7 +44,7 @@
 - [x] Full 15-category benchmark: classical 0.860, deep 0.967, PCA-128 0.959, PCA-64 0.950 image AUROC; per-category table in Appendix C (`results/full15/summary_full15.json`).
 - [x] k-fold cross-validation: 40 folds (4 categories x 2 seeds x 5 folds), macro AUROC 0.894, fold SD <=0.020 (`results/evaluation/cv/2440b62f0073/`).
 - [x] Isolated-distortion train/test: 8 conditions; restores robustness but can destroy clean detection (0.378, 0.418) (`results/evaluation/isolated/`).
-- [x] Qualitative localisation figure (Fig. 4): input + ground-truth contour vs predicted score map for four categories, deep vs classical (`scripts/make_qualitative_figure.py`).
+- [x] Qualitative localisation figure (Fig. 5): input + ground-truth contour vs predicted score map for four categories, deep vs classical (`scripts/make_qualitative_figure.py`).
 - [x] Per-defect-type and defect-size error analysis: scratch/colour hardest for classical, small defects hardest for both; AUROC 0.942 vs 0.983 by size for deep (`results/full15/size_analysis.json`).
 - Evidence: `docs/phases/PHASE_2_preprocessing.md` §3l–§3n; `results/preprocessing/p2_heldout`, `p2_deep_dev`, `p3_corrupted_geometric`.
 
@@ -58,7 +58,7 @@
 
 ## 7. Research and references — 10 pts — 🟢 strong
 
-- [x] 17 references, all peer-reviewed; recent work prioritised (2021–2024: Bergmann 2021, Roth 2022, Defard 2021, Gudovskiy 2022, Liu 2023, Batzner 2024) plus method classics (LBP, GLCM, HOG, WRN, RF, t-SNE) and primary citations (OCSVM, IForest, coreset, corruption robustness).
+- [x] 16 references, all peer-reviewed; recent work prioritised (2021–2024: Bergmann 2021, Roth 2022, Defard 2021, Gudovskiy 2022, Liu 2023, Batzner 2024) plus method classics (LBP, GLCM, HOG, WRN, RF) and primary citations (OCSVM, IForest, coreset, corruption robustness).
 - [x] Metadata verified via Crossref (titles, authors, venues, volumes, pages, DOIs).
 - [x] No web pages; no invented references; SPADE (arXiv) removed.
 - [x] Critical comparison with published MVTec numbers: the magnitude agrees with PatchCore-style banks, with an explicit caveat that the simplified pipeline and single seed prevent a direct numerical comparison.
@@ -70,7 +70,7 @@
 - [x] Abstract, Introduction, Background, Methodology, Evaluation, Discussion, Conclusion, References, Appendices.
 - [x] Figures with captions and in-text references; tables with captions; equations for scoring/coreset.
 - [x] Repository link (private during development) and reproducibility appendix; `requirements-lock.txt`.
-- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,443 words, no placeholders.
+- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,439 words (`pdftotext -layout`), no placeholders.
 - Evidence: `report/DVA263_PRO1_Group_3.tex/.pdf/.docx`, `report/build_report.py`.
 
 ## Deliverables
