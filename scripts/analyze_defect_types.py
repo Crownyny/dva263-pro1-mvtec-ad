@@ -57,7 +57,7 @@ def main() -> None:
     p.add_argument("--output", default=None, help="defaults to <results-dir>/defect_type_analysis.json")
     args = p.parse_args()
 
-    config = load_config(args.config)
+    config = {} if args.dataset_root else load_config(args.config)
     root = args.dataset_root or config.get("dataset_root", "./MVTecAD")
     results_dir = Path(args.results_dir)
     output = Path(args.output) if args.output else results_dir / "defect_type_analysis.json"
@@ -81,7 +81,16 @@ def main() -> None:
                 )
             types = np.asarray([s["defect_type"] for s in ds.samples])
 
-            for defect_type in sorted(set(types[y == 1].tolist())):
+            expected_types = set(types[y == 1].tolist())
+            for model in MODELS:
+                stored_map = entry.get("models", {}).get(model, {}).get("per_defect_auroc", {})
+                if stored_map and set(stored_map) != expected_types:
+                    raise ValueError(
+                        f"{cat}/{model}: stored defect types {sorted(stored_map)} do not match "
+                        f"the dataset {sorted(expected_types)}"
+                    )
+
+            for defect_type in sorted(expected_types):
                 n_anomaly = int(((y == 1) & (types == defect_type)).sum())
                 if n_anomaly < 2:
                     skipped.append({"category": cat, "defect_type": defect_type, "n_anomaly": n_anomaly})

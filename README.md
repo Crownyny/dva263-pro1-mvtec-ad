@@ -133,7 +133,7 @@ Every number in the report is backed by a JSON artefact committed under `results
 | §IV-A — EDA tables and figures | `results/eda/` (`eda_summary.{json,md}`, CSVs, `figures/`) | `scripts/run_eda.py` |
 | Appendix A — experiments tried and discarded | this README, `docs/phases/`, `results/` history | — |
 
-The derived analyses read what the runs stored and never re-extract features: `analyze_defect_size` and `analyze_defect_types` re-enumerate the dataset to recover masks, labels and counts (no GPU needed); `analyze_defect_types` aggregates the run-time `per_defect_auroc` map and aborts if a value disagrees with the stored per-image scores. Per-image scores, labels and the full configuration are stored in `metrics_detailed.json`; study runs additionally record a configuration hash and git commit.
+The derived analyses read what the runs stored and never re-extract features: `analyze_defect_size` re-enumerates the dataset to recover masks, and `analyze_defect_types` to recover labels and counts (no GPU needed); `analyze_defect_types` aggregates the run-time `per_defect_auroc` map and aborts if a value disagrees with the stored per-image scores. Per-image scores, labels and the full configuration are stored in `metrics_detailed.json`; study runs additionally record a configuration hash and git commit.
 
 ## Reproduce headline numbers
 
