@@ -99,8 +99,15 @@ def build_pipeline(config: dict) -> Pipeline:
 
     detector_name = config["detector"]
     detector_kwargs = dict(config.get("detector_kwargs", {}))
+    # Where the memory bank lives. The 1-NN query is the runtime bottleneck for
+    # deep features (a ~1 GB float32 bank, 1536-D, ~784 patches per image); on a
+    # CPU bank a single corrupted test pass takes minutes. ``None`` keeps the
+    # historical behaviour (CPU tensor), so existing callers are unaffected.
+    detector_device = config.get("detector_device")
 
     def detector_factory(features: torch.Tensor):
+        if detector_device is not None:
+            features = features.to(torch.device(detector_device))
         return registry.get(registry.DETECTORS, detector_name)(features, **detector_kwargs)
 
     return Pipeline(

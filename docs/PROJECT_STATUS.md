@@ -59,7 +59,7 @@
 - **P1-A/B/C done** (dev screen, dev confirmation, threshold percentile 95); **P1-C reviewed**: the validation percentile does not control the test false-alarm rate (observed FPR 0.28 vs 0.05 nominal at p95). Paired statistics on P1-B, geometric test corruptions with aligned masks, two sweep bug fixes and a frozen finalist config (`configs/preprocessing_finalist.json`) — see phase doc §3h–§3k.
 - **P2 held-out done, G2 confirmed** (§3l): finalist `standard+per_type` macro AUROC **0.839** / AUPRO **0.737** vs baseline **0.773/0.645**; ΔAUROC **+0.0664** [+0.0328, +0.1044], ΔAUPRO **+0.0919** [+0.0561, +0.1339]; also significantly better than the `standard+global` control on AUROC/AUPRO/pixel AUROC. Held-out FPR@95 = **0.128** observed vs 0.05 nominal.
 - **Deep confirmation done** (§3m): finalist **0.998 AUROC / 0.949 AUPRO** vs baseline **0.992 / 0.935**; directionally better (`metal_nut` 0.971→0.993 AUROC), **not significant** (n=4 dev cats, saturation).
-- **Clean-vs-corrupted done** (§3n, 1 seed, geometric included): finalist better in 11/13 conditions; baseline better under heavy blur; FPR high under corruption (report observed FPR). Reduced scope (1 seed) → directional; 3-seed is future work.
+- **Clean-vs-corrupted done at three seeds, both families** (`results/preprocessing/robustness_families.json`): 48 runs = 4 dev categories × 3 seeds × 2 profiles × 2 representations, 13 conditions each. Classical finalist beats its baseline in 11/13; deep beats classical in 11/13 for finalists and 13/13 for baselines (paired Wilcoxon over category×seed, Holm, p ≤ 0.007). Key finding: the augmentation profile, not the representation, governs in-plane rotation — the deep industrial baseline reaches 0.966 where the deep clean-selected finalist drops to 0.680. FPR stays high under corruption (report observes it).
 - **Default frozen (`standard+per_type`):** `configs/default.json` updated; `augmentation_policy` wired into `src/evaluate.py` + all runners; post-freeze regression on `carpet`: classic **0.8210**, deep **0.9988**, PCA128 0.9916, PCA64 0.9767; **72 tests pass**.
 - **Remaining (not blocking Phase 2):** 3-seed clean-vs-corrupted; run the EDA on the real dataset (#2).
 - **Plan/doc:** `docs/plans/PHASE_2_preprocessing_plan.md`, `docs/phases/PHASE_2_preprocessing.md`.
@@ -102,6 +102,7 @@
 - **Error analysis done:** per defect type and per defect-size tercile → `results/full15/size_analysis.json`.
 - **Phase doc:** `docs/phases/PHASE_3_evaluation.md`.
 - **Phase doc (R1/R6 closure):** `docs/phases/PHASE_11_cv_deep_and_r6_calibration.md`.
+- **Phase doc (robustness, 3 seeds, both families):** `docs/phases/PHASE_12_robustness_3seeds.md`.
 
 ## Phase 7 — Visualization & result analysis ✅
 
@@ -110,14 +111,14 @@
 
 ## Phase 8 — Discussion, limitations, ethics, future work ✅
 
-- **Implemented:** report §V covers interpretation (held-out gain, H1 disconfirmation, size effect, compression), limitations (single dataset, synthetic corruptions, one seed for robustness and 15-cat, no held-out deep run, frozen backbone, known category), ethics (false negatives vs false positives; observed 12.8% FPR at nominal 5%) and future work (real degraded images, generalist backbones, domain adaptation, router, per-condition calibration).
+- **Implemented:** report §V covers interpretation (held-out gain, H1 disconfirmation, size effect, compression), limitations (single dataset, synthetic corruptions, one seed for the 15-cat benchmark, no held-out deep run, frozen backbone, known category), ethics (false negatives vs false positives; observed 12.8% FPR at nominal 5%) and future work (real degraded images, generalist backbones, domain adaptation, per-condition calibration).
 
 ## Phase 9 — Report ✅
 
 - **Final report:** `report/DVA263_PRO1_Group_3.tex` (IEEEtran, conference) → PDF via `tectonic` (7 pages, 4,429 words) → DOCX via pandoc + `report/finalize_docx.py`. 17 verified references (Crossref DOIs); 4 figures (incl. qualitative anomaly maps), 8 tables, 2 equations. Build: `python report/build_report.py`.
 - **Content:** Abstract, Introduction (RQ1–RQ4, H1–H4, contributions), Background & related work, Methodology (data/protocol, preprocessing, features, detector, evaluation), Results (EDA, preprocessing selection, full benchmark, compression, deep confirmation, robustness, feature & error analysis), Discussion (incl. limitations, ethics), Conclusion, References, Appendices (tried-and-discarded, reproducibility, per-category table).
-- **Problem-to-solution thread:** the Introduction states the proposed solution and how success is defined, §V assesses O1–O7 (O3 partly met, O4 not met), and the Conclusion is structured as problem → solution → evidence → verdict.
-- **Scope notes are explicit in the text:** one seed for the 15-category benchmark; robustness on four development categories at one seed is descriptive; the percentile choice is disclosed as development-selected.
+- **Problem-to-solution thread:** the Introduction states the proposed solution and how success is defined, §V assesses O1–O7 (O3 and O4 partly met), and the Conclusion is structured as problem → solution → evidence → verdict.
+- **Scope notes are explicit in the text:** one seed for the 15-category benchmark; robustness covers four development categories at three seeds (paired tests over category×seed); the percentile choice is disclosed as development-selected.
 - **Layout:** appendices start on a fresh page, Appendix A table is non-floating (kept with its heading), and the per-category table is a single-column float next to its section.
 - **Repo stays private for now** (user will switch visibility manually before submission); the appendix says "access on request".
 - Required sections covered: Abstract, Introduction, Background & related work, Implementation/Methodology, Evaluation, Discussion & Future work, Conclusion, References.

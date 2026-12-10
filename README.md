@@ -104,6 +104,9 @@ python -m scripts.run_isolated_distortion --categories carpet bottle \
 
 # (e) Deep-feature ablation (layers, multi-scale, neighbourhood pooling); resumable
 python -m scripts.run_feature_ablation --categories carpet bottle
+
+# (f) Robustness across families and profiles (needs the corrupted sweeps in results/preprocessing/)
+python -m scripts.analyze_robustness_families   # -> robustness_families.json (mean±SD over seeds, Holm-corrected Wilcoxon)
 ```
 
 ## Reproduce headline numbers

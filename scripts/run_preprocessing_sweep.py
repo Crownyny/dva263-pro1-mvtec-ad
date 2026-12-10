@@ -174,6 +174,10 @@ def main() -> None:
                         "transform the masks (perspective, rotation, translate, zoom_crop)")
     p.add_argument("--corruption-severities", nargs="*", type=float, default=[0.3, 0.6])
     p.add_argument("--n-jobs", type=int, default=8)
+    p.add_argument("--detector-device", choices=["auto", "cpu"], default="auto",
+                   help="Device for the 1-NN memory bank. 'auto' uses CUDA when available; "
+                        "a CPU bank over deep patches dominates the runtime. Not part of the "
+                        "config hash: the device does not change the result (verified in run_cv).")
     p.add_argument("--output-dir", default="./results/preprocessing")
     p.add_argument("--resume", action="store_true",
                    help="skip (category, seed) runs whose JSON already exists")
@@ -214,6 +218,7 @@ def main() -> None:
         "reducer_kwargs": json.loads(args.reducer_kwargs),
         "detector": args.detector,
         "detector_kwargs": json.loads(args.detector_kwargs),
+        "detector_device": str(device) if args.detector_device == "auto" else "cpu",
     }
     study_cfg = {
         "feature": args.feature, "reducer": args.reducer, "detector": args.detector,
@@ -356,7 +361,11 @@ def main() -> None:
             save_json(payload, str(run_path))
             n_runs += 1
             print(f"  {cat} seed={seed}: AUROC={entry['auroc']:.4f} F1op={f1_op['f1']:.4f} "
-                  f"F1or={entry['f1_oracle']['f1']:.4f} thr={threshold:.4f}")
+                  f"F1or={entry['f1_oracle']['f1']:.4f} thr={threshold:.4f}", flush=True)
+            # Release the GPU cache between runs: the 1-NN bank of a texture
+            # category is ~1 GB and repeated alloc/free fragments a 6 GB card.
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
     print(f"[sweep] done: {n_runs} runs, {n_skipped} skipped -> {out_dir}")
 
