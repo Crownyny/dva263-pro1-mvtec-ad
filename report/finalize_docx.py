@@ -18,6 +18,15 @@ from docx.oxml.ns import qn
 ROOT = Path(__file__).resolve().parent
 DOCX = ROOT / "DVA263_PRO1_Group_3.docx"
 
+AUTHORS = [
+    ("Julian David Meneses Daza", "jma26004@student.mdu.se"),
+    ("Carlos Mario Vivas Garcia", "cva25001@student.mdu.se"),
+]
+AFFILIATION = (
+    "Division of Computer Science and Software Engineering, "
+    "Mälardalen University, Västerås, Sweden"
+)
+
 REFERENCES = [
     "P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger, “MVTec AD — A comprehensive real-world dataset for unsupervised anomaly detection,” in Proc. IEEE/CVF CVPR, 2019, pp. 9584–9592. doi:10.1109/CVPR.2019.00982.",
     "P. Bergmann, K. Batzner, M. Fauser, D. Sattlegger, and C. Steger, “The MVTec anomaly detection dataset: A comprehensive real-world dataset for unsupervised anomaly detection,” International Journal of Computer Vision, vol. 129, no. 4, pp. 1038–1059, 2021. doi:10.1007/s11263-020-01400-4.",
@@ -104,23 +113,26 @@ def main() -> int:
     doc = Document(str(DOCX))
     paragraphs = doc.paragraphs
 
-    # Insert author/institute under the title if not already present.
+    # Insert the author block under the title if it is not already present.
     if paragraphs and paragraphs[0].style.name == "Title":
         head = paragraphs[:4]
-        if not any("Group 3" in p.text for p in head):
+        if not any(AUTHORS[0][0] in p.text for p in head):
             target = None
             for p in paragraphs[1:4]:
                 if p.style.name == "Author" or not p.text.strip():
                     target = p
                     break
+            names = " and ".join(name for name, _ in AUTHORS)
+            emails = ", ".join(email for _, email in AUTHORS)
             if target is None:
-                target = _insert_after(paragraphs[0], "Group 3")
+                target = _insert_after(paragraphs[0], names)
             else:
                 for run in list(target.runs):
                     run._element.getparent().remove(run._element)
-                target.add_run("Group 3")
+                target.add_run(names)
                 target.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            _insert_after(target, "DVA263 Applied Machine Learning, Mälardalen University", italic=True)
+            affiliation = _insert_after(target, AFFILIATION, italic=True)
+            _insert_after(affiliation, emails, italic=True)
 
     # Resolve cross-references that pandoc leaves as "[tab:percat]" / "[fig:counts]".
     _resolve_refs(doc, ROOT / "DVA263_PRO1_Group_3.tex")
