@@ -1,0 +1,3425 @@
+{
+  "generated_by": "scripts.analyze_defect_types",
+  "inputs": {
+    "results_glob": "results/full15/*/metrics_detailed.json",
+    "dataset_root": "./MVTecAD",
+    "n_categories": 15
+  },
+  "per_category": [
+    {
+      "category": "bottle",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "broken_large",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "broken_large",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "broken_large",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "broken_large",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "broken_small",
+      "n_anomaly": 22,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "broken_small",
+      "n_anomaly": 22,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "broken_small",
+      "n_anomaly": 22,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "broken_small",
+      "n_anomaly": 22,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 0.9952380952380953
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "bottle",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "bent_wire",
+      "n_anomaly": 13,
+      "auroc": 0.8925729442970822
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "bent_wire",
+      "n_anomaly": 13,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "bent_wire",
+      "n_anomaly": 13,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "bent_wire",
+      "n_anomaly": 13,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cable_swap",
+      "n_anomaly": 12,
+      "auroc": 0.6077586206896551
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cable_swap",
+      "n_anomaly": 12,
+      "auroc": 0.8836206896551724
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cable_swap",
+      "n_anomaly": 12,
+      "auroc": 0.882183908045977
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cable_swap",
+      "n_anomaly": 12,
+      "auroc": 0.9482758620689655
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 0.9686520376175549
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cut_inner_insulation",
+      "n_anomaly": 14,
+      "auroc": 0.7056650246305418
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cut_inner_insulation",
+      "n_anomaly": 14,
+      "auroc": 0.9975369458128079
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cut_inner_insulation",
+      "n_anomaly": 14,
+      "auroc": 0.9913793103448276
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cut_inner_insulation",
+      "n_anomaly": 14,
+      "auroc": 0.9975369458128078
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cut_outer_insulation",
+      "n_anomaly": 10,
+      "auroc": 0.9103448275862069
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cut_outer_insulation",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cut_outer_insulation",
+      "n_anomaly": 10,
+      "auroc": 0.9948275862068966
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cut_outer_insulation",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "missing_cable",
+      "n_anomaly": 12,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "missing_cable",
+      "n_anomaly": 12,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "missing_cable",
+      "n_anomaly": 12,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "missing_cable",
+      "n_anomaly": 12,
+      "auroc": 1.0
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "missing_wire",
+      "n_anomaly": 10,
+      "auroc": 0.9379310344827586
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "missing_wire",
+      "n_anomaly": 10,
+      "auroc": 0.993103448275862
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "missing_wire",
+      "n_anomaly": 10,
+      "auroc": 0.9862068965517241
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "missing_wire",
+      "n_anomaly": 10,
+      "auroc": 0.9948275862068966
+    },
+    {
+      "category": "cable",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "poke_insulation",
+      "n_anomaly": 10,
+      "auroc": 0.5586206896551724
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "poke_insulation",
+      "n_anomaly": 10,
+      "auroc": 0.9344827586206896
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "poke_insulation",
+      "n_anomaly": 10,
+      "auroc": 0.9362068965517242
+    },
+    {
+      "category": "cable",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "poke_insulation",
+      "n_anomaly": 10,
+      "auroc": 0.9672413793103449
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "crack",
+      "n_anomaly": 23,
+      "auroc": 0.8185255198487713
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "crack",
+      "n_anomaly": 23,
+      "auroc": 0.9716446124763705
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "crack",
+      "n_anomaly": 23,
+      "auroc": 0.9640831758034026
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "crack",
+      "n_anomaly": 23,
+      "auroc": 0.9697542533081285
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 22,
+      "auroc": 0.6185770750988142
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 22,
+      "auroc": 0.9051383399209487
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 22,
+      "auroc": 0.8972332015810277
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 22,
+      "auroc": 0.8932806324110671
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "poke",
+      "n_anomaly": 21,
+      "auroc": 0.6438923395445135
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "poke",
+      "n_anomaly": 21,
+      "auroc": 0.9648033126293997
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "poke",
+      "n_anomaly": 21,
+      "auroc": 0.9606625258799172
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "poke",
+      "n_anomaly": 21,
+      "auroc": 0.9565217391304348
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.6672967863894139
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.8941398865784499
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.9035916824196597
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.8979206049149338
+    },
+    {
+      "category": "capsule",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "squeeze",
+      "n_anomaly": 20,
+      "auroc": 0.9260869565217391
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "squeeze",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "squeeze",
+      "n_anomaly": 20,
+      "auroc": 0.9978260869565218
+    },
+    {
+      "category": "capsule",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "squeeze",
+      "n_anomaly": 20,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 0.7406015037593985
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 0.9962406015037595
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 0.9774436090225563
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 0.9558823529411764
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 0.9978991596638656
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "hole",
+      "n_anomaly": 17,
+      "auroc": 0.9159663865546218
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "hole",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "hole",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "hole",
+      "n_anomaly": 17,
+      "auroc": 0.9915966386554622
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 17,
+      "auroc": 0.707983193277311
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 17,
+      "auroc": 0.9957983193277311
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 17,
+      "auroc": 0.972689075630252
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 17,
+      "auroc": 0.9285714285714286
+    },
+    {
+      "category": "carpet",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "thread",
+      "n_anomaly": 19,
+      "auroc": 0.7969924812030075
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "thread",
+      "n_anomaly": 19,
+      "auroc": 0.9981203007518797
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "thread",
+      "n_anomaly": 19,
+      "auroc": 0.9887218045112782
+    },
+    {
+      "category": "carpet",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "thread",
+      "n_anomaly": 19,
+      "auroc": 0.986842105263158
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "bent",
+      "n_anomaly": 12,
+      "auroc": 0.6547619047619048
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "bent",
+      "n_anomaly": 12,
+      "auroc": 0.9642857142857143
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "bent",
+      "n_anomaly": 12,
+      "auroc": 0.9722222222222222
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "bent",
+      "n_anomaly": 12,
+      "auroc": 0.9563492063492064
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "broken",
+      "n_anomaly": 12,
+      "auroc": 0.8531746031746031
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "broken",
+      "n_anomaly": 12,
+      "auroc": 0.9960317460317459
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "broken",
+      "n_anomaly": 12,
+      "auroc": 1.0
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "broken",
+      "n_anomaly": 12,
+      "auroc": 0.9960317460317459
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "glue",
+      "n_anomaly": 11,
+      "auroc": 0.8354978354978355
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "glue",
+      "n_anomaly": 11,
+      "auroc": 0.7532467532467533
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "glue",
+      "n_anomaly": 11,
+      "auroc": 0.7099567099567099
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "glue",
+      "n_anomaly": 11,
+      "auroc": 0.6363636363636365
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 11,
+      "auroc": 0.8354978354978355
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 11,
+      "auroc": 0.961038961038961
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 11,
+      "auroc": 0.9264069264069265
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "metal_contamination",
+      "n_anomaly": 11,
+      "auroc": 0.9004329004329004
+    },
+    {
+      "category": "grid",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "thread",
+      "n_anomaly": 11,
+      "auroc": 0.8354978354978355
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "thread",
+      "n_anomaly": 11,
+      "auroc": 0.8787878787878788
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "thread",
+      "n_anomaly": 11,
+      "auroc": 0.8571428571428571
+    },
+    {
+      "category": "grid",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "thread",
+      "n_anomaly": 11,
+      "auroc": 0.8571428571428571
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "crack",
+      "n_anomaly": 18,
+      "auroc": 0.9430555555555556
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "crack",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "crack",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "crack",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 0.9441176470588235
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 0.9985294117647059
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cut",
+      "n_anomaly": 17,
+      "auroc": 0.9970588235294118
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "hole",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "hole",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "hole",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "hole",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "print",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "print",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "print",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "hazelnut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "print",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 0.8585526315789473
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "color",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cut",
+      "n_anomaly": 19,
+      "auroc": 0.9950657894736842
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cut",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cut",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cut",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "fold",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "fold",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "fold",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "fold",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "glue",
+      "n_anomaly": 19,
+      "auroc": 0.9884868421052632
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "glue",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "glue",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "glue",
+      "n_anomaly": 19,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "poke",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "poke",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "poke",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "leather",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "poke",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "bent",
+      "n_anomaly": 25,
+      "auroc": 0.8890909090909092
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "bent",
+      "n_anomaly": 25,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "bent",
+      "n_anomaly": 25,
+      "auroc": 0.9963636363636363
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "bent",
+      "n_anomaly": 25,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "color",
+      "n_anomaly": 22,
+      "auroc": 0.6590909090909092
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "color",
+      "n_anomaly": 22,
+      "auroc": 0.9772727272727273
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "color",
+      "n_anomaly": 22,
+      "auroc": 0.9586776859504132
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "color",
+      "n_anomaly": 22,
+      "auroc": 0.9607438016528926
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "flip",
+      "n_anomaly": 23,
+      "auroc": 0.9980237154150198
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "flip",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "flip",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "flip",
+      "n_anomaly": 23,
+      "auroc": 1.0
+    },
+    {
+      "category": "metal_nut",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.5770750988142292
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.9861660079051383
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.9683794466403162
+    },
+    {
+      "category": "metal_nut",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "scratch",
+      "n_anomaly": 23,
+      "auroc": 0.9644268774703557
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "color",
+      "n_anomaly": 25,
+      "auroc": 0.6846153846153846
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "color",
+      "n_anomaly": 25,
+      "auroc": 0.9276923076923077
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "color",
+      "n_anomaly": 25,
+      "auroc": 0.8876923076923077
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "color",
+      "n_anomaly": 25,
+      "auroc": 0.8215384615384616
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "combined",
+      "n_anomaly": 17,
+      "auroc": 0.925339366515837
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "combined",
+      "n_anomaly": 17,
+      "auroc": 0.995475113122172
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "combined",
+      "n_anomaly": 17,
+      "auroc": 0.9886877828054299
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "combined",
+      "n_anomaly": 17,
+      "auroc": 0.9819004524886878
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 0.8241758241758242
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 0.9798534798534799
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 0.9688644688644689
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "contamination",
+      "n_anomaly": 21,
+      "auroc": 0.9322344322344323
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "crack",
+      "n_anomaly": 26,
+      "auroc": 0.841715976331361
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "crack",
+      "n_anomaly": 26,
+      "auroc": 0.8076923076923076
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "crack",
+      "n_anomaly": 26,
+      "auroc": 0.804733727810651
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "crack",
+      "n_anomaly": 26,
+      "auroc": 0.7884615384615385
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 19,
+      "auroc": 0.7206477732793523
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 19,
+      "auroc": 0.9858299595141701
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 19,
+      "auroc": 0.9635627530364372
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "faulty_imprint",
+      "n_anomaly": 19,
+      "auroc": 0.9311740890688258
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "pill_type",
+      "n_anomaly": 9,
+      "auroc": 0.7435897435897436
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "pill_type",
+      "n_anomaly": 9,
+      "auroc": 1.0
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "pill_type",
+      "n_anomaly": 9,
+      "auroc": 1.0
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "pill_type",
+      "n_anomaly": 9,
+      "auroc": 1.0
+    },
+    {
+      "category": "pill",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "scratch",
+      "n_anomaly": 24,
+      "auroc": 0.8509615384615385
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "scratch",
+      "n_anomaly": 24,
+      "auroc": 0.9375
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "scratch",
+      "n_anomaly": 24,
+      "auroc": 0.9663461538461537
+    },
+    {
+      "category": "pill",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "scratch",
+      "n_anomaly": 24,
+      "auroc": 0.9599358974358974
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "manipulated_front",
+      "n_anomaly": 24,
+      "auroc": 0.7804878048780488
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "manipulated_front",
+      "n_anomaly": 24,
+      "auroc": 0.8780487804878049
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "manipulated_front",
+      "n_anomaly": 24,
+      "auroc": 0.8485772357723577
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "manipulated_front",
+      "n_anomaly": 24,
+      "auroc": 0.8018292682926829
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "scratch_head",
+      "n_anomaly": 24,
+      "auroc": 0.6849593495934959
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "scratch_head",
+      "n_anomaly": 24,
+      "auroc": 0.8973577235772359
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "scratch_head",
+      "n_anomaly": 24,
+      "auroc": 0.7327235772357724
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "scratch_head",
+      "n_anomaly": 24,
+      "auroc": 0.7012195121951219
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "scratch_neck",
+      "n_anomaly": 25,
+      "auroc": 0.8292682926829269
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "scratch_neck",
+      "n_anomaly": 25,
+      "auroc": 0.9902439024390244
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "scratch_neck",
+      "n_anomaly": 25,
+      "auroc": 0.9697560975609756
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "scratch_neck",
+      "n_anomaly": 25,
+      "auroc": 0.9434146341463415
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "thread_side",
+      "n_anomaly": 23,
+      "auroc": 0.5938494167550371
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "thread_side",
+      "n_anomaly": 23,
+      "auroc": 0.7709437963944856
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "thread_side",
+      "n_anomaly": 23,
+      "auroc": 0.7550371155885471
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "thread_side",
+      "n_anomaly": 23,
+      "auroc": 0.7465535524920466
+    },
+    {
+      "category": "screw",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "thread_top",
+      "n_anomaly": 23,
+      "auroc": 0.616118769883351
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "thread_top",
+      "n_anomaly": 23,
+      "auroc": 0.9501590668080595
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "thread_top",
+      "n_anomaly": 23,
+      "auroc": 0.8822905620360552
+    },
+    {
+      "category": "screw",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "thread_top",
+      "n_anomaly": 23,
+      "auroc": 0.8154825026511134
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "crack",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "crack",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "crack",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "crack",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "glue_strip",
+      "n_anomaly": 18,
+      "auroc": 0.9612794612794613
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "glue_strip",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "glue_strip",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "glue_strip",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "gray_stroke",
+      "n_anomaly": 16,
+      "auroc": 0.8522727272727273
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "gray_stroke",
+      "n_anomaly": 16,
+      "auroc": 0.9829545454545454
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "gray_stroke",
+      "n_anomaly": 16,
+      "auroc": 0.9810606060606061
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "gray_stroke",
+      "n_anomaly": 16,
+      "auroc": 0.9261363636363636
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "oil",
+      "n_anomaly": 18,
+      "auroc": 0.9983164983164984
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "oil",
+      "n_anomaly": 18,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "oil",
+      "n_anomaly": 18,
+      "auroc": 0.9983164983164984
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "oil",
+      "n_anomaly": 18,
+      "auroc": 0.9797979797979799
+    },
+    {
+      "category": "tile",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "rough",
+      "n_anomaly": 15,
+      "auroc": 0.9858585858585859
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "rough",
+      "n_anomaly": 15,
+      "auroc": 1.0
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "rough",
+      "n_anomaly": 15,
+      "auroc": 0.9959595959595959
+    },
+    {
+      "category": "tile",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "rough",
+      "n_anomaly": 15,
+      "auroc": 0.9838383838383838
+    },
+    {
+      "category": "toothbrush",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "defective",
+      "n_anomaly": 30,
+      "auroc": 0.8083333333333333
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "defective",
+      "n_anomaly": 30,
+      "auroc": 0.9000000000000001
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "defective",
+      "n_anomaly": 30,
+      "auroc": 0.8833333333333333
+    },
+    {
+      "category": "toothbrush",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "defective",
+      "n_anomaly": 30,
+      "auroc": 0.8666666666666667
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "bent_lead",
+      "n_anomaly": 10,
+      "auroc": 0.7716666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "bent_lead",
+      "n_anomaly": 10,
+      "auroc": 0.9916666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "bent_lead",
+      "n_anomaly": 10,
+      "auroc": 0.9966666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "bent_lead",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "cut_lead",
+      "n_anomaly": 10,
+      "auroc": 0.8049999999999999
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "cut_lead",
+      "n_anomaly": 10,
+      "auroc": 0.985
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "cut_lead",
+      "n_anomaly": 10,
+      "auroc": 0.9966666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "cut_lead",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "damaged_case",
+      "n_anomaly": 10,
+      "auroc": 0.8099999999999999
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "damaged_case",
+      "n_anomaly": 10,
+      "auroc": 0.9916666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "damaged_case",
+      "n_anomaly": 10,
+      "auroc": 0.9933333333333333
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "damaged_case",
+      "n_anomaly": 10,
+      "auroc": 0.9966666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "misplaced",
+      "n_anomaly": 10,
+      "auroc": 0.7766666666666667
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "misplaced",
+      "n_anomaly": 10,
+      "auroc": 0.985
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "misplaced",
+      "n_anomaly": 10,
+      "auroc": 0.9966666666666666
+    },
+    {
+      "category": "transistor",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "misplaced",
+      "n_anomaly": 10,
+      "auroc": 0.9966666666666666
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "color",
+      "n_anomaly": 8,
+      "auroc": 0.9013157894736842
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "color",
+      "n_anomaly": 8,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "color",
+      "n_anomaly": 8,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "color",
+      "n_anomaly": 8,
+      "auroc": 0.9473684210526315
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "combined",
+      "n_anomaly": 11,
+      "auroc": 0.9952153110047848
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "hole",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "hole",
+      "n_anomaly": 10,
+      "auroc": 0.9842105263157894
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "hole",
+      "n_anomaly": 10,
+      "auroc": 0.9421052631578947
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "hole",
+      "n_anomaly": 10,
+      "auroc": 0.9368421052631579
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "liquid",
+      "n_anomaly": 10,
+      "auroc": 0.9947368421052633
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "liquid",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "liquid",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "liquid",
+      "n_anomaly": 10,
+      "auroc": 1.0
+    },
+    {
+      "category": "wood",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "scratch",
+      "n_anomaly": 21,
+      "auroc": 0.9799498746867168
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "scratch",
+      "n_anomaly": 21,
+      "auroc": 0.9724310776942355
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "scratch",
+      "n_anomaly": 21,
+      "auroc": 0.9598997493734336
+    },
+    {
+      "category": "wood",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "scratch",
+      "n_anomaly": 21,
+      "auroc": 0.9147869674185464
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "broken_teeth",
+      "n_anomaly": 19,
+      "auroc": 0.9736842105263158
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "broken_teeth",
+      "n_anomaly": 19,
+      "auroc": 0.9638157894736842
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "broken_teeth",
+      "n_anomaly": 19,
+      "auroc": 0.9769736842105263
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "broken_teeth",
+      "n_anomaly": 19,
+      "auroc": 0.9835526315789473
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "combined",
+      "n_anomaly": 16,
+      "auroc": 0.984375
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "combined",
+      "n_anomaly": 16,
+      "auroc": 0.98046875
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "combined",
+      "n_anomaly": 16,
+      "auroc": 0.99609375
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "combined",
+      "n_anomaly": 16,
+      "auroc": 0.994140625
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "fabric_border",
+      "n_anomaly": 17,
+      "auroc": 1.0
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "fabric_border",
+      "n_anomaly": 17,
+      "auroc": 0.9963235294117647
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "fabric_border",
+      "n_anomaly": 17,
+      "auroc": 0.9963235294117647
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "fabric_border",
+      "n_anomaly": 17,
+      "auroc": 0.9963235294117647
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "fabric_interior",
+      "n_anomaly": 16,
+      "auroc": 0.826171875
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "fabric_interior",
+      "n_anomaly": 16,
+      "auroc": 0.9296875
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "fabric_interior",
+      "n_anomaly": 16,
+      "auroc": 0.947265625
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "fabric_interior",
+      "n_anomaly": 16,
+      "auroc": 0.943359375
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "rough",
+      "n_anomaly": 17,
+      "auroc": 0.9889705882352942
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "rough",
+      "n_anomaly": 17,
+      "auroc": 0.9705882352941176
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "rough",
+      "n_anomaly": 17,
+      "auroc": 0.9926470588235294
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "rough",
+      "n_anomaly": 17,
+      "auroc": 0.9944852941176471
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "split_teeth",
+      "n_anomaly": 18,
+      "auroc": 0.9600694444444444
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "split_teeth",
+      "n_anomaly": 18,
+      "auroc": 0.9652777777777778
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "split_teeth",
+      "n_anomaly": 18,
+      "auroc": 0.9878472222222222
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "split_teeth",
+      "n_anomaly": 18,
+      "auroc": 0.984375
+    },
+    {
+      "category": "zipper",
+      "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
+      "defect_type": "squeezed_teeth",
+      "n_anomaly": 16,
+      "auroc": 0.94140625
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 (1536D)",
+      "defect_type": "squeezed_teeth",
+      "n_anomaly": 16,
+      "auroc": 0.9609375
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (128D)",
+      "defect_type": "squeezed_teeth",
+      "n_anomaly": 16,
+      "auroc": 0.9609375
+    },
+    {
+      "category": "zipper",
+      "model": "WideResNet-50 + PCA (64D)",
+      "defect_type": "squeezed_teeth",
+      "n_anomaly": 16,
+      "auroc": 0.962890625
+    }
+  ],
+  "macro_by_type": {
+    "bent": {
+      "n_categories": 2,
+      "categories": [
+        "grid",
+        "metal_nut"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7719264069264069,
+          "std": 0.1171645021645022,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9821428571428572,
+          "std": 0.01785714285714285,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9842929292929292,
+          "std": 0.012070707070707065,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9781746031746033,
+          "std": 0.021825396825396803,
+          "n": 2
+        }
+      }
+    },
+    "bent_lead": {
+      "n_categories": 1,
+      "categories": [
+        "transistor"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7716666666666666,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9916666666666666,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9966666666666666,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "bent_wire": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8925729442970822,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "broken": {
+      "n_categories": 1,
+      "categories": [
+        "grid"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8531746031746031,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9960317460317459,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9960317460317459,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "broken_large": {
+      "n_categories": 1,
+      "categories": [
+        "bottle"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "broken_small": {
+      "n_categories": 1,
+      "categories": [
+        "bottle"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "broken_teeth": {
+      "n_categories": 1,
+      "categories": [
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9736842105263158,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9638157894736842,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9769736842105263,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9835526315789473,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "cable_swap": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.6077586206896551,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.8836206896551724,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.882183908045977,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9482758620689655,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "color": {
+      "n_categories": 5,
+      "categories": [
+        "carpet",
+        "leather",
+        "metal_nut",
+        "pill",
+        "wood"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7688352437036647,
+          "std": 0.09542981966908749,
+          "n": 5
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9809930069930071,
+          "std": 0.028066358426573026,
+          "n": 5
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9685221190292961,
+          "std": 0.04331373803983324,
+          "n": 5
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9414188586533084,
+          "std": 0.06246549941806547,
+          "n": 5
+        }
+      }
+    },
+    "combined": {
+      "n_categories": 4,
+      "categories": [
+        "cable",
+        "pill",
+        "wood",
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.969591601033348,
+          "std": 0.027849428413916216,
+          "n": 4
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.993985965780543,
+          "std": 0.008019817601548691,
+          "n": 4
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9961953832013575,
+          "std": 0.004618566091915752,
+          "n": 4
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9928140971233681,
+          "std": 0.006675895888872544,
+          "n": 4
+        }
+      }
+    },
+    "contamination": {
+      "n_categories": 2,
+      "categories": [
+        "bottle",
+        "pill"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9097069597069598,
+          "std": 0.0855311355311355,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.98992673992674,
+          "std": 0.010073260073260037,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9844322344322345,
+          "std": 0.015567765567765568,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9661172161172161,
+          "std": 0.03388278388278387,
+          "n": 2
+        }
+      }
+    },
+    "crack": {
+      "n_categories": 4,
+      "categories": [
+        "capsule",
+        "hazelnut",
+        "pill",
+        "tile"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9008242629339219,
+          "std": 0.07396989515603632,
+          "n": 4
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9448342300421695,
+          "std": 0.08002066580291027,
+          "n": 4
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9422042259035134,
+          "std": 0.08071172359305334,
+          "n": 4
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9395539479424168,
+          "std": 0.08810281644989526,
+          "n": 4
+        }
+      }
+    },
+    "cut": {
+      "n_categories": 3,
+      "categories": [
+        "carpet",
+        "hazelnut",
+        "leather"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9650219298245614,
+          "std": 0.021780376536180604,
+          "n": 3
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9995098039215686,
+          "std": 0.00069324194233975,
+          "n": 3
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9983193277310924,
+          "std": 0.0012369412978050162,
+          "n": 3
+        }
+      }
+    },
+    "cut_inner_insulation": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7056650246305418,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9975369458128079,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9913793103448276,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9975369458128078,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "cut_lead": {
+      "n_categories": 1,
+      "categories": [
+        "transistor"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8049999999999999,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.985,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9966666666666666,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "cut_outer_insulation": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9103448275862069,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9948275862068966,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "damaged_case": {
+      "n_categories": 1,
+      "categories": [
+        "transistor"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8099999999999999,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9916666666666666,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9933333333333333,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9966666666666666,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "defective": {
+      "n_categories": 1,
+      "categories": [
+        "toothbrush"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8083333333333333,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9000000000000001,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.8833333333333333,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.8666666666666667,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "fabric_border": {
+      "n_categories": 1,
+      "categories": [
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9963235294117647,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9963235294117647,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9963235294117647,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "fabric_interior": {
+      "n_categories": 1,
+      "categories": [
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.826171875,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9296875,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.947265625,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.943359375,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "faulty_imprint": {
+      "n_categories": 2,
+      "categories": [
+        "capsule",
+        "pill"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.6696124241890833,
+          "std": 0.05103534909026902,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9454841497175595,
+          "std": 0.04034580979661068,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9303979773087325,
+          "std": 0.033164775727704765,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9122273607399465,
+          "std": 0.018946728328879336,
+          "n": 2
+        }
+      }
+    },
+    "flip": {
+      "n_categories": 1,
+      "categories": [
+        "metal_nut"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9980237154150198,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "fold": {
+      "n_categories": 1,
+      "categories": [
+        "leather"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "glue": {
+      "n_categories": 2,
+      "categories": [
+        "grid",
+        "leather"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9119923388015494,
+          "std": 0.07649450330371382,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.8766233766233766,
+          "std": 0.12337662337662336,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.854978354978355,
+          "std": 0.14502164502164505,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.8181818181818182,
+          "std": 0.18181818181818177,
+          "n": 2
+        }
+      }
+    },
+    "glue_strip": {
+      "n_categories": 1,
+      "categories": [
+        "tile"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9612794612794613,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "gray_stroke": {
+      "n_categories": 1,
+      "categories": [
+        "tile"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8522727272727273,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9829545454545454,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9810606060606061,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9261363636363636,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "hole": {
+      "n_categories": 3,
+      "categories": [
+        "carpet",
+        "hazelnut",
+        "wood"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9719887955182073,
+          "std": 0.039613825276557296,
+          "n": 3
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.994736842105263,
+          "std": 0.0074432292756478925,
+          "n": 3
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.980701754385965,
+          "std": 0.02729184067737555,
+          "n": 3
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9761462479728733,
+          "std": 0.028003164655457272,
+          "n": 3
+        }
+      }
+    },
+    "liquid": {
+      "n_categories": 1,
+      "categories": [
+        "wood"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9947368421052633,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "manipulated_front": {
+      "n_categories": 1,
+      "categories": [
+        "screw"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7804878048780488,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.8780487804878049,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.8485772357723577,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.8018292682926829,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "metal_contamination": {
+      "n_categories": 2,
+      "categories": [
+        "carpet",
+        "grid"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7717405143875733,
+          "std": 0.06375732111026228,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9784186401833461,
+          "std": 0.01737967914438504,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9495480010185893,
+          "std": 0.02314107461166276,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9145021645021645,
+          "std": 0.01406926406926412,
+          "n": 2
+        }
+      }
+    },
+    "misplaced": {
+      "n_categories": 1,
+      "categories": [
+        "transistor"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7766666666666667,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.985,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9966666666666666,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9966666666666666,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "missing_cable": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "missing_wire": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9379310344827586,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.993103448275862,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9862068965517241,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9948275862068966,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "oil": {
+      "n_categories": 1,
+      "categories": [
+        "tile"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9983164983164984,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9983164983164984,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9797979797979799,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "pill_type": {
+      "n_categories": 1,
+      "categories": [
+        "pill"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7435897435897436,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "poke": {
+      "n_categories": 2,
+      "categories": [
+        "capsule",
+        "leather"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8219461697722568,
+          "std": 0.17805383022774324,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9824016563146998,
+          "std": 0.017598343685300166,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9803312629399585,
+          "std": 0.019668737060041408,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9782608695652174,
+          "std": 0.021739130434782594,
+          "n": 2
+        }
+      }
+    },
+    "poke_insulation": {
+      "n_categories": 1,
+      "categories": [
+        "cable"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.5586206896551724,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9344827586206896,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9362068965517242,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9672413793103449,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "print": {
+      "n_categories": 1,
+      "categories": [
+        "hazelnut"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "rough": {
+      "n_categories": 2,
+      "categories": [
+        "tile",
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.98741458704694,
+          "std": 0.0015560011883541391,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9852941176470589,
+          "std": 0.01470588235294118,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9943033273915627,
+          "std": 0.0016562685680332478,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9891618389780155,
+          "std": 0.0053234551396316165,
+          "n": 2
+        }
+      }
+    },
+    "scratch": {
+      "n_categories": 4,
+      "categories": [
+        "capsule",
+        "metal_nut",
+        "pill",
+        "wood"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.7688208245879746,
+          "std": 0.15684078420160608,
+          "n": 4
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9475592430444559,
+          "std": 0.03558056515755354,
+          "n": 4
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9495542580698908,
+          "std": 0.02672051196734377,
+          "n": 4
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9342675868099333,
+          "std": 0.028587771023106747,
+          "n": 4
+        }
+      }
+    },
+    "scratch_head": {
+      "n_categories": 1,
+      "categories": [
+        "screw"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.6849593495934959,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.8973577235772359,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.7327235772357724,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.7012195121951219,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "scratch_neck": {
+      "n_categories": 1,
+      "categories": [
+        "screw"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8292682926829269,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9902439024390244,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9697560975609756,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9434146341463415,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "split_teeth": {
+      "n_categories": 1,
+      "categories": [
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9600694444444444,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9652777777777778,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9878472222222222,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.984375,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "squeeze": {
+      "n_categories": 1,
+      "categories": [
+        "capsule"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.9260869565217391,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9978260869565218,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "squeezed_teeth": {
+      "n_categories": 1,
+      "categories": [
+        "zipper"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.94140625,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9609375,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9609375,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.962890625,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "thread": {
+      "n_categories": 2,
+      "categories": [
+        "carpet",
+        "grid"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.8162451583504216,
+          "std": 0.01925267714741402,
+          "n": 2
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9384540897698792,
+          "std": 0.05966621098200048,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.9229323308270676,
+          "std": 0.06578947368421056,
+          "n": 2
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.9219924812030076,
+          "std": 0.06484962406015043,
+          "n": 2
+        }
+      }
+    },
+    "thread_side": {
+      "n_categories": 1,
+      "categories": [
+        "screw"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.5938494167550371,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.7709437963944856,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.7550371155885471,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.7465535524920466,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    "thread_top": {
+      "n_categories": 1,
+      "categories": [
+        "screw"
+      ],
+      "models": {
+        "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
+          "mean": 0.616118769883351,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 (1536D)": {
+          "mean": 0.9501590668080595,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (128D)": {
+          "mean": 0.8822905620360552,
+          "std": 0.0,
+          "n": 1
+        },
+        "WideResNet-50 + PCA (64D)": {
+          "mean": 0.8154825026511134,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    }
+  }
+}
