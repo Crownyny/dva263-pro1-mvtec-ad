@@ -1,2054 +1,2363 @@
 {
   "generated_by": "scripts.analyze_defect_types",
   "inputs": {
-    "results_glob": "results/full15/*/metrics_detailed.json",
+    "files": [
+      "results/full15/bottle/metrics_detailed.json",
+      "results/full15/cable/metrics_detailed.json",
+      "results/full15/capsule/metrics_detailed.json",
+      "results/full15/carpet/metrics_detailed.json",
+      "results/full15/grid/metrics_detailed.json",
+      "results/full15/hazelnut/metrics_detailed.json",
+      "results/full15/leather/metrics_detailed.json",
+      "results/full15/metal_nut/metrics_detailed.json",
+      "results/full15/pill/metrics_detailed.json",
+      "results/full15/screw/metrics_detailed.json",
+      "results/full15/tile/metrics_detailed.json",
+      "results/full15/toothbrush/metrics_detailed.json",
+      "results/full15/transistor/metrics_detailed.json",
+      "results/full15/wood/metrics_detailed.json",
+      "results/full15/zipper/metrics_detailed.json"
+    ],
     "dataset_root": "./MVTecAD",
     "n_categories": 15
   },
+  "skipped": [],
   "per_category": [
     {
       "category": "bottle",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "broken_large",
       "n_anomaly": 20,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "broken_large",
       "n_anomaly": 20,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "broken_large",
       "n_anomaly": 20,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "broken_large",
       "n_anomaly": 20,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "broken_small",
       "n_anomaly": 22,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "broken_small",
       "n_anomaly": 22,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "broken_small",
       "n_anomaly": 22,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "broken_small",
       "n_anomaly": 22,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 0.9952380952380953
+      "auroc": 0.9952380952380953,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "bottle",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "bent_wire",
       "n_anomaly": 13,
-      "auroc": 0.8925729442970822
+      "auroc": 0.8925729442970822,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "bent_wire",
       "n_anomaly": 13,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "bent_wire",
       "n_anomaly": 13,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "bent_wire",
       "n_anomaly": 13,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cable_swap",
       "n_anomaly": 12,
-      "auroc": 0.6077586206896551
+      "auroc": 0.6077586206896551,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cable_swap",
       "n_anomaly": 12,
-      "auroc": 0.8836206896551724
+      "auroc": 0.8836206896551724,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cable_swap",
       "n_anomaly": 12,
-      "auroc": 0.882183908045977
+      "auroc": 0.882183908045977,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cable_swap",
       "n_anomaly": 12,
-      "auroc": 0.9482758620689655
+      "auroc": 0.9482758620689655,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 0.9686520376175549
+      "auroc": 0.9686520376175549,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cut_inner_insulation",
       "n_anomaly": 14,
-      "auroc": 0.7056650246305418
+      "auroc": 0.7056650246305418,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cut_inner_insulation",
       "n_anomaly": 14,
-      "auroc": 0.9975369458128079
+      "auroc": 0.9975369458128079,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cut_inner_insulation",
       "n_anomaly": 14,
-      "auroc": 0.9913793103448276
+      "auroc": 0.9913793103448276,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cut_inner_insulation",
       "n_anomaly": 14,
-      "auroc": 0.9975369458128078
+      "auroc": 0.9975369458128078,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cut_outer_insulation",
       "n_anomaly": 10,
-      "auroc": 0.9103448275862069
+      "auroc": 0.9103448275862069,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cut_outer_insulation",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cut_outer_insulation",
       "n_anomaly": 10,
-      "auroc": 0.9948275862068966
+      "auroc": 0.9948275862068966,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cut_outer_insulation",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "missing_cable",
       "n_anomaly": 12,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "missing_cable",
       "n_anomaly": 12,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "missing_cable",
       "n_anomaly": 12,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "missing_cable",
       "n_anomaly": 12,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "missing_wire",
       "n_anomaly": 10,
-      "auroc": 0.9379310344827586
+      "auroc": 0.9379310344827586,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "missing_wire",
       "n_anomaly": 10,
-      "auroc": 0.993103448275862
+      "auroc": 0.993103448275862,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "missing_wire",
       "n_anomaly": 10,
-      "auroc": 0.9862068965517241
+      "auroc": 0.9862068965517241,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "missing_wire",
       "n_anomaly": 10,
-      "auroc": 0.9948275862068966
+      "auroc": 0.9948275862068966,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "poke_insulation",
       "n_anomaly": 10,
-      "auroc": 0.5586206896551724
+      "auroc": 0.5586206896551724,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "poke_insulation",
       "n_anomaly": 10,
-      "auroc": 0.9344827586206896
+      "auroc": 0.9344827586206896,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "poke_insulation",
       "n_anomaly": 10,
-      "auroc": 0.9362068965517242
+      "auroc": 0.9362068965517242,
+      "source": "pipeline"
     },
     {
       "category": "cable",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "poke_insulation",
       "n_anomaly": 10,
-      "auroc": 0.9672413793103449
+      "auroc": 0.9672413793103449,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "crack",
       "n_anomaly": 23,
-      "auroc": 0.8185255198487713
+      "auroc": 0.8185255198487713,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "crack",
       "n_anomaly": 23,
-      "auroc": 0.9716446124763705
+      "auroc": 0.9716446124763705,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "crack",
       "n_anomaly": 23,
-      "auroc": 0.9640831758034026
+      "auroc": 0.9640831758034026,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "crack",
       "n_anomaly": 23,
-      "auroc": 0.9697542533081285
+      "auroc": 0.9697542533081285,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 22,
-      "auroc": 0.6185770750988142
+      "auroc": 0.6185770750988142,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 22,
-      "auroc": 0.9051383399209487
+      "auroc": 0.9051383399209487,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 22,
-      "auroc": 0.8972332015810277
+      "auroc": 0.8972332015810277,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 22,
-      "auroc": 0.8932806324110671
+      "auroc": 0.8932806324110671,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "poke",
       "n_anomaly": 21,
-      "auroc": 0.6438923395445135
+      "auroc": 0.6438923395445135,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "poke",
       "n_anomaly": 21,
-      "auroc": 0.9648033126293997
+      "auroc": 0.9648033126293997,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "poke",
       "n_anomaly": 21,
-      "auroc": 0.9606625258799172
+      "auroc": 0.9606625258799172,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "poke",
       "n_anomaly": 21,
-      "auroc": 0.9565217391304348
+      "auroc": 0.9565217391304348,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.6672967863894139
+      "auroc": 0.6672967863894139,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.8941398865784499
+      "auroc": 0.8941398865784499,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.9035916824196597
+      "auroc": 0.9035916824196597,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.8979206049149338
+      "auroc": 0.8979206049149338,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "squeeze",
       "n_anomaly": 20,
-      "auroc": 0.9260869565217391
+      "auroc": 0.9260869565217391,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "squeeze",
       "n_anomaly": 20,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "squeeze",
       "n_anomaly": 20,
-      "auroc": 0.9978260869565218
+      "auroc": 0.9978260869565218,
+      "source": "pipeline"
     },
     {
       "category": "capsule",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "squeeze",
       "n_anomaly": 20,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 0.7406015037593985
+      "auroc": 0.7406015037593985,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 0.9962406015037595
+      "auroc": 0.9962406015037595,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 0.9774436090225563
+      "auroc": 0.9774436090225563,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 0.9558823529411764
+      "auroc": 0.9558823529411764,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 0.9978991596638656
+      "auroc": 0.9978991596638656,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "hole",
       "n_anomaly": 17,
-      "auroc": 0.9159663865546218
+      "auroc": 0.9159663865546218,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "hole",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "hole",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "hole",
       "n_anomaly": 17,
-      "auroc": 0.9915966386554622
+      "auroc": 0.9915966386554622,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "metal_contamination",
       "n_anomaly": 17,
-      "auroc": 0.707983193277311
+      "auroc": 0.707983193277311,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "metal_contamination",
       "n_anomaly": 17,
-      "auroc": 0.9957983193277311
+      "auroc": 0.9957983193277311,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "metal_contamination",
       "n_anomaly": 17,
-      "auroc": 0.972689075630252
+      "auroc": 0.972689075630252,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "metal_contamination",
       "n_anomaly": 17,
-      "auroc": 0.9285714285714286
+      "auroc": 0.9285714285714286,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "thread",
       "n_anomaly": 19,
-      "auroc": 0.7969924812030075
+      "auroc": 0.7969924812030075,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "thread",
       "n_anomaly": 19,
-      "auroc": 0.9981203007518797
+      "auroc": 0.9981203007518797,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "thread",
       "n_anomaly": 19,
-      "auroc": 0.9887218045112782
+      "auroc": 0.9887218045112782,
+      "source": "pipeline"
     },
     {
       "category": "carpet",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "thread",
       "n_anomaly": 19,
-      "auroc": 0.986842105263158
+      "auroc": 0.986842105263158,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "bent",
       "n_anomaly": 12,
-      "auroc": 0.6547619047619048
+      "auroc": 0.6547619047619048,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "bent",
       "n_anomaly": 12,
-      "auroc": 0.9642857142857143
+      "auroc": 0.9642857142857143,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "bent",
       "n_anomaly": 12,
-      "auroc": 0.9722222222222222
+      "auroc": 0.9722222222222222,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "bent",
       "n_anomaly": 12,
-      "auroc": 0.9563492063492064
+      "auroc": 0.9563492063492064,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "broken",
       "n_anomaly": 12,
-      "auroc": 0.8531746031746031
+      "auroc": 0.8531746031746031,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "broken",
       "n_anomaly": 12,
-      "auroc": 0.9960317460317459
+      "auroc": 0.9960317460317459,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "broken",
       "n_anomaly": 12,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "broken",
       "n_anomaly": 12,
-      "auroc": 0.9960317460317459
+      "auroc": 0.9960317460317459,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "glue",
       "n_anomaly": 11,
-      "auroc": 0.8354978354978355
+      "auroc": 0.8354978354978355,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "glue",
       "n_anomaly": 11,
-      "auroc": 0.7532467532467533
+      "auroc": 0.7532467532467533,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "glue",
       "n_anomaly": 11,
-      "auroc": 0.7099567099567099
+      "auroc": 0.7099567099567099,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "glue",
       "n_anomaly": 11,
-      "auroc": 0.6363636363636365
+      "auroc": 0.6363636363636365,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "metal_contamination",
       "n_anomaly": 11,
-      "auroc": 0.8354978354978355
+      "auroc": 0.8354978354978355,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "metal_contamination",
       "n_anomaly": 11,
-      "auroc": 0.961038961038961
+      "auroc": 0.961038961038961,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "metal_contamination",
       "n_anomaly": 11,
-      "auroc": 0.9264069264069265
+      "auroc": 0.9264069264069265,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "metal_contamination",
       "n_anomaly": 11,
-      "auroc": 0.9004329004329004
+      "auroc": 0.9004329004329004,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "thread",
       "n_anomaly": 11,
-      "auroc": 0.8354978354978355
+      "auroc": 0.8354978354978355,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "thread",
       "n_anomaly": 11,
-      "auroc": 0.8787878787878788
+      "auroc": 0.8787878787878788,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "thread",
       "n_anomaly": 11,
-      "auroc": 0.8571428571428571
+      "auroc": 0.8571428571428571,
+      "source": "pipeline"
     },
     {
       "category": "grid",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "thread",
       "n_anomaly": 11,
-      "auroc": 0.8571428571428571
+      "auroc": 0.8571428571428571,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "crack",
       "n_anomaly": 18,
-      "auroc": 0.9430555555555556
+      "auroc": 0.9430555555555556,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "crack",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "crack",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "crack",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 0.9441176470588235
+      "auroc": 0.9441176470588235,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 0.9985294117647059
+      "auroc": 0.9985294117647059,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cut",
       "n_anomaly": 17,
-      "auroc": 0.9970588235294118
+      "auroc": 0.9970588235294118,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "hole",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "hole",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "hole",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "hole",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "print",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "print",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "print",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "hazelnut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "print",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 0.8585526315789473
+      "auroc": 0.8585526315789473,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "color",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cut",
       "n_anomaly": 19,
-      "auroc": 0.9950657894736842
+      "auroc": 0.9950657894736842,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cut",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cut",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cut",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "fold",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "fold",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "fold",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "fold",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "glue",
       "n_anomaly": 19,
-      "auroc": 0.9884868421052632
+      "auroc": 0.9884868421052632,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "glue",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "glue",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "glue",
       "n_anomaly": 19,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "poke",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "poke",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "poke",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "leather",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "poke",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "bent",
       "n_anomaly": 25,
-      "auroc": 0.8890909090909092
+      "auroc": 0.8890909090909092,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "bent",
       "n_anomaly": 25,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "bent",
       "n_anomaly": 25,
-      "auroc": 0.9963636363636363
+      "auroc": 0.9963636363636363,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "bent",
       "n_anomaly": 25,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "color",
       "n_anomaly": 22,
-      "auroc": 0.6590909090909092
+      "auroc": 0.6590909090909092,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "color",
       "n_anomaly": 22,
-      "auroc": 0.9772727272727273
+      "auroc": 0.9772727272727273,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "color",
       "n_anomaly": 22,
-      "auroc": 0.9586776859504132
+      "auroc": 0.9586776859504132,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "color",
       "n_anomaly": 22,
-      "auroc": 0.9607438016528926
+      "auroc": 0.9607438016528926,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "flip",
       "n_anomaly": 23,
-      "auroc": 0.9980237154150198
+      "auroc": 0.9980237154150198,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "flip",
       "n_anomaly": 23,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "flip",
       "n_anomaly": 23,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "flip",
       "n_anomaly": 23,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.5770750988142292
+      "auroc": 0.5770750988142292,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.9861660079051383
+      "auroc": 0.9861660079051383,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.9683794466403162
+      "auroc": 0.9683794466403162,
+      "source": "pipeline"
     },
     {
       "category": "metal_nut",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "scratch",
       "n_anomaly": 23,
-      "auroc": 0.9644268774703557
+      "auroc": 0.9644268774703557,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "color",
       "n_anomaly": 25,
-      "auroc": 0.6846153846153846
+      "auroc": 0.6846153846153846,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "color",
       "n_anomaly": 25,
-      "auroc": 0.9276923076923077
+      "auroc": 0.9276923076923077,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "color",
       "n_anomaly": 25,
-      "auroc": 0.8876923076923077
+      "auroc": 0.8876923076923077,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "color",
       "n_anomaly": 25,
-      "auroc": 0.8215384615384616
+      "auroc": 0.8215384615384616,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "combined",
       "n_anomaly": 17,
-      "auroc": 0.925339366515837
+      "auroc": 0.925339366515837,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "combined",
       "n_anomaly": 17,
-      "auroc": 0.995475113122172
+      "auroc": 0.995475113122172,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "combined",
       "n_anomaly": 17,
-      "auroc": 0.9886877828054299
+      "auroc": 0.9886877828054299,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "combined",
       "n_anomaly": 17,
-      "auroc": 0.9819004524886878
+      "auroc": 0.9819004524886878,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 0.8241758241758242
+      "auroc": 0.8241758241758242,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 0.9798534798534799
+      "auroc": 0.9798534798534799,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 0.9688644688644689
+      "auroc": 0.9688644688644689,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "contamination",
       "n_anomaly": 21,
-      "auroc": 0.9322344322344323
+      "auroc": 0.9322344322344323,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "crack",
       "n_anomaly": 26,
-      "auroc": 0.841715976331361
+      "auroc": 0.841715976331361,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "crack",
       "n_anomaly": 26,
-      "auroc": 0.8076923076923076
+      "auroc": 0.8076923076923076,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "crack",
       "n_anomaly": 26,
-      "auroc": 0.804733727810651
+      "auroc": 0.804733727810651,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "crack",
       "n_anomaly": 26,
-      "auroc": 0.7884615384615385
+      "auroc": 0.7884615384615385,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 19,
-      "auroc": 0.7206477732793523
+      "auroc": 0.7206477732793523,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 19,
-      "auroc": 0.9858299595141701
+      "auroc": 0.9858299595141701,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 19,
-      "auroc": 0.9635627530364372
+      "auroc": 0.9635627530364372,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "faulty_imprint",
       "n_anomaly": 19,
-      "auroc": 0.9311740890688258
+      "auroc": 0.9311740890688258,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "pill_type",
       "n_anomaly": 9,
-      "auroc": 0.7435897435897436
+      "auroc": 0.7435897435897436,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "pill_type",
       "n_anomaly": 9,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "pill_type",
       "n_anomaly": 9,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "pill_type",
       "n_anomaly": 9,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "scratch",
       "n_anomaly": 24,
-      "auroc": 0.8509615384615385
+      "auroc": 0.8509615384615385,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "scratch",
       "n_anomaly": 24,
-      "auroc": 0.9375
+      "auroc": 0.9375,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "scratch",
       "n_anomaly": 24,
-      "auroc": 0.9663461538461537
+      "auroc": 0.9663461538461537,
+      "source": "pipeline"
     },
     {
       "category": "pill",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "scratch",
       "n_anomaly": 24,
-      "auroc": 0.9599358974358974
+      "auroc": 0.9599358974358974,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "manipulated_front",
       "n_anomaly": 24,
-      "auroc": 0.7804878048780488
+      "auroc": 0.7804878048780488,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "manipulated_front",
       "n_anomaly": 24,
-      "auroc": 0.8780487804878049
+      "auroc": 0.8780487804878049,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "manipulated_front",
       "n_anomaly": 24,
-      "auroc": 0.8485772357723577
+      "auroc": 0.8485772357723577,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "manipulated_front",
       "n_anomaly": 24,
-      "auroc": 0.8018292682926829
+      "auroc": 0.8018292682926829,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "scratch_head",
       "n_anomaly": 24,
-      "auroc": 0.6849593495934959
+      "auroc": 0.6849593495934959,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "scratch_head",
       "n_anomaly": 24,
-      "auroc": 0.8973577235772359
+      "auroc": 0.8973577235772359,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "scratch_head",
       "n_anomaly": 24,
-      "auroc": 0.7327235772357724
+      "auroc": 0.7327235772357724,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "scratch_head",
       "n_anomaly": 24,
-      "auroc": 0.7012195121951219
+      "auroc": 0.7012195121951219,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "scratch_neck",
       "n_anomaly": 25,
-      "auroc": 0.8292682926829269
+      "auroc": 0.8292682926829269,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "scratch_neck",
       "n_anomaly": 25,
-      "auroc": 0.9902439024390244
+      "auroc": 0.9902439024390244,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "scratch_neck",
       "n_anomaly": 25,
-      "auroc": 0.9697560975609756
+      "auroc": 0.9697560975609756,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "scratch_neck",
       "n_anomaly": 25,
-      "auroc": 0.9434146341463415
+      "auroc": 0.9434146341463415,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "thread_side",
       "n_anomaly": 23,
-      "auroc": 0.5938494167550371
+      "auroc": 0.5938494167550371,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "thread_side",
       "n_anomaly": 23,
-      "auroc": 0.7709437963944856
+      "auroc": 0.7709437963944856,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "thread_side",
       "n_anomaly": 23,
-      "auroc": 0.7550371155885471
+      "auroc": 0.7550371155885471,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "thread_side",
       "n_anomaly": 23,
-      "auroc": 0.7465535524920466
+      "auroc": 0.7465535524920466,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "thread_top",
       "n_anomaly": 23,
-      "auroc": 0.616118769883351
+      "auroc": 0.616118769883351,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "thread_top",
       "n_anomaly": 23,
-      "auroc": 0.9501590668080595
+      "auroc": 0.9501590668080595,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "thread_top",
       "n_anomaly": 23,
-      "auroc": 0.8822905620360552
+      "auroc": 0.8822905620360552,
+      "source": "pipeline"
     },
     {
       "category": "screw",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "thread_top",
       "n_anomaly": 23,
-      "auroc": 0.8154825026511134
+      "auroc": 0.8154825026511134,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "crack",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "crack",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "crack",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "crack",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "glue_strip",
       "n_anomaly": 18,
-      "auroc": 0.9612794612794613
+      "auroc": 0.9612794612794613,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "glue_strip",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "glue_strip",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "glue_strip",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "gray_stroke",
       "n_anomaly": 16,
-      "auroc": 0.8522727272727273
+      "auroc": 0.8522727272727273,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "gray_stroke",
       "n_anomaly": 16,
-      "auroc": 0.9829545454545454
+      "auroc": 0.9829545454545454,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "gray_stroke",
       "n_anomaly": 16,
-      "auroc": 0.9810606060606061
+      "auroc": 0.9810606060606061,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "gray_stroke",
       "n_anomaly": 16,
-      "auroc": 0.9261363636363636
+      "auroc": 0.9261363636363636,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "oil",
       "n_anomaly": 18,
-      "auroc": 0.9983164983164984
+      "auroc": 0.9983164983164984,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "oil",
       "n_anomaly": 18,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "oil",
       "n_anomaly": 18,
-      "auroc": 0.9983164983164984
+      "auroc": 0.9983164983164984,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "oil",
       "n_anomaly": 18,
-      "auroc": 0.9797979797979799
+      "auroc": 0.9797979797979799,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "rough",
       "n_anomaly": 15,
-      "auroc": 0.9858585858585859
+      "auroc": 0.9858585858585859,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "rough",
       "n_anomaly": 15,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "rough",
       "n_anomaly": 15,
-      "auroc": 0.9959595959595959
+      "auroc": 0.9959595959595959,
+      "source": "pipeline"
     },
     {
       "category": "tile",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "rough",
       "n_anomaly": 15,
-      "auroc": 0.9838383838383838
+      "auroc": 0.9838383838383838,
+      "source": "pipeline"
     },
     {
       "category": "toothbrush",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "defective",
       "n_anomaly": 30,
-      "auroc": 0.8083333333333333
+      "auroc": 0.8083333333333333,
+      "source": "pipeline"
     },
     {
       "category": "toothbrush",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "defective",
       "n_anomaly": 30,
-      "auroc": 0.9000000000000001
+      "auroc": 0.9000000000000001,
+      "source": "pipeline"
     },
     {
       "category": "toothbrush",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "defective",
       "n_anomaly": 30,
-      "auroc": 0.8833333333333333
+      "auroc": 0.8833333333333333,
+      "source": "pipeline"
     },
     {
       "category": "toothbrush",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "defective",
       "n_anomaly": 30,
-      "auroc": 0.8666666666666667
+      "auroc": 0.8666666666666667,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "bent_lead",
       "n_anomaly": 10,
-      "auroc": 0.7716666666666666
+      "auroc": 0.7716666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "bent_lead",
       "n_anomaly": 10,
-      "auroc": 0.9916666666666666
+      "auroc": 0.9916666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "bent_lead",
       "n_anomaly": 10,
-      "auroc": 0.9966666666666666
+      "auroc": 0.9966666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "bent_lead",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "cut_lead",
       "n_anomaly": 10,
-      "auroc": 0.8049999999999999
+      "auroc": 0.8049999999999999,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "cut_lead",
       "n_anomaly": 10,
-      "auroc": 0.985
+      "auroc": 0.985,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "cut_lead",
       "n_anomaly": 10,
-      "auroc": 0.9966666666666666
+      "auroc": 0.9966666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "cut_lead",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "damaged_case",
       "n_anomaly": 10,
-      "auroc": 0.8099999999999999
+      "auroc": 0.8099999999999999,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "damaged_case",
       "n_anomaly": 10,
-      "auroc": 0.9916666666666666
+      "auroc": 0.9916666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "damaged_case",
       "n_anomaly": 10,
-      "auroc": 0.9933333333333333
+      "auroc": 0.9933333333333333,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "damaged_case",
       "n_anomaly": 10,
-      "auroc": 0.9966666666666666
+      "auroc": 0.9966666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "misplaced",
       "n_anomaly": 10,
-      "auroc": 0.7766666666666667
+      "auroc": 0.7766666666666667,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "misplaced",
       "n_anomaly": 10,
-      "auroc": 0.985
+      "auroc": 0.985,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "misplaced",
       "n_anomaly": 10,
-      "auroc": 0.9966666666666666
+      "auroc": 0.9966666666666666,
+      "source": "pipeline"
     },
     {
       "category": "transistor",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "misplaced",
       "n_anomaly": 10,
-      "auroc": 0.9966666666666666
+      "auroc": 0.9966666666666666,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "color",
       "n_anomaly": 8,
-      "auroc": 0.9013157894736842
+      "auroc": 0.9013157894736842,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "color",
       "n_anomaly": 8,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "color",
       "n_anomaly": 8,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "color",
       "n_anomaly": 8,
-      "auroc": 0.9473684210526315
+      "auroc": 0.9473684210526315,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "combined",
       "n_anomaly": 11,
-      "auroc": 0.9952153110047848
+      "auroc": 0.9952153110047848,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "hole",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "hole",
       "n_anomaly": 10,
-      "auroc": 0.9842105263157894
+      "auroc": 0.9842105263157894,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "hole",
       "n_anomaly": 10,
-      "auroc": 0.9421052631578947
+      "auroc": 0.9421052631578947,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "hole",
       "n_anomaly": 10,
-      "auroc": 0.9368421052631579
+      "auroc": 0.9368421052631579,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "liquid",
       "n_anomaly": 10,
-      "auroc": 0.9947368421052633
+      "auroc": 0.9947368421052633,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "liquid",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "liquid",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "liquid",
       "n_anomaly": 10,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "scratch",
       "n_anomaly": 21,
-      "auroc": 0.9799498746867168
+      "auroc": 0.9799498746867168,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "scratch",
       "n_anomaly": 21,
-      "auroc": 0.9724310776942355
+      "auroc": 0.9724310776942355,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "scratch",
       "n_anomaly": 21,
-      "auroc": 0.9598997493734336
+      "auroc": 0.9598997493734336,
+      "source": "pipeline"
     },
     {
       "category": "wood",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "scratch",
       "n_anomaly": 21,
-      "auroc": 0.9147869674185464
+      "auroc": 0.9147869674185464,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "broken_teeth",
       "n_anomaly": 19,
-      "auroc": 0.9736842105263158
+      "auroc": 0.9736842105263158,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "broken_teeth",
       "n_anomaly": 19,
-      "auroc": 0.9638157894736842
+      "auroc": 0.9638157894736842,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "broken_teeth",
       "n_anomaly": 19,
-      "auroc": 0.9769736842105263
+      "auroc": 0.9769736842105263,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "broken_teeth",
       "n_anomaly": 19,
-      "auroc": 0.9835526315789473
+      "auroc": 0.9835526315789473,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "combined",
       "n_anomaly": 16,
-      "auroc": 0.984375
+      "auroc": 0.984375,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "combined",
       "n_anomaly": 16,
-      "auroc": 0.98046875
+      "auroc": 0.98046875,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "combined",
       "n_anomaly": 16,
-      "auroc": 0.99609375
+      "auroc": 0.99609375,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "combined",
       "n_anomaly": 16,
-      "auroc": 0.994140625
+      "auroc": 0.994140625,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "fabric_border",
       "n_anomaly": 17,
-      "auroc": 1.0
+      "auroc": 1.0,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "fabric_border",
       "n_anomaly": 17,
-      "auroc": 0.9963235294117647
+      "auroc": 0.9963235294117647,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "fabric_border",
       "n_anomaly": 17,
-      "auroc": 0.9963235294117647
+      "auroc": 0.9963235294117647,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "fabric_border",
       "n_anomaly": 17,
-      "auroc": 0.9963235294117647
+      "auroc": 0.9963235294117647,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "fabric_interior",
       "n_anomaly": 16,
-      "auroc": 0.826171875
+      "auroc": 0.826171875,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "fabric_interior",
       "n_anomaly": 16,
-      "auroc": 0.9296875
+      "auroc": 0.9296875,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "fabric_interior",
       "n_anomaly": 16,
-      "auroc": 0.947265625
+      "auroc": 0.947265625,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "fabric_interior",
       "n_anomaly": 16,
-      "auroc": 0.943359375
+      "auroc": 0.943359375,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "rough",
       "n_anomaly": 17,
-      "auroc": 0.9889705882352942
+      "auroc": 0.9889705882352942,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "rough",
       "n_anomaly": 17,
-      "auroc": 0.9705882352941176
+      "auroc": 0.9705882352941176,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "rough",
       "n_anomaly": 17,
-      "auroc": 0.9926470588235294
+      "auroc": 0.9926470588235294,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "rough",
       "n_anomaly": 17,
-      "auroc": 0.9944852941176471
+      "auroc": 0.9944852941176471,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "split_teeth",
       "n_anomaly": 18,
-      "auroc": 0.9600694444444444
+      "auroc": 0.9600694444444444,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "split_teeth",
       "n_anomaly": 18,
-      "auroc": 0.9652777777777778
+      "auroc": 0.9652777777777778,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "split_teeth",
       "n_anomaly": 18,
-      "auroc": 0.9878472222222222
+      "auroc": 0.9878472222222222,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "split_teeth",
       "n_anomaly": 18,
-      "auroc": 0.984375
+      "auroc": 0.984375,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "Classic (LBP+GLCM+HOG+Gabor+HSV)",
       "defect_type": "squeezed_teeth",
       "n_anomaly": 16,
-      "auroc": 0.94140625
+      "auroc": 0.94140625,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 (1536D)",
       "defect_type": "squeezed_teeth",
       "n_anomaly": 16,
-      "auroc": 0.9609375
+      "auroc": 0.9609375,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (128D)",
       "defect_type": "squeezed_teeth",
       "n_anomaly": 16,
-      "auroc": 0.9609375
+      "auroc": 0.9609375,
+      "source": "pipeline"
     },
     {
       "category": "zipper",
       "model": "WideResNet-50 + PCA (64D)",
       "defect_type": "squeezed_teeth",
       "n_anomaly": 16,
-      "auroc": 0.962890625
+      "auroc": 0.962890625,
+      "source": "pipeline"
     }
   ],
   "macro_by_type": {
@@ -2058,6 +2367,7 @@
         "grid",
         "metal_nut"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7719264069264069,
@@ -2086,6 +2396,7 @@
       "categories": [
         "transistor"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7716666666666666,
@@ -2114,6 +2425,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8925729442970822,
@@ -2142,6 +2454,7 @@
       "categories": [
         "grid"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8531746031746031,
@@ -2170,6 +2483,7 @@
       "categories": [
         "bottle"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 1.0,
@@ -2198,6 +2512,7 @@
       "categories": [
         "bottle"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 1.0,
@@ -2226,6 +2541,7 @@
       "categories": [
         "zipper"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9736842105263158,
@@ -2254,6 +2570,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.6077586206896551,
@@ -2286,6 +2603,7 @@
         "pill",
         "wood"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7688352437036647,
@@ -2317,6 +2635,7 @@
         "wood",
         "zipper"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.969591601033348,
@@ -2346,6 +2665,7 @@
         "bottle",
         "pill"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9097069597069598,
@@ -2377,6 +2697,7 @@
         "pill",
         "tile"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9008242629339219,
@@ -2407,6 +2728,7 @@
         "hazelnut",
         "leather"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9650219298245614,
@@ -2435,6 +2757,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7056650246305418,
@@ -2463,6 +2786,7 @@
       "categories": [
         "transistor"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8049999999999999,
@@ -2491,6 +2815,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9103448275862069,
@@ -2519,6 +2844,7 @@
       "categories": [
         "transistor"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8099999999999999,
@@ -2547,6 +2873,7 @@
       "categories": [
         "toothbrush"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8083333333333333,
@@ -2575,6 +2902,7 @@
       "categories": [
         "zipper"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 1.0,
@@ -2603,6 +2931,7 @@
       "categories": [
         "zipper"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.826171875,
@@ -2632,6 +2961,7 @@
         "capsule",
         "pill"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.6696124241890833,
@@ -2660,6 +2990,7 @@
       "categories": [
         "metal_nut"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9980237154150198,
@@ -2688,6 +3019,7 @@
       "categories": [
         "leather"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 1.0,
@@ -2717,6 +3049,7 @@
         "grid",
         "leather"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9119923388015494,
@@ -2745,6 +3078,7 @@
       "categories": [
         "tile"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9612794612794613,
@@ -2773,6 +3107,7 @@
       "categories": [
         "tile"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8522727272727273,
@@ -2803,6 +3138,7 @@
         "hazelnut",
         "wood"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9719887955182073,
@@ -2831,6 +3167,7 @@
       "categories": [
         "wood"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9947368421052633,
@@ -2859,6 +3196,7 @@
       "categories": [
         "screw"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7804878048780488,
@@ -2888,6 +3226,7 @@
         "carpet",
         "grid"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7717405143875733,
@@ -2916,6 +3255,7 @@
       "categories": [
         "transistor"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7766666666666667,
@@ -2944,6 +3284,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 1.0,
@@ -2972,6 +3313,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9379310344827586,
@@ -3000,6 +3342,7 @@
       "categories": [
         "tile"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9983164983164984,
@@ -3028,6 +3371,7 @@
       "categories": [
         "pill"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7435897435897436,
@@ -3057,6 +3401,7 @@
         "capsule",
         "leather"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8219461697722568,
@@ -3085,6 +3430,7 @@
       "categories": [
         "cable"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.5586206896551724,
@@ -3113,6 +3459,7 @@
       "categories": [
         "hazelnut"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 1.0,
@@ -3142,6 +3489,7 @@
         "tile",
         "zipper"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.98741458704694,
@@ -3173,6 +3521,7 @@
         "pill",
         "wood"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.7688208245879746,
@@ -3201,6 +3550,7 @@
       "categories": [
         "screw"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.6849593495934959,
@@ -3229,6 +3579,7 @@
       "categories": [
         "screw"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8292682926829269,
@@ -3257,6 +3608,7 @@
       "categories": [
         "zipper"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9600694444444444,
@@ -3285,6 +3637,7 @@
       "categories": [
         "capsule"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.9260869565217391,
@@ -3313,6 +3666,7 @@
       "categories": [
         "zipper"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.94140625,
@@ -3342,6 +3696,7 @@
         "carpet",
         "grid"
       ],
+      "single_category": false,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.8162451583504216,
@@ -3370,6 +3725,7 @@
       "categories": [
         "screw"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.5938494167550371,
@@ -3398,6 +3754,7 @@
       "categories": [
         "screw"
       ],
+      "single_category": true,
       "models": {
         "Classic (LBP+GLCM+HOG+Gabor+HSV)": {
           "mean": 0.616118769883351,

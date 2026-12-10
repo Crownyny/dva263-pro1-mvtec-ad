@@ -37,7 +37,7 @@ Corrections applied to the report:
 
 ### 1.2 The one analysis that had no artefact
 
-The per-defect-type error analysis (§IV-F) existed only as prose in this phase log: the numbers were correct but untraceable, and `results/full15/*/metrics_detailed.json` does not store per-image defect labels. Added `scripts/analyze_defect_types.py`, which re-enumerates the test split the way the runner does, relabels each stored score with its defect type, and reports image AUROC against the category's normal test images. Output: `results/full15/defect_type_analysis.json` (46 types × 4 models, macro over the categories where each type occurs).
+The per-defect-type error analysis (§IV-F) existed only as prose in this phase log: the numbers were correct but untraceable, and `results/full15/*/metrics_detailed.json` does not store per-image defect labels. Added `scripts/analyze_defect_types.py`, which aggregates the `per_defect_auroc` map the pipeline already writes (`src/evaluate.py`), re-enumerates the test split only to recover labels and counts, and aborts if a stored value disagrees with the stored per-image scores. Output: `results/full15/defect_type_analysis.json` (48 types × 4 models, 292 category-type-model rows, macro over the categories where each type occurs; 34 types occur in a single category and are marked `single_category`).
 
 The re-computation reproduces the report exactly: scratch 0.769/0.948 (4 categories), color 0.769/0.981 (5), hole 0.972/0.995 (3), combined 0.970/0.994 (4).
 
