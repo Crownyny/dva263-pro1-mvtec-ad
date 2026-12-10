@@ -5,8 +5,8 @@ classical descriptor bank or a frozen WideResNet-50-2 feature bank, one shared
 1-NN memory bank with optional compression, and the inference rule that turns
 patch distances into an image score and an anomaly map.
 
-The figure deliberately contains no numbers: every quantity it shows is defined
-in Section III of the report, and the caption points at that section.
+The figure deliberately reports no measured results: every quantity it shows is a
+design constant defined in Section III of the report, and the caption points there.
 
 Example:
     python -m scripts.make_pipeline_figure
@@ -92,7 +92,7 @@ def main() -> int:
 
     # ---------------- inference path (bottom) ----------------
     box(ax, 1, 10, 12, 16, "Test image")
-    box(ax, 15, 10, 13, 16, "Same patch\ngrid")
+    box(ax, 15, 10, 13, 16, "Same patch grid\nstandardise\n(train stats)", size=6.9)
     box(ax, 30, 10, 20, 16,
         "patch score\n$s(p)=\\min_m \\Vert p-m\\Vert_2$")
     box(ax, 52, 10, 19, 16,

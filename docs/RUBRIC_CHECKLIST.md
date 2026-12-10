@@ -6,7 +6,7 @@
 
 - [x] Specific technical challenge / limitation of existing methods: confounded classical-vs-deep comparisons; robustness and cost under-characterised (`docs/PROBLEM_FRAMING.md` §2).
 - [x] Learning setting, inputs, outputs, assumptions, constraints (§3–§6).
-- [x] Precise RQs and hypotheses RQ1–RQ4/H1–H4 (§7); the report states H1 was **disconfirmed** and why.
+- [x] Precise RQs RQ1–RQ4 and H1 (§7); the report **defines H1 in §III-B** (pre-registered criteria) and reports that its first clause is disconfirmed.
 - [x] Measurable objectives O1–O7 and concrete success criteria (§8; G2 margin 0.01).
 - [x] Motivation and importance (§1).
 - Evidence: `docs/PROBLEM_FRAMING.md`; report §I.
@@ -32,7 +32,7 @@
 - [x] 1-NN patch memory bank with equation; k-center coreset; PCA compression; Mahalanobis/OCSVM/IForest/static/fusion comparisons (3 categories, exploratory).
 - [x] Composable pipeline and reproducible configuration; fair comparison (same features/split).
 - [x] Compression and memory cost reported (macro: classical 23.3 MB vs deep 1111.4 MB; PCA-128 92.6 MB, PCA-64 46.3 MB; coreset 12 MB on `carpet`).
-- Evidence: `src/detectors.py`, `src/pipeline.py`, `results/phase3/`, report §III-D, §IV-D.
+- Evidence: `src/detectors.py`, `src/pipeline.py`, `results/phase3/`, report §III-E, §IV-D.
 
 ## 5. Evaluation and interpretation — 15 pts — 🟢 strong
 
@@ -70,13 +70,13 @@
 - [x] Abstract, Introduction, Background, Methodology, Evaluation, Discussion, Conclusion, References, Appendices.
 - [x] Figures with captions and in-text references; tables with captions; equations for scoring/coreset.
 - [x] Repository link (private during development) and reproducibility appendix; `requirements-lock.txt`.
-- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,439 words (`pdftotext -layout`), no placeholders.
+- [x] Final copy-edit; group id set to **Group 3**; 8 pages, 4,422 words (`pdftotext -layout`), no placeholders.
 - Evidence: `report/DVA263_PRO1_Group_3.tex/.pdf/.docx`, `report/build_report.py`.
 
 ## Deliverables
 
 - [x] Report in **LaTeX**, **PDF**, **DOCX** (`report/`).
-- [x] Source code (`src/`, `scripts/`), configs, tests (72 passing).
+- [x] Source code (`src/`, `scripts/`), configs, tests (76 passing).
 - [x] README with setup, reproduction commands and standards.
 - [x] Results under `results/` (JSON/CSV; figures committed for EDA).
 - [x] Final PDF/DOCX regenerated from the authoritative `.tex`; naming `DVA263_PRO1_Group_3.{tex,pdf,docx}`.
