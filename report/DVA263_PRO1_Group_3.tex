@@ -28,7 +28,7 @@ V\"aster\aa{}s, Sweden\\
 \maketitle
 
 \begin{abstract}
-Industrial inspection must detect and localise rare defects. We compare classical texture and colour descriptors with frozen WideResNet-50-2 patch features for one-class anomaly detection on MVTec AD, holding detector, splits and preprocessing fixed. Preprocessing is selected on four development categories and confirmed once on the remaining eleven: for the classical branch, a standard augmentation profile with an orientation-preserving policy raises macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, clearing the pre-registered margin (95\% CI lower bounds +0.033 and +0.056). On fifteen categories (one seed) frozen CNN features reach AUROC 0.967 versus 0.860, including textures (0.979 versus 0.906), disconfirming the hypothesis that hand-crafted features are competitive there; the classical bank is cheaper (23 versus 1111 MB) and PCA reduces the deep bank to 93 MB at 0.959. Across three seeds on four development categories, deep features keep AUROC $\ge0.92$ under every corruption with industrial augmentation, while the clean-selected profile falls to 0.680 under rotation; a clean-calibrated threshold still flags 12.8\% of normal test images at a nominal 5\%. We report negative results and archive every result file.
+Industrial inspection must detect and localise rare defects. We compare classical texture and colour descriptors with frozen WideResNet-50-2 patch features for one-class anomaly detection on MVTec AD, holding detector, splits and preprocessing fixed. Preprocessing is selected on four development categories and confirmed once on the remaining eleven: for the classical branch, a standard augmentation profile with an orientation-preserving policy raises macro image AUROC from 0.773 to 0.839 and AUPRO from 0.645 to 0.737, clearing the pre-registered margin (95\% CI lower bounds +0.033 and +0.056). On fifteen categories (one seed) frozen CNN features reach AUROC 0.967 versus 0.860, including textures (0.979 versus 0.906), disconfirming the hypothesis that hand-crafted features are competitive there; the classical bank is cheaper (23 versus 1111 MB) and PCA reduces the deep bank to 93 MB at 0.959. Across three seeds on four development categories, deep features keep AUROC $\ge0.92$ under every corruption with industrial augmentation, while the clean-selected profile falls to 0.680 under rotation; even on clean held-out images, a validation-calibrated threshold flags 12.8\% of normal test images at a nominal 5\%. We report negative results and archive every result file.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -118,7 +118,7 @@ Table~\ref{tab:heldout} reports the held-out confirmation (eleven categories, th
 
 \begin{table}[t]
 \centering
-\caption{Held-out confirmation (11 categories $\times$ 3 seeds, classical). Macro over categories; AUROC and AUPRO are mean $\pm$ SD over seeds; Pix. = pixel AUROC; Bal. = balanced accuracy.}
+\caption{Held-out confirmation (11 categories $\times$ 3 seeds, classical). Macro over categories; AUROC and AUPRO are mean $\pm$ SD over all category--seed runs; Pix. = pixel AUROC; Bal. = balanced accuracy.}
 \label{tab:heldout}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -199,7 +199,7 @@ Table~\ref{tab:rq} summarises the RQ1--RQ4 answers.
 RQ & Answer (evidence) \\
 \midrule
 RQ1 & Deep wins all fifteen categories (0.967 vs 0.860 AUROC; AUPRO 0.914 vs 0.764), textures included; H1's first clause fails. \\
-RQ2 & Deep wins 11/13 conditions (finalists) and 13/13 (baselines, $p\le0.007$); the profile, not the family, governs rotation; 12.8\% of normals are flagged at a nominal 5\%. \\
+RQ2 & Deep wins 11/13 conditions (finalists) and 13/13 (baselines, all four categories); the profile, not the family, governs rotation; on clean held-out data 12.8\% of normals are flagged at a nominal 5\%. \\
 RQ3 & PCA-128/64 keep 0.959/0.949 AUROC at 93/46 MB versus 1111 MB; the coreset uses 12 MB at a 0.003 AUROC cost. \\
 RQ4 & Rank fusion never beats the deep bank in the same run: $-0.07$ on \emph{carpet}, a tie on \emph{bottle}, $-0.23$ on \emph{metal\_nut}. \\
 \bottomrule
@@ -213,7 +213,7 @@ A coreset (2,000 centres) shrinks the deep bank from 1286 MB to 12 MB on \emph{c
 On four development categories the deep finalist reaches 0.998/0.949 AUROC/AUPRO against 0.992/0.935: directionally consistent but not significant, since at saturation with four categories the smallest attainable $p$-value is 0.125.
 
 \subsection{Robustness}
-Across four development categories, three seeds and thirteen conditions (Table~\ref{tab:robust}), deep features beat classical in 13/13 conditions for the baselines and 11/13 for the finalists (Holm-corrected $p\le0.007$, paired over category$\times$seed). Within the deep branch the finalist is not the robust choice: the industrial baseline is better under heavy blur ($-0.09$), perspective ($-0.28$) and rotation ($-0.29$), all Holm $p\le0.01$, while the finalist gains 0.005 on clean data. The classical branch mirrors this: its finalist wins on rotation ($+0.12$) and loses on heavy blur ($-0.18$). Rotation is the only condition where the classical finalist beats the deep one (0.839 vs 0.680), yet the deep industrial baseline reaches 0.966: the profile, not the representation, governs in-plane shift. Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition.
+Across four development categories, three seeds and thirteen conditions (Table~\ref{tab:robust}), deep features beat classical in 13/13 conditions for the baselines and 11/13 for the finalists (seed means per category, $n=4$; descriptive). Within the deep branch the finalist is not the robust choice: the industrial baseline is better under heavy blur ($-0.09$), perspective ($-0.28$) and rotation ($-0.29$), in all four categories, while the finalist gains 0.005 on clean data. The classical branch mirrors this: its finalist wins on rotation ($+0.12$, 4/4 categories) and loses on heavy blur ($-0.18$, 3/4). Rotation is the only condition where the classical finalist beats the deep one (0.839 vs 0.680), yet the deep industrial baseline reaches 0.966: the profile, not the representation, governs in-plane shift. Under corruption the observed false-positive rate reaches 1.0, so a clean-calibrated threshold does not transfer to degraded acquisition.
 
 \begin{table}[t]
 \centering
@@ -245,7 +245,7 @@ translate 0.6 & 0.652 & 0.656 & 0.988 & 0.966 \\
 \end{table}
 
 \subsection{Feature and error analysis}
-The comparison is one-sided per category: the deep bank beats the classical bank in all fifteen. The weakest deep categories are \emph{screw} (0.899), \emph{toothbrush} (0.900) and \emph{grid} (0.913), all dominated by small or low-contrast defects; the classical bank fails hardest on \emph{screw} (0.704), \emph{capsule} (0.732) and \emph{metal\_nut} (0.784). Averaging per-defect-type AUROC over the categories in which each type occurs (ground-truth labels, diagnostic only), the classical descriptors lose most on scratches (0.769 versus 0.948) and colour defects (0.769 versus 0.981)---thin high-frequency structures and smooth chromatic shifts that a window aggregate dilutes---and least on holes (0.972 versus 0.995) and combined defects (0.970 versus 0.994). Fig.~\ref{fig:qual} shows the same contrast: deep responses concentrate on the defect, classical maps are diffuse. Localisation follows the same pattern: classical AUPRO drops to 0.524 on \emph{toothbrush} and 0.603 on \emph{metal\_nut}, where the defect occupies a small fraction of the image and the $28\times28$ window mixes defect and background, whereas deep AUPRO never falls below 0.822 (\emph{tile}).
+The weakest deep categories are \emph{screw} (0.899), \emph{toothbrush} (0.900) and \emph{grid} (0.913), all dominated by small or low-contrast defects; the classical bank fails hardest on \emph{screw} (0.704), \emph{capsule} (0.732) and \emph{metal\_nut} (0.784). Averaging per-defect-type AUROC over the categories in which each type occurs (ground-truth labels, diagnostic only), the classical descriptors lose most on scratches (0.769 versus 0.948) and colour defects (0.769 versus 0.981)---thin high-frequency structures and smooth chromatic shifts that a window aggregate dilutes---and least on holes (0.972 versus 0.995) and combined defects (0.970 versus 0.994). Fig.~\ref{fig:qual} shows the same contrast: deep responses concentrate on the defect, classical maps are diffuse. Localisation follows the same pattern: classical AUPRO drops to 0.524 on \emph{toothbrush} and 0.603 on \emph{metal\_nut}, where the defect occupies a small fraction of the image and the $28\times28$ window mixes defect and background, whereas deep AUPRO never falls below 0.822 (\emph{tile}).
 
 \begin{figure}[t]
 \centering
@@ -254,7 +254,7 @@ The comparison is one-sided per category: the deep bank beats the classical bank
 \label{fig:qual}
 \end{figure}
 
-Detection also degrades with defect size (Table~\ref{tab:size}). Splitting anomalous test images into per-category mask-area terciles and recomputing image AUROC against all test normals, the deep bank scores 0.942 on small, 0.975 on medium and 0.983 on large defects, while the classical bank scores 0.800, 0.876 and 0.903. The size effect is therefore monotone for both families, and the classical deficit widens on small defects, where a fixed-window aggregate dilutes the signal most.
+Detection also degrades with defect size (Table~\ref{tab:size}). Splitting anomalous test images into per-category (not global) mask-area terciles and recomputing image AUROC against all test normals, the deep bank scores 0.942 on small, 0.975 on medium and 0.983 on large defects, while the classical bank scores 0.800, 0.876 and 0.903. The size effect is therefore monotone for both families, and the classical deficit widens on small defects, where a fixed-window aggregate dilutes the signal most.
 
 \begin{table}[t]
 \centering
@@ -304,7 +304,7 @@ Unsupervised clustering finds no usable separation: $k$-means on PCA or ICA proj
 Finally, training with a single distortion restores performance under that distortion---blur-trained \emph{carpet} scores 0.843 on blurred images, against a 0.679 macro for the clean-trained finalist under heavy blur---but it can destroy clean detection (clean AUROC 0.378 for blur-trained \emph{carpet} and 0.418 for noise-trained \emph{bottle}), so distortion-specific training cannot replace multi-condition calibration.
 
 \section{Discussion}
-The held-out result is the strongest evidence: on eleven categories not used for selection, the finalist improves macro AUROC over the industrial baseline and beats the augmentation-only control, clearing the margin on ten of eleven (AUROC) and all eleven (AUPRO). The orientation policy is not cosmetic: it changes which normal patches enter the bank.
+The held-out result is the strongest evidence: on eleven categories not used for selection, the finalist improves macro AUROC over the industrial baseline and beats the augmentation-only control, improving ten of eleven categories (AUROC) and all eleven (AUPRO). The orientation policy is not cosmetic: it changes which normal patches enter the bank.
 
 H1's first clause failed: the deep bank wins in all fifteen categories and the gaps are one-sided. We report the disconfirmation rather than reframing it post hoc; the classical case is memory, not parity.
 
@@ -326,7 +326,7 @@ MVTec AD is distributed under CC BY-NC-SA 4.0 and used here for non-commercial r
 A calibrated two-stage router raises pooled AUROC from 0.930 to 0.971 with exact routing on the five categories tested, but it changes the known-category assumption. The remaining work is real degraded images, generalist backbones, threshold recalibration per acquisition condition, and domain adaptation.
 
 \section{Conclusion}
-The problem was to compare classical and deep patch-memory detectors under one detector and split, quantifying robustness, cost and preprocessing effects. The solution fixes detector, splits and threshold protocol, varies only the representation and the preprocessing policy, and is judged by pre-registered criteria. It solves the clean-data part: the finalist clears the held-out gate, deep features reach 0.967 AUROC over fifteen categories, compression keeps 0.949--0.959 at 46--93 MB, and cross-validation bounds the sensitivity to the normal subset. It does not solve acquisition shift: under heavy blur the industrial baseline keeps a 0.18 AUROC advantage, a clean-calibrated threshold over-flags normal images at a nominal 5\%, distortion-specific training destroys clean detection, and global clustering does not separate defectives. The contribution is a reproducible measurement of where representation and preprocessing help or fail, and the open objectives O3 and O4.
+The problem was to compare classical and deep patch-memory detectors under one detector and split, quantifying robustness, cost and preprocessing effects. The solution fixes detector, splits and threshold protocol, varies only the representation and the preprocessing policy, and is judged by pre-registered criteria. It solves the clean-data part: the finalist clears the held-out gate, deep features reach 0.967 AUROC over fifteen categories, compression keeps 0.949--0.959 at 46--93 MB, and cross-validation bounds the sensitivity to the normal subset. It does not solve acquisition shift: under heavy blur the classical industrial baseline keeps a 0.18 AUROC advantage, a clean-calibrated threshold over-flags normal images at a nominal 5\%, distortion-specific training destroys clean detection, and global clustering does not separate defectives. The contribution is a reproducible measurement of where representation and preprocessing help or fail, and the open objectives O3 and O4.
 
 \clearpage
 \appendices
@@ -346,7 +346,7 @@ aggressive restoration (dev, 2 cats) & AUROC 0.805; bottle F1 0.25 & reject \\
 threshold 90 (dev, 4 cats) & F1 0.850, FPR 0.41 & recall-first \\
 threshold 95 (dev, 4 cats) & F1 0.850, FPR 0.28 & chosen \\
 threshold 99 (dev, 4 cats) & F1 0.796 & too strict \\
-test-tuned F1 & AUROC 0.932, test labels & rejected \\
+test-tuned F1 & F1 0.932, test labels & rejected \\
 resolution 384 (dev, 2 cats) & AUPRO 0.790 & defer \\
 \bottomrule
 \end{tabular}
