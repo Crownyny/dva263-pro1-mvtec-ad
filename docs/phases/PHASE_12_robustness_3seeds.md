@@ -59,5 +59,5 @@ Findings:
 ## 4. Future work left pending
 
 - **Robustness on all 15 categories (not done).** *Why:* O4 asks for ≥10/15. *How:* rerun the same sweep with `--split all`; cost ≈ 15/4 × 3 h ≈ 11 h at three seeds, or 4 h at one seed. Kept out because the four development categories already separate the families by a wide margin.
-- **AUPRO in the robustness table (not done).** *Why:* word budget (4,431/4,450). *How:* move the appendix "tried and discarded" table to an external artefact and free ~120 words.
+- **AUPRO in the robustness table (not done).** *Why:* word budget (4,442/4,450). *How:* move the appendix "tried and discarded" table to an external artefact and free ~120 words.
 - **Per-condition threshold recalibration (not done).** *Why:* FPR reaches 1.0 under corruption, which is the operational bottleneck. *How:* calibrate on corrupted normal validation data per condition; ~1 day.

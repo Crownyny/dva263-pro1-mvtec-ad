@@ -55,7 +55,7 @@ Patch-memory methods score a test patch by its distance to normal training patch
 
 Classical texture descriptors remain attractive because they are low-dimensional and training-free. Local binary patterns~\cite{ojala2002lbp} and grey-level co-occurrence matrices~\cite{haralick1973glcm} capture local texture; HOG~\cite{dalal2005hog}, Gabor banks and colour moments add complementary information. Classical one-class detectors include one-class SVMs~\cite{scholkopf2001ocsvm} and Isolation Forest~\cite{liu2008iforest}. Backbone choice is not standardised: PaDiM uses ResNet variants and PatchCore a frozen WideResNet-50-2~\cite{zagoruyko2016wide}, so cross-paper comparisons confound representation, detector and preprocessing---the confound this study removes.
 
-Acquisition corruptions are a standard vision benchmark~\cite{hendrycks2019corruptions}, but patch-memory detectors are rarely evaluated under them. AUROC is primary because operational F1 depends on class prevalence and on the threshold protocol. Coresets~\cite{sener2018coreset} and PCA reduce the bank, but, to our knowledge, no prior study holds the detector fixed across representations and acquisition conditions. We fill that gap.
+Acquisition corruptions are a standard vision benchmark~\cite{hendrycks2019corruptions}, but patch-memory detectors are rarely evaluated under them. AUROC is primary because operational F1 depends on class prevalence and on the threshold protocol. Coresets~\cite{sener2018coreset} and PCA reduce the bank, but, to our knowledge, no prior study on MVTec AD holds the detector fixed across representations and acquisition conditions; the contribution is that controlled measurement, not a new detector.
 
 \section{Methodology}
 

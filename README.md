@@ -23,12 +23,13 @@ One-class anomaly **detection and localization** on the [MVTec AD](https://www.m
 ├── results/                      # committed JSON metrics and tables (PNGs are regenerable, gitignored)
 ├── scripts/                      # entry points, run as modules: python -m scripts.<name>
 ├── src/                          # library: features, detectors, metrics, pipeline, ports, registry, routers
-├── tests/                        # pytest suite (76 tests)
+├── tests/                        # pytest suite (76 tests, 4 need network)
 ├── MVTecAD/                      # dataset (gitignored; not committed)
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── requirements-lock.txt        # exact environment used for the reported results
 ├── setup_env.sh
+├── pytest.ini                    # suite imports src/ and scripts/ from the repo root
 └── .gitignore
 ```
 
@@ -185,7 +186,10 @@ The PDF engine is `tectonic` (self-contained LaTeX); install it separately if ab
 ```bash
 pip install -r requirements-dev.txt   # pytest
 pytest tests/                          # 76 tests, ~20 s on CPU
+pytest tests/ -m "not network"         # 72 tests, offline-safe
 ```
+
+Four tests in `tests/test_deep_batching.py` load the pretrained WideResNet-50-2 backbone, which is downloaded on first use; `-m "not network"` skips them without an internet connection.
 
 ## Reproducibility & integrity
 
