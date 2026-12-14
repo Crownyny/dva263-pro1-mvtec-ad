@@ -172,7 +172,7 @@ python -m scripts.run_cross_category --held-out bottle --feature classic --reduc
 python -m scripts.run_two_stage --categories carpet bottle metal_nut --feature classic --no-pixel
 ```
 
-Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (76 passed, CPU, ~20 s); **CUDA available** on the main workstation (torch 2.15.0+cu132).
+Environment verified: `python -m py_compile scripts/*.py src/*.py tests/*.py` OK; `pytest tests/` OK (76 passed, CPU, ~20-25 s); **CUDA available** on the main workstation (torch 2.15.0+cu132).
 
 ## Git state
 

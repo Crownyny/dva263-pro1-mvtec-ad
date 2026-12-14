@@ -185,7 +185,7 @@ The PDF engine is `tectonic` (self-contained LaTeX); install it separately if ab
 
 ```bash
 pip install -r requirements-dev.txt   # pytest
-pytest tests/                          # 76 tests, ~20 s on CPU
+pytest tests/                          # 76 tests, ~20-25 s on CPU
 pytest tests/ -m "not network"         # 72 tests, offline-safe
 ```
 
