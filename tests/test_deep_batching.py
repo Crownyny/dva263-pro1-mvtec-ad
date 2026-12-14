@@ -17,6 +17,9 @@ import torch
 
 from src.adapters import DeepExtractor
 
+# The module-scoped fixture loads the ImageNet backbone, fetched on first use.
+pytestmark = pytest.mark.network
+
 
 @pytest.fixture(scope="module")
 def extractor() -> DeepExtractor:

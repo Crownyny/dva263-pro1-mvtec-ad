@@ -32,15 +32,15 @@
 
 Findings:
 
-- Deep beats classical in 11/13 conditions for the finalists and **13/13** for the baselines (all $p \le 0.007$, Holm-corrected).
-- Within the deep branch the clean-selected finalist is the *worst* choice under shift: the industrial baseline is better under blur (−0.07), perspective (−0.29) and rotation (−0.30), while the finalist wins on clean data (+0.005).
-- The classical branch mirrors it: its finalist wins on rotation (+0.07) and loses on heavy blur (−0.24).
+- Deep beats classical in 11/13 conditions for the finalists and **13/13** for the baselines (seed means per category, n = 4; descriptive). For the baselines the four categories agree in every condition; for the finalists in 7 of the 11.
+- Within the deep branch the clean-selected finalist is the *worst* choice under shift: the industrial baseline is better under heavy blur (−0.09), perspective (−0.28) and rotation (−0.29), in all four categories, while the finalist wins on clean data (+0.005).
+- The classical branch mirrors it: its finalist wins on rotation (+0.12, 4/4 categories) and loses on heavy blur (−0.18, 3/4).
 - **Rotation is the one condition where the classical finalist beats the deep finalist (0.839 vs 0.680), but the deep industrial baseline reaches 0.966** — the augmentation profile, not the representation, governs in-plane shift.
 
 ## 2. Considerations / decisions
 
-- **Why three seeds and not more.** SD over seeds is ≤0.05 (AUROC) and ≤0.011 (AUPRO); the effects of interest are 0.07–0.30, so more seeds add cost, not information. Twelve pairs per condition make the exact Wilcoxon minimum attainable $p$ = 2⁻¹², i.e. significance is reachable — which the one-seed version could not do.
-- **Pairing unit.** (category, seed), not image: images inside a category share a memory bank and are not independent.
+- **Why three seeds.** SD over seeds is ≤0.05 (AUROC) and ≤0.011 (AUPRO); the effects of interest are 0.07–0.30, so more seeds add cost, not information. Seeds share test images and most of the memory bank, so they are averaged within each category before comparing.
+- **Analysis unit.** The category (n = 4), as in the rest of the project. With four categories the smallest attainable two-sided Wilcoxon p is 0.125, so robustness comparisons are reported descriptively (effect size + number of categories that agree). `scripts/analyze_robustness_families.py` still computes the (category, seed) Wilcoxon; treat it as a within-category consistency check, not as a significance test.
 - **Why the device is not in the `config_hash`.** It is an implementation detail that does not change the result; verified on the exact same run: max |Δ| = 9.6e−9 across AUROC, pixel AUROC and AUPRO. Keeping it out preserves the seeded runs already on disk.
 - **Why the deep bank is worth moving to GPU at all.** It changes throughput 7× (245 s → 34 s on the same smoke configuration) and nothing else.
 - **Protocol note.** `base` = industrial augmentation + global policy; `final` = standard + per_type. These are the two profiles frozen in Phase 2, so the comparison is the one the report already makes — now with three seeds and both families.
@@ -59,5 +59,5 @@ Findings:
 ## 4. Future work left pending
 
 - **Robustness on all 15 categories (not done).** *Why:* O4 asks for ≥10/15. *How:* rerun the same sweep with `--split all`; cost ≈ 15/4 × 3 h ≈ 11 h at three seeds, or 4 h at one seed. Kept out because the four development categories already separate the families by a wide margin.
-- **AUPRO in the robustness table (not done).** *Why:* word budget (4,431/4,450). *How:* move the appendix "tried and discarded" table to an external artefact and free ~120 words.
+- **AUPRO in the robustness table (not done).** *Why:* word budget (4,442/4,450). *How:* move the appendix "tried and discarded" table to an external artefact and free ~120 words.
 - **Per-condition threshold recalibration (not done).** *Why:* FPR reaches 1.0 under corruption, which is the operational bottleneck. *How:* calibrate on corrupted normal validation data per condition; ~1 day.
